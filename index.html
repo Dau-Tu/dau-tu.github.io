@@ -702,7 +702,7 @@ html.chia .view.gon.mo .cottrai{transform:none}
 .cvmau button{width:26px;height:26px}.laptc{display:flex;gap:8px;align-items:center;margin-top:10px}.laptc[hidden]{display:none}.laptc>input{flex:0 0 84px;width:84px}.laptc>select,.laptc>.cbw,.laptc>div{flex:1 1 0;min-width:0}.nhacw{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.nhacct{margin-top:10px}.nhacct[hidden]{display:none}
 .qtbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
 .qthead{display:flex;gap:8px;align-items:center}.qtst{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:'n ten em nut';gap:8px;align-items:center;margin-top:12px}.qtst>.qtn{grid-area:n;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}.qtst>.qtten{grid-area:ten;margin:0}.qtst>.qtem{grid-area:em;margin:0}.qtst>.qtnut{grid-area:nut;display:flex;gap:4px}.qtnut button:disabled{opacity:.35}.qttb{margin-top:12px;margin-left:36px}
-.tbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.tbrow>span{min-width:0;flex:1 1 auto}.tbrow>input[type=checkbox]{flex:none;width:22px;height:22px;margin:0}.tbmay{flex-wrap:wrap}.tbmay>span{flex:1 1 220px}.tbmay>button{margin-left:auto}
 .xnwrap{max-width:520px;margin:40px auto;padding:0 16px}
 @media(max-width:900px),(orientation:landscape) and (max-height:500px){
   .cvtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:3px}.cvtiles .tl{padding:6px 8px}.cvtiles .tl span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvtiles .tl b{font-size:19px}.cvhead{margin-bottom:3px;row-gap:11px;padding-top:0}.cvhead>.cvtabs{flex:1 1 100%}.cvtabs button{padding:0 7px;--cvp:7px}@media (max-width:380px){.cvtabs button{padding:0 3px;--cvp:3px;font-size:13px}}
@@ -5125,7 +5125,7 @@ function cvPVFX(fx) { (fx || []).forEach(f => { if (f.loai === 'mail') CV_PV.thu
 const cvNapPV = () => { CV = Object.assign(CV_.tai(CV_PV.db, cvMe()), { nguoi: CV_PV.nguoi, me: cvMe().email }); };
 async function cvNap(im) {
   if (ROLE === 'guest') return;
-  if (LIVE) { if (typeof goiMayChu !== 'function') return; try { CV = await goiMayChu('cvTai'); } catch (e) { if (!im) toast('Chưa tải được công việc: ' + e.message); return; } }
+  if (LIVE) { if (typeof goiMayChu !== 'function') return; try { CV = await goiMayChu('cvTai'); cvNho(); } catch (e) { if (!im) toast('Chưa tải được công việc: ' + e.message); return; } }
   else cvNapPV();
   cvDem(); if (!$('#v-congviec').hidden) veCV(); cvMoLienKet();
 }
@@ -5143,7 +5143,7 @@ async function cvGoi(fn, o) {
   const nb = CV_NUT && Date.now() - CV_NUT.t < 1500 ? CV_NUT.b : null; CV_NUT = null; const tra = banNut(nb, CHU_CHAY(fn));
   try {
     if (LIVE) { const r = await goiMayChu('cv', fn, o); tra(); CV = r.cv; cvDem(); veCV(); return r.kq; }
-    if (nb) await new Promise(r => setTimeout(r, 450));
+    if (nb) await new Promise(r => setTimeout(r, 200));
     const r = CV_.LENH[fn](CV_PV.db, cvMe(), o, cvEnv()); tra(); cvPVFX(r.fx); cvNapPV(); cvDem(); veCV(); return r.kq;
   } finally { tra(); }
 }
@@ -5166,7 +5166,10 @@ function cvDem() {
   const den = CV.trinh.filter(cvDenLuot).length, t = $('#cvTrN'); if (t) { t.hidden = !den; t.title = den + ' hồ sơ đang chờ bạn duyệt'; }
 }
 const cvXem = v => { const x = cvDaXem(), k = v.id + ':' + v.lamLai; if (!x.includes(k)) { x.push(k); try { localStorage.setItem('cv_xem', JSON.stringify(x.slice(-400))); } catch (e) { } cvDem(); } };
-function cvVao() { if (!CV) { $('#cvBody').innerHTML = '<p class="cvtrong">Đang tải công việc…</p>'; cvNap(); } else { veCV(); cvNap(true); } }
+const cvKhoaNho = () => 'hsdt:cv:' + ((cvMe() || {}).email || '');
+function cvNho() { try { localStorage.setItem(cvKhoaNho(), JSON.stringify(CV)); } catch (e) { } }
+function cvLayNho() { try { const x = JSON.parse(localStorage.getItem(cvKhoaNho()) || 'null'); return x && x.me === (cvMe() || {}).email ? x : null; } catch (e) { return null; } }
+function cvVao() { if (!CV && LIVE) CV = cvLayNho(); if (!CV) { $('#cvBody').innerHTML = '<p class="cvtrong">Đang tải công việc…</p>'; cvNap(); } else { veCV(); cvNap(true); } }
 function veCV() {
   if (!CV || $('#v-congviec').hidden) return; if (CV_KY === 'tat' && !CV_LT) cvTaiLuuTru();
   const tabGiao = $('[data-cvt=dagiao]'); tabGiao.hidden = !CV.giao; if (CV_TAB === 'dagiao' && !CV.giao) CV_TAB = 'viec';
@@ -5581,18 +5584,32 @@ const tbHoTro = () => 'serviceWorker' in navigator && 'PushManager' in window &&
 const laIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 const daCai = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 async function tbMayNay() { try { if (!tbHoTro()) return null; const r = await navigator.serviceWorker.getRegistration(); return r ? await r.pushManager.getSubscription() : null; } catch (e) { return null; } }
-async function moThongBao() {
+let TB_TT = null;
+const tbKhoa = () => 'hsdt:tb:' + ((cvMe() || {}).email || '');
+const tbHan = (p, ms, mac) => Promise.race([p, new Promise(r => setTimeout(() => r(mac), ms))]);
+function moThongBao() {
   try { dongMenu('xong'); } catch (e) { } const am = $('#acctMenu'); if (am) am.hidden = true;
-  let tt = { cd: { cv: 1, hs: 1, td: 1, cs: 1 }, may: 0, pub: '' }; if (LIVE) { try { tt = await goiMayChu('tbTT'); } catch (e) { toast('Chưa tải được cài đặt thông báo: ' + e.message); return; } }
-  const sub = await tbMayNay(), gas = typeof google !== 'undefined' && google.script && google.script.run;
+  if (!TB_TT) { try { TB_TT = JSON.parse(localStorage.getItem(tbKhoa()) || 'null'); } catch (e) { } }
+  const tt = TB_TT || { cd: { cv: 1, hs: 1, td: 1, cs: 1 }, may: LIVE ? null : 0, pub: '' }, gas = typeof google !== 'undefined' && google.script && google.script.run;
+  const tai = LIVE ? goiMayChu('tbTT').then(x => { TB_TT = x; try { localStorage.setItem(tbKhoa(), JSON.stringify(x)); } catch (e) { } return x; }) : Promise.resolve(tt);
+  const coMay = tbHoTro() && !gas && !(laIOS() && !daCai());
   const may = !tbHoTro() || gas ? '<p class="note">' + (gas ? 'Đang mở Cổng bằng link Apps Script: hãy mở bằng link GitHub để bật thông báo.' : laIOS() && !daCai() ? 'Trên iPhone (iOS 16.4 trở lên): mở Cổng bằng Safari → bấm Chia sẻ → "Thêm vào MH chính" → mở Cổng từ biểu tượng đó rồi bật thông báo tại đây.' : 'Trình duyệt này chưa hỗ trợ thông báo.') + '</p>'
-    : laIOS() && !daCai() ? '<p class="note">Trên iPhone: bấm Chia sẻ → "Thêm vào MH chính", mở Cổng từ biểu tượng đó rồi bật thông báo tại đây.</p>'
-    : '<div class="tbrow" style="border-top:0"><span><b>Máy này</b><br><span class="note">' + (sub ? 'Đã bật thông báo' : Notification.permission === 'denied' ? 'Đã chặn thông báo trong cài đặt trình duyệt/điện thoại – mở lại cài đặt để cho phép' : 'Chưa bật') + '</span></span><button type="button" class="' + (sub ? '' : 'p') + '" id="tbMay">' + (sub ? 'Tắt trên máy này' : 'Bật thông báo trên máy này') + '</button></div>';
-  const html = may + '<p class="note" style="margin:8px 0 0">Đang nhận trên ' + tt.may + ' máy. Chạm vào thông báo để mở đúng màn hình trên Cổng.</p><div class="cvsec" style="margin-top:12px">Nhận thông báo về</div>'
-    + NHOM_TB.map(([k, t, m]) => '<label class="tbrow"><span><b>' + t + '</b><br><span class="note">' + m + '</span></span><input type="checkbox" data-tb="' + k + '"' + (tt.cd[k] ? ' checked' : '') + ' style="width:22px;height:22px"></label>').join('');
-  openModal('Thông báo', html, { size: 'w' });
-  $$('#mBody [data-tb]').forEach(c => c.onchange = async () => { const cd = {}; $$('#mBody [data-tb]').forEach(x => cd[x.dataset.tb] = x.checked ? 1 : 0); if (!LIVE) { toast('Đã lưu (bản xem trước).'); return; } try { await goiMayChu('tbCaiDat', cd); toast('Đã lưu cài đặt thông báo.'); } catch (e) { toast(e.message); } });
-  const nut = $('#tbMay'); if (nut) nut.onclick = async () => { const tra = banNut(nut, sub ? 'Đang tắt…' : 'Đang bật…'); try { if (sub) await tatThongBao(sub); else await batThongBao(tt.pub); moThongBao(); } catch (e) { tra(); toast(e.message); } };
+    : !coMay ? '<p class="note">Trên iPhone: bấm Chia sẻ → "Thêm vào MH chính", mở Cổng từ biểu tượng đó rồi bật thông báo tại đây.</p>'
+    : '<div class="tbrow tbmay" style="border-top:0"><span><b>Máy này</b><br><span class="note" id="tbTTMay">Đang kiểm tra…</span></span><button type="button" class="p" id="tbMay" disabled>Bật thông báo trên máy này</button></div>';
+  const soMay = x => x.may == null ? 'Đang tải…' : 'Đang nhận trên ' + x.may + ' máy.';
+  openModal('Thông báo', may + '<p class="note" style="margin:8px 0 0" data-tbm><span id="tbSoMay">' + soMay(tt) + '</span> Chạm vào thông báo để mở đúng màn hình trên Cổng.</p><div class="cvsec" style="margin-top:12px">Nhận thông báo về</div>'
+    + NHOM_TB.map(([k, t, m]) => '<label class="tbrow"><span><b>' + t + '</b><br><span class="note">' + m + '</span></span><input type="checkbox" data-tb="' + k + '"' + (tt.cd[k] ? ' checked' : '') + '></label>').join(''), { size: 'w' });
+  const conMo = () => !!$('#mBody [data-tbm]'); let daDoi = false;
+  $$('#mBody [data-tb]').forEach(c => c.onchange = async () => { daDoi = true; const cd = {}; $$('#mBody [data-tb]').forEach(x => cd[x.dataset.tb] = x.checked ? 1 : 0);
+    TB_TT = Object.assign({}, TB_TT || tt, { cd }); try { localStorage.setItem(tbKhoa(), JSON.stringify(TB_TT)); } catch (e) { }
+    if (!LIVE) { toast('Đã lưu (bản xem trước).'); return; } try { await goiMayChu('tbCaiDat', cd); toast('Đã lưu cài đặt thông báo.'); } catch (e) { toast(e.message); } });
+  tai.then(x => { if (!conMo()) return; $('#tbSoMay').textContent = soMay(x); if (!daDoi) $$('#mBody [data-tb]').forEach(c => c.checked = !!x.cd[c.dataset.tb]); })
+    .catch(e => { if (conMo()) $('#tbSoMay').textContent = 'Chưa tải được số máy (' + e.message + ').'; });
+  if (!coMay) return;
+  tbHan(tbMayNay(), 1500, null).then(sub => { if (!conMo()) return; const nut = $('#tbMay'), nh = $('#tbTTMay');
+    nh.textContent = sub ? 'Đã bật thông báo' : Notification.permission === 'denied' ? 'Đã chặn thông báo trong cài đặt trình duyệt/điện thoại – mở lại cài đặt để cho phép' : 'Chưa bật';
+    nut.textContent = sub ? 'Tắt trên máy này' : 'Bật thông báo trên máy này'; nut.className = sub ? '' : 'p'; nut.disabled = false; delete nut.dataset.cn;
+    nut.onclick = async () => { const tra = banNut(nut, sub ? 'Đang tắt…' : 'Đang bật…'); try { if (sub) await tatThongBao(sub); else await batThongBao((await tai).pub); moThongBao(); } catch (e) { tra(); toast(e.message); } }; });
 }
 const b64uBytes = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '='.repeat((4 - s.length % 4) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function batThongBao(pub) {
@@ -5606,7 +5623,7 @@ async function batThongBao(pub) {
 }
 async function tatThongBao(sub) { try { await goiMayChu('tbHuy', { ep: sub.endpoint }); } catch (e) { } await sub.unsubscribe(); try { await (await caches.open('hsdt-tb')).delete('./__tb'); } catch (e) { } toast('Đã tắt thông báo trên máy này.'); }
 ['#btnTB', '#mnTB'].forEach(s => { const b = $(s); if (b) b.onclick = moThongBao; });
-setTimeout(() => cvNap(true), LIVE ? 4000 : 300);
+setTimeout(() => { if (LIVE && !CV) { CV = cvLayNho(); if (CV) cvDem(); } cvNap(true); }, LIVE ? 1500 : 300);
 setInterval(() => { if (!document.hidden) cvNap(true); }, 90000);
 let TN_SUA = null;
 function veTenTK() {
@@ -5620,7 +5637,7 @@ if ($('#tnList')) {
   $('#tnAdd').onclick = () => { const e = $('#tnEm').value.trim().toLowerCase(), n = $('#tnTen').value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { toast('Email chưa hợp lệ.'); return; } if (!n) { toast('Nhập tên.'); return; }
     TN_SUA = TN_SUA || Object.assign({}, TEN_HIEN); TN_SUA[e] = n; $('#tnEm').value = ''; $('#tnTen').value = ''; $('#tnSave').disabled = false; veTenTK(); };
   $('#tnSave').onclick = async () => { if (!TN_SUA) return; const b = $('#tnSave'), tra = banNut(b, 'Đang lưu…');
-    try { TEN_HIEN = LIVE ? await goiMayChu('datTen', Object.entries(TN_SUA)) : (await new Promise(r => setTimeout(r, 450)), Object.assign({}, TN_SUA)); tra(); TN_SUA = null; b.disabled = true; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { tra(); b.disabled = false; toast(e.message); } };
+    try { TEN_HIEN = LIVE ? await goiMayChu('datTen', Object.entries(TN_SUA)) : (await new Promise(r => setTimeout(r, 200)), Object.assign({}, TN_SUA)); tra(); TN_SUA = null; b.disabled = true; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { tra(); b.disabled = false; toast(e.message); } };
   addEventListener('hashchange', () => { if (location.hash === '#chiase') veTenTK(); }); setTimeout(veTenTK, 500);
 }</script>
 <script>(function () {
@@ -5715,7 +5732,9 @@ if ($('#tnList')) {
   async function dangXuat(t) {
     const sidCu = SID; SID = ''; kho.set('sid', null); daHien = false; daCoLS = false; cong.hidden = false; msg('Đang đăng xuất…');
     if (sidCu) { const s0 = SID; SID = sidCu; goi('dangXuat').catch(() => { }); SID = s0; }
-    try { await boNho.xoa(); } catch (e) { } moDangNhap(t);
+    try { await boNho.xoa(); } catch (e) { }
+    try { Object.keys(localStorage).filter(k => /^hsdt:(cv|tb):/.test(k)).forEach(k => localStorage.removeItem(k)); CV = null; TB_TT = null; } catch (e) { }
+    moDangNhap(t);
   }
   function dangCapNhat(bat) { let b = $('#dangCN'); if (!b) { b = document.createElement('div'); b.id = 'dangCN'; b.innerHTML = '<span class="spin" style="width:14px;height:14px;border-width:2px"></span>Đang cập nhật dữ liệu mới…'; b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:300;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12)'; document.body.appendChild(b); } b.hidden = !bat; }
   $('#congOut').onclick = () => dangXuat();
