@@ -696,8 +696,8 @@ html.chia .view.gon.mo .cottrai{transform:none}
 .theds+.theds{border-top:1px solid var(--line)}.theds .ic{width:18px;height:18px}.theds .tick{margin-left:auto;color:var(--brand);visibility:hidden}.theds[aria-pressed=true] .tick{visibility:visible}.theds[aria-pressed=true]{background:var(--soft)}
 .theds.themthe{color:var(--brand)}.gcthe .thecuon{max-height:min(242px,28vh);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}.gcthe .thecuon:empty{display:none}.gcthe .thecuon+.themthe{border-top:1px solid var(--line)}.gcthe .thetimw{padding:2px 8px 6px;flex:none}.gcthe .theds[hidden]{display:none}
 .nutmau{width:38px;height:38px;min-width:0;padding:0;display:inline-grid;place-items:center;color:var(--tm)}.nutmau .ic{width:20px;height:20px;margin:0}
-.mauPop{position:fixed;z-index:300;display:grid;grid-template-columns:repeat(6,28px);gap:6px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.mauPop button{width:28px;height:28px;min-width:0;padding:0;border-radius:50%;border:2px solid transparent}.mauPop button[aria-selected=true]{border-color:var(--ink)}
+.mauPop{position:fixed;z-index:300;display:grid;grid-template-columns:repeat(6,28px);gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mauPop button{width:28px;height:28px;min-width:0;min-height:0!important;max-height:28px;aspect-ratio:1;padding:0;border-radius:50%;border:0;flex:none}.mauPop button[aria-selected=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
 .gcthe .thmoi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-top:1px solid var(--line)}.gcthe .thmoi input{flex:1;min-width:120px}
 .cvmau button{width:26px;height:26px}.laptc{display:flex;gap:8px;align-items:center;margin-top:10px}.laptc[hidden]{display:none}.laptc>input{flex:0 0 84px;width:84px}.laptc>select,.laptc>.cbw,.laptc>div{flex:1 1 0;min-width:0}.nhacw{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.nhacct{margin-top:10px}.nhacct[hidden]{display:none}
 .qtbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
@@ -715,7 +715,8 @@ html.chia .view.gon.mo .cottrai{transform:none}
 }
 @media (orientation:landscape) and (max-height:500px) and (min-width:640px){.qtst{grid-template-columns:26px minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:'n ten em nut';gap:6px}}
 #cvNut{flex-wrap:nowrap;align-items:flex-end}#cvNut>button{min-height:40px;height:40px}#cvNut.g1>button:not(.p):has(svg) .bt,#cvNut.g2>button:has(svg) .bt,#cvNut.g1>button:not(.p) .tx,#cvNut.g2>button .tx{display:none}#cvNut.g1>button:not(.p):has(svg),#cvNut.g2>button:has(svg){padding-inline:0;width:40px;min-width:40px}
-.cbx-tag{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:0;pointer-events:none}.cbx-tag .ic{width:16px;height:16px}.cbx.comau>.cbi{padding-left:34px}.cbx:not(.comau)>.cbx-tag{display:none}.cbl .cbtag{width:15px;height:15px;margin-right:7px;vertical-align:-3px}</style>
+.cbx-tag{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:0;pointer-events:none}.cbx-tag .ic{width:16px;height:16px}.cbx.comau>.cbi{padding-left:34px}.cbx:not(.comau)>.cbx-tag{display:none}.cbl .cbtag{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{border-color:color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -5128,9 +5129,23 @@ async function cvNap(im) {
   else cvNapPV();
   cvDem(); if (!$('#v-congviec').hidden) veCV(); cvMoLienKet();
 }
+let CV_NUT = null;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) CV_NUT = { b, t: Date.now() }; }, true);
+const CHU_CHAY = fn => /^luu|^xong$/.test(fn) ? 'Đang lưu…' : /^xoa/.test(fn) ? 'Đang xóa…' : fn === 'duyet' ? 'Đang gửi ý kiến…' : fn === 'thuHoi' ? 'Đang thu hồi…' : 'Đang gửi…';
+function banNut(b, chu) {
+  if (!b || !b.isConnected || b.classList.contains('dangchay')) return () => { };
+  const cu = { html: b.innerHTML, dis: b.disabled, mw: b.style.minWidth }, coChu = [...b.querySelectorAll('.bt,.tx')].some(x => getComputedStyle(x).display !== 'none') || (!b.querySelector('svg') && b.textContent.trim());
+  b.style.minWidth = b.offsetWidth + 'px'; b.classList.add('dangchay'); b.disabled = true; b.setAttribute('aria-busy', 'true');
+  b.innerHTML = '<span class="quay16"></span>' + (coChu ? '<span class="bt">' + chu + '</span>' : '');
+  return () => { if (!b.isConnected) return; b.innerHTML = cu.html; b.disabled = cu.dis; b.style.minWidth = cu.mw; b.classList.remove('dangchay'); b.removeAttribute('aria-busy'); };
+}
 async function cvGoi(fn, o) {
-  if (LIVE) { const r = await goiMayChu('cv', fn, o); CV = r.cv; cvDem(); veCV(); return r.kq; }
-  const r = CV_.LENH[fn](CV_PV.db, cvMe(), o, cvEnv()); cvPVFX(r.fx); cvNapPV(); cvDem(); veCV(); return r.kq;
+  const nb = CV_NUT && Date.now() - CV_NUT.t < 1500 ? CV_NUT.b : null; CV_NUT = null; const tra = banNut(nb, CHU_CHAY(fn));
+  try {
+    if (LIVE) { const r = await goiMayChu('cv', fn, o); tra(); CV = r.cv; cvDem(); veCV(); return r.kq; }
+    if (nb) await new Promise(r => setTimeout(r, 450));
+    const r = CV_.LENH[fn](CV_PV.db, cvMe(), o, cvEnv()); tra(); cvPVFX(r.fx); cvNapPV(); cvDem(); veCV(); return r.kq;
+  } finally { tra(); }
 }
 const cvHanPill = v => { if (v.st === 'xong') return '<span class="pill ok">Đã xong ' + cvNgay(v.xong) + '</span>';
   const d = Math.ceil((v.han - Date.now()) / NGAY_MS), con = v.han - Date.now();
@@ -5557,7 +5572,7 @@ async function trangXacNhan(goi) {
     const x = await goi('cvXemMa', ma); if (x.st !== 'cho') { nd.innerHTML = tt(x); return; }
     nd.innerHTML = '<div class="cvkv"><span>Công việc</span><span><b>' + esc(x.nd) + '</b></span><span>Người giao</span><span>' + esc(x.giao) + '</span><span>Thời gian hoàn thành</span><span>' + cvNgayGio(x.han) + '</span></div>'
       + '<label class="f" style="margin-top:12px">Kết quả (không bắt buộc)<textarea id="xnKq" rows="3"></textarea></label><div class="btns r" style="margin-top:12px"><button type="button" class="p" id="xnOk">' + ic('check') + 'Xác nhận hoàn thành</button></div>';
-    w.querySelector('#xnOk').onclick = async ev => { ev.target.disabled = true; try { const r = await goi('cvXacNhanMa', ma, w.querySelector('#xnKq').value); nd.innerHTML = r.st === 'xong' ? '<p style="display:flex;gap:8px;align-items:flex-start"><span style="flex:none;color:var(--ok,#1D9E75);line-height:0;margin-top:2px">' + ic('check') + '</span><span>Đã xác nhận hoàn thành. Người giao việc đã nhận được email báo. Bạn có thể đóng trang này.</span></p>' : tt(r); } catch (e) { ev.target.disabled = false; toast(e.message); } };
+    w.querySelector('#xnOk').onclick = async ev => { const tra = banNut(w.querySelector('#xnOk'), 'Đang gửi…'); try { const r = await goi('cvXacNhanMa', ma, w.querySelector('#xnKq').value); nd.innerHTML = r.st === 'xong' ? '<p style="display:flex;gap:8px;align-items:flex-start"><span style="flex:none;color:var(--ok,#1D9E75);line-height:0;margin-top:2px">' + ic('check') + '</span><span>Đã xác nhận hoàn thành. Người giao việc đã nhận được email báo. Bạn có thể đóng trang này.</span></p>' : tt(r); } catch (e) { tra(); toast(e.message); } };
   } catch (e) { nd.innerHTML = '<p>Chưa tải được: ' + esc(e.message) + '</p>'; }
 }
 if (!LIVE && /[?&]xn=/.test(location.search)) trangXacNhan((fn, ma, kq) => Promise.resolve(fn === 'cvXemMa' ? CV_.xemMa(CV_PV.db, ma, cvEnv()) : (() => { const r = CV_.xacNhanMa(CV_PV.db, ma, kq, cvEnv()); cvPVFX(r.fx); return r.kq; })()));
@@ -5577,7 +5592,7 @@ async function moThongBao() {
     + NHOM_TB.map(([k, t, m]) => '<label class="tbrow"><span><b>' + t + '</b><br><span class="note">' + m + '</span></span><input type="checkbox" data-tb="' + k + '"' + (tt.cd[k] ? ' checked' : '') + ' style="width:22px;height:22px"></label>').join('');
   openModal('Thông báo', html, { size: 'w' });
   $$('#mBody [data-tb]').forEach(c => c.onchange = async () => { const cd = {}; $$('#mBody [data-tb]').forEach(x => cd[x.dataset.tb] = x.checked ? 1 : 0); if (!LIVE) { toast('Đã lưu (bản xem trước).'); return; } try { await goiMayChu('tbCaiDat', cd); toast('Đã lưu cài đặt thông báo.'); } catch (e) { toast(e.message); } });
-  const nut = $('#tbMay'); if (nut) nut.onclick = async () => { nut.disabled = true; try { if (sub) await tatThongBao(sub); else await batThongBao(tt.pub); moThongBao(); } catch (e) { nut.disabled = false; toast(e.message); } };
+  const nut = $('#tbMay'); if (nut) nut.onclick = async () => { const tra = banNut(nut, sub ? 'Đang tắt…' : 'Đang bật…'); try { if (sub) await tatThongBao(sub); else await batThongBao(tt.pub); moThongBao(); } catch (e) { tra(); toast(e.message); } };
 }
 const b64uBytes = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '='.repeat((4 - s.length % 4) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function batThongBao(pub) {
@@ -5604,8 +5619,8 @@ if ($('#tnList')) {
   $('#tnTim').oninput = veTenTK;
   $('#tnAdd').onclick = () => { const e = $('#tnEm').value.trim().toLowerCase(), n = $('#tnTen').value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { toast('Email chưa hợp lệ.'); return; } if (!n) { toast('Nhập tên.'); return; }
     TN_SUA = TN_SUA || Object.assign({}, TEN_HIEN); TN_SUA[e] = n; $('#tnEm').value = ''; $('#tnTen').value = ''; $('#tnSave').disabled = false; veTenTK(); };
-  $('#tnSave').onclick = async () => { if (!TN_SUA) return; const b = $('#tnSave'); b.disabled = true;
-    try { TEN_HIEN = LIVE ? await goiMayChu('datTen', Object.entries(TN_SUA)) : Object.assign({}, TN_SUA); TN_SUA = null; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { b.disabled = false; toast(e.message); } };
+  $('#tnSave').onclick = async () => { if (!TN_SUA) return; const b = $('#tnSave'), tra = banNut(b, 'Đang lưu…');
+    try { TEN_HIEN = LIVE ? await goiMayChu('datTen', Object.entries(TN_SUA)) : (await new Promise(r => setTimeout(r, 450)), Object.assign({}, TN_SUA)); tra(); TN_SUA = null; b.disabled = true; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { tra(); b.disabled = false; toast(e.message); } };
   addEventListener('hashchange', () => { if (location.hash === '#chiase') veTenTK(); }); setTimeout(veTenTK, 500);
 }</script>
 <script>(function () {
