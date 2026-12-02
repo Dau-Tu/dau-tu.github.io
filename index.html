@@ -701,7 +701,7 @@ html.chia .view.gon.mo .cottrai{transform:none}
 .gcthe .thmoi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-top:1px solid var(--line)}.gcthe .thmoi input{flex:1;min-width:120px}
 .cvmau button{width:26px;height:26px}.laptc{display:flex;gap:8px;align-items:center;margin-top:10px}.laptc[hidden]{display:none}.laptc>input{flex:0 0 84px;width:84px}.laptc>select,.laptc>.cbw,.laptc>div{flex:1 1 0;min-width:0}.nhacw{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.nhacct{margin-top:10px}.nhacct[hidden]{display:none}
 .qtbox{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
-.qtst{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;align-items:center;margin-top:6px}
+.qthead{display:flex;gap:8px;align-items:center}.qtst{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:'n ten em nut';gap:8px;align-items:center;margin-top:12px}.qtst>.qtn{grid-area:n;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}.qtst>.qtten{grid-area:ten;margin:0}.qtst>.qtem{grid-area:em;margin:0}.qtst>.qtnut{grid-area:nut;display:flex;gap:4px}.qtnut button:disabled{opacity:.35}.qttb{margin-top:12px;margin-left:36px}
 .tbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .xnwrap{max-width:520px;margin:40px auto;padding:0 16px}
 @media(max-width:900px),(orientation:landscape) and (max-height:500px){
@@ -709,10 +709,13 @@ html.chia .view.gon.mo .cottrai{transform:none}
   .cvr.hd{display:none}.cvr{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:9px 2px}.cvr .ng,.cvr .hn{grid-column:1;font-size:12.5px;color:var(--mute);text-align:left}.cvr .ac{grid-column:2;grid-row:1/span 3;align-self:center}
   .cvg2{grid-template-columns:minmax(0,1fr)}.cvg2>.cvct{display:none}
   .cvkv{grid-template-columns:100px minmax(0,1fr)}
-  .cvtool{gap:3px}.cvtool .grow{flex:1 1 100%}#cvNut{gap:3px;flex-wrap:wrap}#cvNut .cvloc{flex:0 0 146px;width:146px}#cvNut .pvthu .tx{display:none}
+  .cvtool{gap:3px}.cvtool .grow{flex:1 1 100%}#cvNut{gap:3px;flex-wrap:nowrap;flex:1 1 100%;min-width:0}#cvNut .cvloc{flex:0 0 146px;width:146px}#cvNut>button{min-height:40px;height:40px}#cvNut>.cvloc+button{margin-left:auto}#cvNut .pvthu .tx{display:none}
   .cvsumtb .ldai{display:none}.cvsumtb .lngan{display:inline}.cvsumtb th{font-size:11.5px}.cvsumtb th+th,.cvsumtb td+td{min-width:48px;padding:8px 4px}
-  .qtst{grid-template-columns:auto minmax(0,1fr) auto}.qtst .em{grid-column:2/span 2}
-}</style>
+  .qtbox{padding:8px}.qtst{grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:'n ten nut' '. em em';gap:11px 6px;margin-top:11px}.qtnut .i{width:40px;height:40px}.qttb{margin-left:32px;margin-top:8px}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:640px){.qtst{grid-template-columns:26px minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:'n ten em nut';gap:6px}}
+#cvNut{flex-wrap:nowrap;align-items:flex-end}#cvNut>button{min-height:40px;height:40px}#cvNut.g1>button:not(.p):has(svg) .bt,#cvNut.g2>button:has(svg) .bt,#cvNut.g1>button:not(.p) .tx,#cvNut.g2>button .tx{display:none}#cvNut.g1>button:not(.p):has(svg),#cvNut.g2>button:has(svg){padding-inline:0;width:40px;min-width:40px}
+.cbx-tag{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:0;pointer-events:none}.cbx-tag .ic{width:16px;height:16px}.cbx.comau>.cbi{padding-left:34px}.cbx:not(.comau)>.cbx-tag{display:none}.cbl .cbtag{width:15px;height:15px;margin-right:7px;vertical-align:-3px}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -4538,7 +4541,8 @@ function ganCombo(sel) {
   mt.addEventListener('mousedown', e => { e.preventDefault(); if (cbMo && cbMo.sel === sel) { dongCb(); return; } inp.focus(); });
   const chu = () => { const o = sel.options[SEL_I.get.call(sel)]; return o && o.value !== '' ? o.textContent.trim() : ''; };
   const goiY = () => { const o = rong(); return o ? o.textContent.trim() : ''; };
-  const dongBo = () => { if (!(cbMo && cbMo.sel === sel)) inp.value = chu(); inp.placeholder = goiY() || sel.getAttribute('placeholder') || ''; const o = rong(); x.hidden = !o || !SEL_V.get.call(sel) || sel.disabled; inp.disabled = sel.disabled; w.classList.toggle('tat', sel.disabled); };
+  const dongBo = () => { if (!(cbMo && cbMo.sel === sel)) inp.value = chu(); inp.placeholder = goiY() || sel.getAttribute('placeholder') || ''; const o = rong(); x.hidden = !o || !SEL_V.get.call(sel) || sel.disabled; inp.disabled = sel.disabled; w.classList.toggle('tat', sel.disabled);
+    { const so = sel.options[SEL_I.get.call(sel)], m = so && so.dataset.mau; w.classList.toggle('comau', !!m); if (m) { let ti = w.querySelector('.cbx-tag'); if (!ti) { ti = document.createElement('span'); ti.className = 'cbx-tag'; ti.innerHTML = '<svg class="ic"><use href="#i-tag"/></svg>'; w.insertBefore(ti, inp); } ti.style.color = m; } } };
   const bao = () => { dongBo(); sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); };
   Object.defineProperty(sel, 'value', { configurable: true, get() { return SEL_V.get.call(this); }, set(v) { SEL_V.set.call(this, v); dongBo(); } });
   Object.defineProperty(sel, 'selectedIndex', { configurable: true, get() { return SEL_I.get.call(this); }, set(v) { SEL_I.set.call(this, v); dongBo(); } });
@@ -4554,7 +4558,7 @@ function ganCombo(sel) {
       box.addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('[data-i]'); if (it) chon(+it.dataset.i); }); }
     const dang = SEL_I.get.call(sel); idx = loc ? (L.length ? 0 : -1) : L.findIndex(o => o.index === dang); let nhom = null;
     box.innerHTML = L.map((o, k) => { let h = ''; const g = o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : null; if (g !== nhom) { nhom = g; if (g) h = '<div class="cbg">' + esc(g) + '</div>'; }
-      return h + '<div data-i="' + o.index + '" role="option" class="' + (k === idx ? 'on' : '') + (o.index === dang ? ' dc' : '') + (o.disabled ? ' none' : '') + '"><span>' + (ts.length ? hl(o.textContent.trim(), ts) : esc(o.textContent.trim())) + '</span>' + (o.index === dang && o.value !== '' ? '<b>✓</b>' : '') + '</div>'; }).join('') || '<div class="none">Không có mục phù hợp</div>';
+      return h + '<div data-i="' + o.index + '" role="option" class="' + (k === idx ? 'on' : '') + (o.index === dang ? ' dc' : '') + (o.disabled ? ' none' : '') + '"><span>' + (o.dataset.mau ? '<svg class="ic cbtag" style="color:' + esc(o.dataset.mau) + '"><use href="#i-tag"/></svg>' : '') + (ts.length ? hl(o.textContent.trim(), ts) : esc(o.textContent.trim())) + '</span>' + (o.index === dang && o.value !== '' ? '<b>✓</b>' : '') + '</div>'; }).join('') || '<div class="none">Không có mục phù hợp</div>';
     cbMo.viTri = () => datViTriCb(box, w); cbMo.viTri();
     const on = box.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   };
@@ -5160,15 +5164,22 @@ function veCV() {
   const nut = $('#cvNut'); nut.innerHTML = '';
   if (CV_TAB !== 'ghichu') nut.insertAdjacentHTML('beforeend', '<label class="f cvloc" title="Việc đã xong, hồ sơ đã kết thúc trong kỳ này (việc đang làm luôn hiện)">Kỳ<select id="cvKy">' + [['thang', 'Tháng này'], ['quy', 'Quý này'], ['nam', 'Năm nay'], ['tat', 'Tất cả']].map(([k, x]) => '<option value="' + k + '"' + (CV_KY === k ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>');
   else nut.insertAdjacentHTML('beforeend', '<label class="f cvloc">Lọc<select id="cvThe"><option value="">Tất cả</option><option value="st:chua"' + (CV_THE === 'st:chua' ? ' selected' : '') + '>Chưa xong</option><option value="st:xong"' + (CV_THE === 'st:xong' ? ' selected' : '') + '>Đã xong</option>'
-    + ((CV.the || []).filter(x => x.ai === cvMe().email || CV.gc.some(g => (g.the || []).includes(x.id))).map(x => '<option value="' + esc(x.id) + '"' + (CV_THE === x.id ? ' selected' : '') + '>Thẻ: ' + esc(x.ten) + '</option>').join('') || '<option value="" disabled>Thẻ: chưa có thẻ nào</option>')
+    + '<optgroup label="Thẻ">' + ((CV.the || []).filter(x => x.ai === cvMe().email || CV.gc.some(g => (g.the || []).includes(x.id))).map(x => '<option value="' + esc(x.id) + '" data-mau="' + esc(x.mau) + '"' + (CV_THE === x.id ? ' selected' : '') + '>' + esc(x.ten) + '</option>').join('') || '<option value="" disabled>Chưa có thẻ nào</option>') + '</optgroup>'
     + '<option value="ql:the">Quản lý thẻ…</option></select></label>');
   { const ky = $('#cvKy'); if (ky) ky.onchange = () => { CV_KY = ky.value; veCV(); }; const th = $('#cvThe'); if (th) th.onchange = () => { if (th.value === 'ql:the') { th.value = CV_THE; th.dispatchEvent(new Event('input')); cvSuaThe(); return; } CV_THE = th.value; veCV(); }; }
   if (!LIVE) nut.appendChild(cvTip(mkBtn(ic('send') + '<span class="tx">Thư đã gửi (' + CV_PV.thu.length + ')</span>', cvXemThu, 'pvthu'), 'Bản xem trước: các email hệ thống sẽ gửi'));
   if ((CV_TAB === 'viec' || CV_TAB === 'dagiao') && CV.giao) nut.appendChild(mkBtn(ic('plus') + 'Giao việc', () => cvGiao(), 'p'));
-  if (CV_TAB === 'trinh') { if (isAdmin()) nut.appendChild(mkBtn(ic('edit') + 'Quy trình', cvSuaQT)); nut.appendChild(mkBtn(ic('plus') + 'Trình mới', () => cvTrinhMoi(), 'p')); }
+  if (CV_TAB === 'trinh') { nut.appendChild(mkBtn(ic('plus') + 'Trình mới', () => cvTrinhMoi(), 'p')); if (isAdmin()) nut.appendChild(mkBtn(ic('edit') + 'Quy trình', cvSuaQT)); }
   if (CV_TAB === 'ghichu') nut.appendChild(mkBtn(ic('plus') + 'Ghi chú', () => cvSuaGC(), 'p'));
   ({ viec: veViec, dagiao: veDaGiao, trinh: veTrinh, ghichu: veGhiChu })[CV_TAB]();
+  gonCvNut();
 }
+function gonCvNut() {
+  const n = $('#cvNut'); if (!n || !n.offsetParent) return; [...n.querySelectorAll('button')].forEach(chuanNut);
+  const tran = () => n.scrollWidth > n.clientWidth + 1 || [...n.children].some(c => c.offsetTop >= n.children[0].offsetTop + n.children[0].offsetHeight - 4);
+  n.classList.remove('g1', 'g2'); if (!tran()) return; n.classList.add('g1'); if (!tran()) return; n.classList.add('g2');
+}
+addEventListener('resize', () => { if (CV && !$('#v-congviec').hidden) gonCvNut(); });
 $$('[data-cvt]').forEach(b => b.onclick = () => { CV_TAB = b.dataset.cvt; CV_TIM = ''; veCV(); });
 if (!LIVE) $('#role').addEventListener('change', () => { CV_LOC.trinh = ''; CV_CHON = ''; setTimeout(() => cvNap(true), 0); });
 $('#cvTiles').onclick = e => { const t = e.target.closest('[data-tl]'); if (!t) return; CV_LOC[cvKhoaLoc()] = t.dataset.tl; CV_CHON = ''; veCV(); };
@@ -5390,10 +5401,12 @@ function cvTrinhMoi(r) {
 }
 function cvSuaQT() {
   let ds = JSON.parse(JSON.stringify(CV.qt));
-  const ve = () => { $('#qtDs').innerHTML = ds.map((q, i) => '<div class="qtbox" data-q="' + i + '"><div style="display:flex;gap:8px;align-items:center"><label class="f" style="flex:1">Tên quy trình<input type="text" data-k="ten" value="' + esc(q.ten) + '"></label><button type="button" class="d" data-xq title="Xóa quy trình">' + ic('trash') + '</button></div>'
-      + q.buoc.map((b, k) => '<div class="qtst" data-b="' + k + '"><span class="cvbuoc" style="margin:0"><span class="d">' + (k + 1) + '</span></span><input type="text" data-k="bten" placeholder="Tên bước" value="' + esc(b.ten) + '" aria-label="Tên bước ' + (k + 1) + '"><input type="email" class="em" data-k="bem" list="dlCvNguoi" placeholder="Email người duyệt" value="' + esc(b.em) + '" aria-label="Email người duyệt bước ' + (k + 1) + '">'
-        + '<span style="display:flex;gap:4px"><button type="button" class="i" data-len title="Lên" aria-label="Lên">' + ic('up') + '</button><button type="button" class="i" data-xuong title="Xuống" aria-label="Xuống">' + ic('down') + '</button><button type="button" class="i" data-xb title="Bỏ bước" aria-label="Bỏ bước">' + ic('x') + '</button></span></div>').join('')
-      + '<button type="button" data-tb style="margin-top:8px">' + ic('plus') + 'Thêm bước</button></div>').join(''); };
+  const ve = () => { $('#qtDs').innerHTML = ds.map((q, i) => '<div class="qtbox" data-q="' + i + '"><div class="qthead"><label class="f" style="flex:1">Tên quy trình<input type="text" data-k="ten" value="' + esc(q.ten) + '"></label><button type="button" class="d" data-xq title="Xóa quy trình">' + ic('trash') + '</button></div>'
+      + q.buoc.map((b, k) => '<div class="qtst" data-b="' + k + '"><span class="qtn">' + (k + 1) + '</span>'
+        + '<label class="f qtten">Tên bước<input type="text" data-k="bten" value="' + esc(b.ten) + '"></label>'
+        + '<label class="f qtem">Email người duyệt<input type="text" inputmode="email" autocapitalize="off" spellcheck="false" data-k="bem" list="dlCvNguoi" value="' + esc(b.em) + '"></label>'
+        + '<span class="qtnut"><button type="button" class="i" data-len title="Lên" aria-label="Lên"' + (k ? '' : ' disabled') + '>' + ic('up') + '</button><button type="button" class="i" data-xuong title="Xuống" aria-label="Xuống"' + (k < q.buoc.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button><button type="button" class="i" data-xb title="Bỏ bước" aria-label="Bỏ bước"' + (q.buoc.length > 1 ? '' : ' disabled') + '>' + ic('x') + '</button></span></div>').join('')
+      + '<button type="button" class="qttb" data-tb>' + ic('plus') + 'Thêm bước</button></div>').join(''); };
   const b = cvTip(huyCapNhat(async () => { try { await cvGoi('luuQT', ds); closeModal(); toast('Đã lưu quy trình. Áp dụng cho hồ sơ trình mới.'); } catch (e) { toast(e.message); } }), 'Áp dụng cho hồ sơ trình mới; hồ sơ đang chạy giữ quy trình lúc gửi');
   openModal('Quản lý quy trình duyệt', '<div id="qtDs"></div><button type="button" id="qtThem">' + ic('plus') + 'Thêm quy trình</button><datalist id="dlCvNguoi">' + (CV.nguoi || []).map(n => '<option value="' + esc(n[0]) + '">' + esc(n[1]) + '</option>').join('') + '</datalist>', { size: 'w', foot: [b] });
   ve();
