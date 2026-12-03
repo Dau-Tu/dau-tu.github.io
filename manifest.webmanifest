@@ -1,8 +1,10 @@
 {
   "name": "Cổng hồ sơ Đầu tư",
   "short_name": "Hồ sơ ĐT",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "display": "standalone",
   "background_color": "#f2f6f7",
   "theme_color": "#0f6b8a",

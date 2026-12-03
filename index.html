@@ -599,7 +599,7 @@ h3 .goiy,.xdtinh .goiy{vertical-align:2px}
  #menuDot:not([hidden]){display:block}.acctmenu{display:none!important}
  .mnacc{display:flex;flex-direction:column;gap:2px;padding-top:8px;margin-top:8px;border-top:1px solid var(--line);flex:none}.mnacc button{justify-content:flex-start;border:0;background:transparent;height:42px;padding:0 12px;border-radius:10px;font-size:14px;color:var(--ink)}.mnacc #mnOut{color:var(--bad,#b91c1c)}
  .mdot{position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--bad,#dc2626);box-shadow:0 0 0 2px var(--bg)}
- nav#tabs.tabs{position:fixed!important;top:0!important;left:0;bottom:0;width:calc(min(300px,84vw) + env(safe-area-inset-left,0px));z-index:60;margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:0;border-radius:0 18px 18px 0;padding:max(12px,env(safe-area-inset-top,0px)) 10px max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));transform:translateX(-104%);visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s}
+ nav#tabs.tabs{position:fixed!important;top:0!important;left:0;bottom:0;width:calc(min(300px,84vw) + env(safe-area-inset-left,0px));z-index:60;margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:0;border-radius:0 18px 18px 0;padding:max(12px,env(safe-area-inset-top,0px)) 10px max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));transform:translateX(calc(-100% - 48px));box-shadow:none;visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s}
  html.menumo nav#tabs.tabs{transform:none;visibility:visible;transition:transform .26s ease;box-shadow:6px 0 28px rgba(0,0,0,.25)}
  .mnen{display:block;position:fixed;inset:0;z-index:59;background:rgba(10,25,35,.42);opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s linear .26s}
  html.menumo .mnen{opacity:1;visibility:visible;transition:opacity .26s ease}
@@ -679,7 +679,7 @@ html.chia .view.gon.mo .cottrai{transform:none}
 .cvlog{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:8px;padding-top:6px;display:flex;flex-direction:column;gap:2px}
 .cvnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .cvnc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--panel);min-height:96px;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--nm,var(--line))}
-.cvnc b{font-weight:600;overflow-wrap:anywhere}.cvnc .nd{font-size:13px;color:var(--mute);white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.cvnc b{font-weight:600;overflow-wrap:anywhere}.cvnc .nd{font-size:13px;color:var(--mute);overflow:hidden}.cvnc .nd .gctx{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.gcln{display:flex;gap:8px;align-items:flex-start;padding:5px 0;margin:-1px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--ink)}.gcln>span{min-width:0;overflow-wrap:anywhere;padding-top:1px}.gcln.xong>span{color:var(--mute)}.gcck{flex:none;width:20px;height:20px;border:2px solid var(--mute);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#fff}.gcln.xong .gcck{background:var(--brand);border-color:var(--brand)}.gcck .ic{width:14px;height:14px;stroke-width:3}
 .cvnc .ft{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.cvnc .ft:first-of-type{margin-top:auto}.cvnc .ftc .pill{max-width:100%;overflow-wrap:anywhere;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cvnc .cua{color:var(--mute);font-size:12px;margin-top:-2px}
 .emchip{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--panel);position:relative;min-height:42px}
 .emchip>span{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:8px;padding:2px 4px 2px 8px;font-size:13px;max-width:100%}
@@ -716,7 +716,67 @@ html.chia .view.gon.mo .cottrai{transform:none}
 @media (orientation:landscape) and (max-height:500px) and (min-width:640px){.qtst{grid-template-columns:26px minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:'n ten em nut';gap:6px}}
 #cvNut{flex-wrap:nowrap;align-items:flex-end}#cvNut>button{min-height:40px;height:40px}#cvNut.g1>button:not(.p):has(svg) .bt,#cvNut.g2>button:has(svg) .bt,#cvNut.g1>button:not(.p) .tx,#cvNut.g2>button .tx{display:none}#cvNut.g1>button:not(.p):has(svg),#cvNut.g2>button:has(svg){padding-inline:0;width:40px;min-width:40px}
 .cbx-tag{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:0;pointer-events:none}.cbx-tag .ic{width:16px;height:16px}.cbx.comau>.cbi{padding-left:34px}.cbx:not(.comau)>.cbx-tag{display:none}.cbl .cbtag{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
-button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{border-color:color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor}</style>
+button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{border-color:color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor}
+.tbds{margin-top:6px;display:grid;gap:3px}.tbd{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mut)}.tbd b{color:var(--ink);font-weight:600}.tbdc{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateY(-1px)}.tbdc.ok{background:var(--ok,#1D9E75)}.tbdc.loi{background:var(--bad,#dc2626)}
+.tnthem,#tnList .tnr{display:grid;grid-template-columns:minmax(0,1.2fr) 132px minmax(0,1fr);gap:8px;align-items:center}.tnthem{grid-template-columns:minmax(0,1.2fr) 132px minmax(0,1fr) auto}#tnList .tnr .cbx .cbx-x{display:none}.tnthem>button{height:40px;min-height:40px}@media (max-width:600px){.tnthem{grid-template-columns:132px minmax(0,1fr) auto;gap:3px 6px}.tnthem #tnEm{grid-column:1/-1}#tnList .tnr{grid-template-columns:132px minmax(0,1fr);gap:3px 6px}#tnList .tnr>.nd{grid-column:1/-1}#tnList .tnr.hd{display:none}}
+input[type=datetime-local],input[type=date],input[type=time],input[type=month]{min-width:0;max-width:100%;box-sizing:border-box}
+@supports (-webkit-touch-callout:none){input[type=datetime-local],input[type=date],input[type=time],input[type=month]{width:100%;-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left;margin:0}}
+.cvtiles.nam{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:900px),(orientation:landscape) and (max-height:500px){.cvtiles.nam{grid-template-columns:repeat(6,minmax(0,1fr))}.cvtiles.nam>.tl{grid-column:span 2}.cvtiles.nam>.tl:nth-child(-n+2){grid-column:span 3}}
+.cvtool{flex-wrap:nowrap}.cvsxn{flex:none;width:40px;height:40px;min-height:40px}.cvsxp{position:fixed;z-index:320;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px}.cvsxt{font-size:12px;color:var(--mute);padding:6px 10px 4px}.cvsxp button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:0;background:none;min-height:40px;padding:0 10px;border-radius:8px;color:var(--ink);font-weight:500;text-align:left}.cvsxp button:hover,.cvsxp button[aria-checked=true]{background:var(--soft)}.cvsxp button .ic{color:var(--brand);width:16px;height:16px}
+.cvsxn.on{border-color:var(--brand);color:var(--brand);background:var(--soft)}.cvsxg{height:1px;background:var(--line);margin:4px 6px}
+.cvnc{position:relative}.cvnc>b{display:block;padding-right:40px}.cvnc .gcsua{position:absolute;top:6px;right:6px;width:36px;height:36px;min-height:36px;border:0;background:transparent;color:var(--mute)}.cvnc .gcsua:hover{color:var(--brand);background:var(--soft)}.cvnc .nd{max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-right:-6px;padding-right:6px}.cvnc{cursor:pointer}@media (max-width:900px),(orientation:landscape) and (max-height:500px){.cvnc .gcsua{width:40px;height:40px;min-height:40px;top:4px;right:4px}.cvnc>b{padding-right:42px;min-height:30px}}
+.cvnc .nd.cuon{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.datag{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:0;height:auto;padding:2px 8px;margin:2px 0 0;border:0;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;text-align:left;vertical-align:middle}.datag .ic{width:12px;height:12px;flex:none}.datag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.datag:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+.cvr .nd .datag{display:flex;width:max-content;margin-top:3px}.dakv{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dahs{min-height:30px;height:30px;padding:0 10px;font-size:13px}
+.cvdabar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;margin:0 0 8px;padding:6px 6px 6px 12px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--brand) 6%,var(--panel))}.cvdabar .datag{margin:0;font-size:13px}.cvdabar>.i{margin-left:auto;width:36px;height:36px;min-height:36px}
+.cvtrlk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border:1px dashed color-mix(in srgb,var(--brand) 40%,var(--line));border-radius:12px;background:var(--panel);font-size:13px}.cvtrlk .ti{display:inline-flex;align-items:center;gap:6px;color:var(--mute);margin-right:4px}.cvtrlk .ti .ic{width:16px;height:16px}.trlk{min-height:30px;height:30px;padding:0 4px;border:0;background:transparent;box-shadow:none;font-size:13px;font-weight:500;color:var(--ink)}.trlk b{color:var(--brand)}.trlk:hover{text-decoration:underline;background:transparent}.cvtrlk .trsep{color:var(--line)}
+@media (max-width:900px),(orientation:landscape) and (max-height:500px){.cvtrlk{flex-wrap:nowrap;gap:2px;padding:0 6px 0 10px;overflow-x:auto;scrollbar-width:none}.cvtrlk .ti .tx{display:none}.trlk{min-height:40px;height:40px;white-space:nowrap;flex:none}}
+.cvdabar .datag{min-width:0;flex:0 1 auto}.cvdabar .dahs{flex:none;height:36px;min-height:36px}@media (max-width:900px),(orientation:landscape) and (max-height:500px){.cvdabar{margin-bottom:3px;padding-left:10px}.cvdabar>.note{display:none}.cvdabar .dahs{width:40px;height:40px;min-height:40px;padding:0;justify-content:center}.cvdabar .dahs .tx{display:none}.cvdabar>.i{width:40px;height:40px;min-height:40px}.cvtrlk{margin:3px 0}}
+.hsds{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.hslq{display:inline-flex;align-items:center;max-width:100%;min-width:0;border-radius:999px;background:var(--soft)}
+.hslq .hsxem{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0;max-width:100%;height:auto;min-height:26px;padding:2px 10px 2px 8px;border:0;border-radius:999px;background:transparent;color:var(--brand);font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:none}
+.hslq .hsxem>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.hslq .hsxem .ic{width:13px;height:13px;flex:none}
+.hslq .hsxem:hover>span{text-decoration:underline}
+.hslq .hsbo{border:0;background:transparent;width:24px;height:24px;min-height:0;min-width:0;padding:0;margin-left:-6px;color:var(--mute);box-shadow:none}
+.hsds.day{flex-direction:column;align-items:stretch;gap:4px;width:100%}
+.hslq.day{display:flex;border-radius:8px;background:transparent;border:1px solid var(--line)}
+.hslq.day .hsxem{display:flex;width:100%;padding:5px 10px;border-radius:8px;font-size:12.5px}
+.hslq.day .hsxem:hover{background:var(--soft)}
+.emchip>.hslq{padding:0}
+.emgy .hsgy{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline}.emgy .hsgy small{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emgy .hsgy>span{grid-column:1/-1;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emgy .none{padding:8px 10px;color:var(--mute);cursor:default;font-size:13px}
+@media (max-width:900px),(orientation:landscape) and (max-height:500px){.hslq .hsxem{min-height:32px}.hslq .hsbo{width:32px;height:32px}}
+.cvtop{position:sticky;top:0;z-index:6;background:var(--bg)}
+#cvTool .cvtool{margin:0;padding:0 0 8px}
+@media (max-width:900px),(orientation:landscape) and (max-height:500px){.cvtop{top:var(--navh,52px)}#cvTool .cvtool{padding-bottom:3px}}
+@media (max-height:560px){.cvtop{position:static}}
+@media (min-width:901px) and (min-height:561px){.cvg2>.cvct{position:sticky;top:calc(var(--cvtoph,0px) + 8px);max-height:calc(100dvh - var(--cvtoph,0px) - 24px);overflow-y:auto;overscroll-behavior:contain}}
+html,main{scrollbar-gutter:stable}
+.cvnt{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));align-items:stretch}
+.cvnc{height:196px;overflow:hidden;gap:5px}.cvnc:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}.cvnc:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cvnc>.gct{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}.cvnc>.gct .ic{width:14px;height:14px;margin-right:4px;vertical-align:-2px;color:var(--brand)}
+.cvnc .cua{flex:none}
+.gcvc{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mute);flex:none}.gcvc b{color:var(--ink)}.gcvc i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brand) var(--p),var(--soft) var(--p))}.gcvc.het b{color:var(--ok)}.gcvc.het i{background:var(--ok)}
+.gctt{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.gcda{display:flex;min-width:0;flex:none}.gcda .datag{max-width:100%;margin:0}
+.gcvb{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute);flex:none}.gcvb .ic{width:14px;height:14px;color:var(--brand)}.gcvb b{color:var(--ink)}
+.cvnc>.ft{margin-top:auto!important;flex-wrap:nowrap;overflow:hidden;flex:none}.cvnc>.ft .pill{margin:0;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;-webkit-line-clamp:unset}.cvnc>.ft .pill .ic{width:12px;height:12px}
+.gcxem h4{margin:0 0 8px;font-size:16px;overflow-wrap:anywhere}.gcxem h4 .ic{width:15px;height:15px;margin-right:4px;vertical-align:-2px;color:var(--brand)}
+.gcxem .gcvc{margin-bottom:8px;max-width:320px}
+.gcxem .nd{font-size:14px;padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}.gcxem .nd .gctx{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.gcxem .gcln{padding:7px 0}.gcxem .gcln:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-radius:6px}
+.gcnh{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--warn);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gcnh .ic{width:14px;height:14px;flex:none}.gcnh.qua{color:var(--bad)}
+.cvnc{height:220px}
+.cvr .nd .nhp{display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;margin:3px 0 0;padding:2px 8px;font-size:12px;line-height:1.2}.cvr .nd .nhp .ic{width:12px;height:12px;flex:none}.cvr .nd .nhp+.datag{margin-top:3px}
+.pvthu2{display:inline-flex;align-items:center;gap:4px;height:26px;min-height:26px;padding:0 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--brand)}.pvthu2 .ic{width:14px;height:14px}
+.nhapn{position:relative}.nhapn.co::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.nhds{display:flex;flex-direction:column;gap:6px}
+.nhit{display:flex;align-items:stretch;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.nhit .nhmo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;height:auto;min-height:0;padding:9px 12px;border:0;border-radius:12px;background:transparent;text-align:left;box-shadow:none;color:var(--ink);font-weight:400}
+.nhit .nhmo:hover{background:var(--soft)}.nhit .nhmo b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nhit .nhmo small{color:var(--mute);font-size:12.5px}.nhit .nhmo .pill{margin:0}
+.nhit .nhxoa{flex:none;align-self:center;margin-right:6px;width:36px;height:36px;min-height:36px;border:0;background:transparent;color:var(--bad)}
+@media (max-width:900px),(orientation:landscape) and (max-height:500px){#cvNut .nhapn .tx{display:none}#cvNut .nhapn{width:40px;padding:0;justify-content:center}.nhit .nhxoa{width:40px;height:40px;min-height:40px}}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -741,7 +801,7 @@ button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{bord
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-canhbao" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-ghichu" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5"/></symbol><symbol id="i-gop" viewBox="0 0 24 24"><path d="M6 4v5a5 5 0 0 0 5 5h7M6 20v-5M14 10l4 4-4 4"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="2"/><path d="M8 9.5l1.6 1.6L12.5 8M8 15.5l1.6 1.6 2.9-3.1M14.5 10h2.5M14.5 16h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.2 1.2 0 0 1 0 1.7l-6.5 6.5a1.2 1.2 0 0 1-1.7 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2H4.5zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-draft" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3l5 5v2"/><path d="M13 3v5h5"/><path d="M19.2 13.3a1.6 1.6 0 0 1 2.3 2.3L16 21.1l-3 .7.7-3z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
 </defs></svg>
 <div class="app">
 <header>
@@ -752,12 +812,12 @@ button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{bord
   <div class="acctmenu" id="acctMenu" hidden><div class="am-h"><b id="amEmail"></b><span id="amRole"></span></div><button type="button" id="btnTB">Thông báo</button><button type="button" id="btnSwitch">Đổi tài khoản</button><button type="button" id="btnOut">Đăng xuất</button></div>
  </div>
 </header>
-<div class="pvbar" id="pvBar" title="Chỉ có trong bản xem trước, bản chạy thật không có thanh này"><span>Xem trước</span><select id="role" aria-label="Xem với vai trò"><option value="admin">Admin</option><option value="leader">Lãnh đạo</option><option value="staff">Cán bộ</option><option value="guest">Khách</option></select></div>
+<div class="pvbar" id="pvBar" title="Chỉ có trong bản xem trước, bản chạy thật không có thanh này"><span>Xem trước</span><button type="button" class="pvthu2" id="pvThu" title="Bản xem trước: các email hệ thống sẽ gửi" aria-label="Thư đã gửi"><svg class="ic"><use href="#i-send"></use></svg><b id="pvThuN">0</b></button><select id="role" aria-label="Xem với vai trò"><option value="admin">Admin</option><option value="leader">Lãnh đạo</option><option value="staff">Cán bộ</option><option value="guest">Khách</option></select></div>
 <div class="body">
  <div class="mnen" id="mNen"></div>
  <nav class="tabs" id="tabs" aria-label="Chức năng">
   <div class="mnhead"><span class="av" id="mnAv"></span><div class="mnid"><b id="mnEm"></b><small id="mnRole"></small></div><button type="button" class="i mndong" id="mnDong" aria-label="Đóng menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <a href="#tracuu" data-v="tracuu">Tra cứu hồ sơ</a><a href="#congviec" data-v="congviec">Công việc <span class="reqn" id="cvN" hidden></span></a><a href="#tiendo" data-v="tiendo">Tiến độ dự án</a><a href="#thongke" data-v="thongke">Thống kê</a><a href="#ktxh" data-v="ktxh">Kinh tế – xã hội</a><a href="#xhh" data-v="xhh">Chính sách XHH</a><a href="#tailen" data-v="tailen">Tải hồ sơ</a><a href="#lichsu" data-v="lichsu" data-admin="1">Lịch sử tải và sửa</a><a href="#capnhat" data-v="capnhat">Cập nhật văn bản <span class="reqn" id="reqN" hidden></span></a>
+  <a href="#tracuu" data-v="tracuu">Tra cứu hồ sơ</a><a href="#congviec" data-v="congviec">Quản lý công việc <span class="reqn" id="cvN" hidden></span></a><a href="#tiendo" data-v="tiendo">Tiến độ dự án</a><a href="#thongke" data-v="thongke">Thống kê</a><a href="#ktxh" data-v="ktxh">Kinh tế – xã hội</a><a href="#xhh" data-v="xhh">Chính sách XHH</a><a href="#tailen" data-v="tailen">Tải hồ sơ</a><a href="#lichsu" data-v="lichsu" data-admin="1">Lịch sử tải và sửa</a><a href="#capnhat" data-v="capnhat">Cập nhật văn bản <span class="reqn" id="reqN" hidden></span></a>
   <a href="#duan" data-v="duan" data-admin="1">Quản lý dự án</a><a href="#chiase" data-v="chiase" data-admin="1">Quản lý chia sẻ</a>
   <button type="button" class="navedit" id="navEdit" data-admin="1" title="Sắp xếp thứ tự và sửa tên các tab"><svg class="ic"><use href="#i-edit"/></svg><span>Chỉnh sửa menu</span></button>
   <div class="mnacc"><button type="button" id="mnTB">Thông báo</button><button type="button" id="mnSwitch">Đổi tài khoản</button><button type="button" id="mnOut">Đăng xuất</button></div>
@@ -786,6 +846,7 @@ button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{bord
  </div>
  <div class="listhead"><select id="fNhom" aria-label="Nhóm hồ sơ"></select><button class="i" id="btnFold" title="Thu gọn khu vực tìm kiếm" aria-label="Thu gọn khu vực tìm kiếm"><svg class="ic"><use href="#i-up"/></svg></button></div></div>
  <div class="stat" hidden><span id="cnt"></span><span id="ms"></span></div>
+ <div class="cvtrlk" id="cvTrLk" hidden></div>
  <ul class="res" id="res"></ul>
  <div class="btns" style="justify-content:center"><button id="more" hidden>Hiện thêm</button></div>
 </section>
@@ -908,9 +969,13 @@ button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{bord
 
 <!-- QUẢN LÝ CHIA SẺ -->
 <section id="v-congviec" class="view" hidden>
- <div class="chead cvhead"><div class="cvtabs" role="tablist" aria-label="Mục công việc"><button type="button" role="tab" data-cvt="trinh"><span class="tx">Trình duyệt</span><span class="cvdot" id="cvTrN" hidden></span></button><button type="button" role="tab" data-cvt="dagiao" hidden>Việc đã giao</button><button type="button" role="tab" data-cvt="viec">Việc của tôi</button><button type="button" role="tab" data-cvt="ghichu">Ghi chú</button></div>
+ <div class="cvtop" id="cvTop">
+ <div class="chead cvhead"><div class="cvtabs" role="tablist" aria-label="Mục công việc"><button type="button" role="tab" data-cvt="trinh"><span class="tx">Trình duyệt</span><span class="cvdot" id="cvTrN" hidden></span></button><button type="button" role="tab" data-cvt="viec">Công việc</button><button type="button" role="tab" data-cvt="ghichu">Lời nhắc</button></div>
   <div class="btns" id="cvNut"></div></div>
+ <div class="cvdabar" id="cvDaBar" hidden></div>
  <div class="cvtiles" id="cvTiles"></div>
+ <div id="cvTool"></div>
+ </div>
  <div class="panel cvpan" id="cvBody"></div>
 </section>
 <section id="v-chiase" class="view" hidden>
@@ -970,8 +1035,8 @@ button.dangchay{cursor:progress;opacity:1!important}button.dangchay .quay16{bord
   <div id="khList" style="margin-top:8px;display:flex;flex-direction:column;gap:6px"></div>
  </div>
  <div class="panel">
-  <h3>Tên tài khoản <span class="goiy" tabindex="0" data-goiy="Tên dùng trong email (Dear [Tên]) và ô chọn người nhận ở tab Công việc. Lần đầu đăng nhập, tên tự lấy từ tài khoản Google; sửa được tại đây.">i</span></h3>
-  <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;margin-top:8px"><input id="tnEm" type="email" placeholder="Email" aria-label="Email"><input id="tnTen" type="text" placeholder="Tên" aria-label="Tên"><button class="p" id="tnAdd">Thêm</button></div>
+  <h3>Tên tài khoản <span class="goiy" tabindex="0" data-goiy="Danh xưng và tên dùng trong email (Dear [Danh xưng] [Tên]) và ô chọn người nhận ở tab Công việc. Lần đầu đăng nhập, tên tự lấy từ tài khoản Google; sửa được tại đây.">i</span></h3>
+  <div class="g tnthem" style="margin-top:8px"><input id="tnEm" type="email" placeholder="Email" aria-label="Email"><select id="tnDx" aria-label="Danh xưng"></select><input id="tnTen" type="text" placeholder="Tên" aria-label="Tên"><button class="p" id="tnAdd">Thêm</button></div>
   <input id="tnTim" type="search" placeholder="Tìm email hoặc tên" style="margin-top:8px">
   <div class="cvls" id="tnList" style="margin-top:6px"></div>
   <div class="btns r" style="margin-top:8px"><button class="p" id="tnSave" disabled>Lưu tên</button></div>
@@ -1350,7 +1415,9 @@ function ganSuaTen(el, goc) {
   sp.onblur = () => xong(true);
 }
 const apTenBang = () => $$('.view h2:not([id]):not([data-t]), .view h3:not([id]):not([data-t])').forEach(h => { if (h.closest('#charts')) return; if (!h.dataset.goc && h.children.length) return; ganSuaTen(h, h.dataset.goc || h.textContent.trim()); });
+let M_LAN = 0;
 function openModal(title, bodyHtml, { size = '', foot = [], top = [], onClose } = {}) {
+  M_LAN++;
   $('#mTitle').textContent = title; if (size === 'xl') ganSuaTen($('#mTitle'), title); else { $('#mTitle').classList.remove('suatd'); delete $('#mTitle').dataset.goc; }
   { const cu = $('#mBody'), moi = cu.cloneNode(false); cu.replaceWith(moi); }
   $('#mBody').innerHTML = bodyHtml;
@@ -1423,7 +1490,16 @@ function ganDongHuy(b) {
   dat(false); const len = e => { if (!e.target.closest('.btns')) dat(true); }; vung.addEventListener('input', len); vung.addEventListener('change', len);
 }
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; (n.matches('button.huy') ? [n] : [...n.querySelectorAll('button.huy')]).forEach(ganDongHuy); }))).observe(document.body, { childList: true, subtree: true });
-function closeModal() { $('#modal').hidden = true; $('#mBody').innerHTML = ''; if (mOnClose) mOnClose(); mOnClose = null; }
+function closeModal() { $('#modal').hidden = true; $('#mBody').innerHTML = ''; const f = mOnClose; mOnClose = null; if (f) f(); }
+function moChong(fn) {
+  if ($('#modal').hidden) return fn();
+  const f = $('#mFoot'), tp = $('#mTopBtns'), cu = { title: $('#mTitle').textContent, body: $('#mBody'), cls: $('#mbox').className, foot: [...f.childNodes], footHidden: f.hidden, footCls: f.className, top: [...tp.childNodes], onClose: mOnClose, cuon: $('#mBody').scrollTop };
+  const lan = M_LAN; mOnClose = null; fn();
+  if (M_LAN === lan) { mOnClose = cu.onClose; return; }
+  mOnClose = () => { $('#mTitle').textContent = cu.title; $('#mTitle').classList.remove('suatd'); delete $('#mTitle').dataset.goc;
+    $('#mBody').replaceWith(cu.body); $('#mbox').className = cu.cls; tp.replaceChildren(...cu.top); f.replaceChildren(...cu.foot); f.hidden = cu.footHidden; f.className = cu.footCls;
+    mOnClose = cu.onClose; $('#modal').hidden = false; cu.body.scrollTop = cu.cuon; gonNut(); };
+}
 $('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
 function mkBtn(html, fn, cls = '') { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; if (cls) b.className = cls; b.onclick = fn; return b; }
@@ -1442,9 +1518,13 @@ function huyCapNhat(onSave) {
   b.mark = () => { if (b.dataset.dirty) return; b.dataset.dirty = 1; b.disabled = false; const d = $('#mFoot [data-dong]'); if (d) { d.hidden = false; d.textContent = 'Hủy'; d.classList.add('huy'); d.title = 'Bỏ thay đổi, đóng cửa sổ'; d.setAttribute('aria-label', 'Hủy'); } };
   return b;
 }
-const banPhimMo = () => { const vv = window.visualViewport; return vv && matchMedia('(pointer:coarse)').matches && innerHeight - vv.height > 120 ? vv : null; };
+const VV_GOC = {};
+const dangGoChu = () => { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range|color|file)$/.test(a.type) || a.isContentEditable); };
+function ghiVVGoc() { const vv = window.visualViewport; if (!vv || dangGoChu()) return; VV_GOC[innerWidth > innerHeight ? 'n' : 'd'] = vv.height * vv.scale; }
+const banPhimMo = () => { const vv = window.visualViewport; if (!vv || !matchMedia('(pointer:coarse)').matches) return null; ghiVVGoc(); const goc = Math.max(innerHeight, VV_GOC[innerWidth > innerHeight ? 'n' : 'd'] || 0); return goc - vv.height * vv.scale > 120 && dangGoChu() ? vv : null; };
+ghiVVGoc(); addEventListener('orientationchange', () => setTimeout(ghiVVGoc, 600)); document.addEventListener('focusout', () => setTimeout(ghiVVGoc, 700));
 let boQuaCuon = 0; const VV_CB = new Set();
-if (window.visualViewport) ['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, () => VV_CB.forEach(f => f())));
+if (window.visualViewport) ['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, () => { ghiVVGoc(); VV_CB.forEach(f => f()); }));
 function neoBP(box, o) {
   const vv = banPhimMo(); box.classList.toggle('neo', !!vv); if (!vv) return false;
   box.style.left = vv.offsetLeft + 'px'; box.style.width = vv.width + 'px'; box.style.right = 'auto'; box.style.maxHeight = ''; box.style.bottom = 'auto';
@@ -1453,7 +1533,12 @@ function neoBP(box, o) {
     if (box.offsetHeight > con) { box.classList.add('chat'); const h = Math.max(96, Math.floor(con)); box.style.setProperty('--neoMax', h + 'px'); const op = box.querySelector('.opts'); if (op) box.style.setProperty('--neoOpts', Math.max(52, op.offsetHeight - (box.offsetHeight - h)) + 'px'); } }
   const top = vv.offsetTop + vv.height - box.offsetHeight; box.style.top = top + 'px';
   if (o) { const r = o.getBoundingClientRect(), lo = r.bottom + 6 - top;
-    if (lo > 0) { let p = o.parentElement; while (p && p !== document.body && !(/(auto|scroll)/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight)) p = p.parentElement; boQuaCuon = Date.now(); (p && p !== document.body ? p : document.scrollingElement).scrollBy(0, lo); } }
+    if (lo > 0) { let p = o.parentElement; while (p && p !== document.body && !(/(auto|scroll)/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight)) p = p.parentElement; boQuaCuon = Date.now(); (p && p !== document.body ? p : document.scrollingElement).scrollBy(0, lo); }
+    const r2 = o.getBoundingClientRect(), day = vv.offsetTop + vv.height;
+    if (r2.bottom + 4 > top) { const duoi = Math.floor(day - r2.bottom - 6), tren = Math.floor(r2.top - vv.offsetTop - 6), h0 = box.offsetHeight;
+      const coH = h => { box.classList.add('chat'); box.style.setProperty('--neoMax', h + 'px'); const op = box.querySelector('.opts'); if (op) box.style.setProperty('--neoOpts', Math.max(52, op.offsetHeight - (box.offsetHeight - h)) + 'px'); box.style.maxHeight = h + 'px'; };
+      if (duoi >= 96 || duoi >= tren) { coH(Math.max(60, Math.min(h0, duoi))); box.style.top = day - box.offsetHeight + 'px'; }
+      else { coH(Math.min(h0, tren)); box.style.top = r2.top - 4 - box.offsetHeight + 'px'; } } }
   return true;
 }
 function boNeo(box) { if (!box.classList.contains('neo')) return; box.classList.remove('neo'); ['left', 'width', 'right', 'top', 'bottom', 'maxHeight'].forEach(k => box.style[k] = ''); }
@@ -1509,6 +1594,7 @@ function loc() {
   if (cur) ids = ids.filter(i => String(DOCS[i].nhom) === cur);
   ketQua = ids; hien = 0; $('#res').innerHTML = ''; demLocChiTiet();
   $('#cnt').textContent = ids.length.toLocaleString('vi-VN') + ' văn bản' + (da ? ' · ' + da.ten : '');
+  try { cvVeTrLk(da ? da.ten : ''); } catch (e) { }
   $('#ms').textContent = q ? 'tìm trong ' + (performance.now() - t0).toFixed(1) + ' ms' : '';
   const duy = da || (ids.length && ids.every(i => DOCS[i].p === DOCS[ids[0]].p) ? DOCS[ids[0]].p : null); $('#btnInfo').disabled = !duy; $('#btnInfo').dataset.p = duy ? duy.id : '';
   if (!ids.length) { $('#res').innerHTML = '<li class="empty">Không có văn bản nào khớp. Thử bớt từ khóa hoặc bấm Xóa bộ lọc.</li>'; $('#more').hidden = true; return; }
@@ -4472,8 +4558,7 @@ function ganGoiY(inp) {
   const dl = inp.getAttribute('list'); if (!dl) return; inp.dataset.dl = dl; inp.removeAttribute('list'); inp.autocomplete = 'off';
   let box = null, idx = -1, opts = [], mo;
   const dong = () => { if (box) { box.remove(); box = null; VV_CB.delete(viTri); } idx = -1; };
-  const viTri = () => { if (!box) return; if (neoBP(box, inp)) return; const r = inp.getBoundingClientRect(); box.style.left = r.left + 'px'; box.style.width = r.width + 'px';
-    const below = innerHeight - r.bottom > 240 || r.top < 240; box.style.top = below ? r.bottom + 4 + 'px' : ''; box.style.bottom = below ? '' : innerHeight - r.top + 4 + 'px'; };
+  const viTri = () => { if (!box) return; datViTriCb(box, inp); };
   const chon = v => { inp.value = v; dong(); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); };
   mo = () => {
     const os = [...(document.getElementById(inp.dataset.dl) || { options: [] }).options], all = os.map(o => o.value), nhan = {}; os.forEach(o => { if (o.label && o.label !== o.value) nhan[o.value] = o.label; }); const q = deLen ? '' : inp.value.trim();
@@ -4520,7 +4605,8 @@ function nutXoa(w, f) { const x = document.createElement('button'); x.type = 'bu
   const dat = () => { if (!cur || !cur.isConnected || !cur.value || !cur.getClientRects().length) { X.hidden = true; return; }
     const r = cur.getBoundingClientRect(); if (r.width - cu.pl - cu.prMoi < 26) { X.hidden = true; return; }
     X.hidden = false; X.style.left = Math.round(r.right - cu.chua - 34) + 'px'; X.style.top = Math.round(cur.tagName === 'TEXTAREA' ? r.top + 4 : r.top + (r.height - 30) / 2) + 'px'; };
-  document.addEventListener('focusin', e => { const el = e.target; if (el === X) return; clearTimeout(hen); if (cur && cur !== el) tra(); if (!hop(el)) return;
+  document.addEventListener('focusin', e => { const el = e.target; if (el === X) return; clearTimeout(hen); if (cur === el) { dat(); return; }
+    if (cur && cur !== el) tra(); if (!hop(el)) return;
     const cs = getComputedStyle(el), pr = parseFloat(cs.paddingRight) || 0, chua = pr >= 30 ? pr - 4 : 0;
     cur = el; cu = { pr: el.style.paddingRight, pl: parseFloat(cs.paddingLeft) || 0, chua, prMoi: (chua ? pr : 0) + 34 }; el.style.paddingRight = cu.prMoi + 'px'; el.classList.add('coxoa'); dat(); });
   document.addEventListener('focusout', () => { hen = setTimeout(() => { if (document.activeElement !== cur) tra(); }, 180); });
@@ -4626,7 +4712,7 @@ $('#navEdit').onclick = () => {
   if (!dang) { const cu = JSON.stringify(TEN_TAB || {}); THU_TU_TAB = $$('#tabs a').map(a => a.dataset.v); TEN_TAB = {};
     $$('#tabs a').forEach(a => { const sp = a.querySelector('.tn'); if (!sp) return; const t = sp.textContent.replace(/\s+/g, ' ').trim(); if (!t) sp.textContent = a.dataset.goc; else if (t !== a.dataset.goc) TEN_TAB[a.dataset.v] = t; });
     try { localStorage.setItem('cho_menu', JSON.stringify(THU_TU_TAB)); localStorage.setItem('cho_tentab', JSON.stringify(TEN_TAB)); } catch (e) { } dongBoTT('MENU');
-    logH('Chỉnh sửa menu', $$('#tabs a .tn').map(sp => sp.textContent).join(' → ')); toast(JSON.stringify(TEN_TAB) !== cu ? 'Đã lưu thứ tự và tên menu.' : 'Đã lưu thứ tự menu.'); }
+    logH('Chỉnh sửa menu', $$('#tabs a .tn').map(sp => sp.textContent).join(' → ')); toast(JSON.stringify(TEN_TAB) !== cu ? 'Đã lưu thứ tự v�� tên menu.' : 'Đã lưu thứ tự menu.'); }
   else toast('Kéo ⋮⋮ để đổi vị trí, bấm vào tên để sửa tên (để trống = tên gốc), xong bấm "Xong".');
 };
 $('#tabs').addEventListener('keydown', e => { if (e.target.closest && e.target.closest('.tn') && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
@@ -4787,7 +4873,7 @@ function coTrongKhoang(x, tu, den) { if (!x.y) return false; const lo = x.y * 1e
   };
 })();
 if (window.visualViewport && matchMedia('(pointer:coarse)').matches) {
-  const vv = visualViewport, kt = () => { const a = document.activeElement, go = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|button)$/.test(a.type || ''); document.documentElement.classList.toggle('banphim', !!go && innerHeight - vv.height > 120); };
+  const vv = visualViewport, kt = () => { const a = document.activeElement, go = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|button)$/.test(a.type || ''); document.documentElement.classList.toggle('banphim', !!go && !!banPhimMo()); };
   let ngan = null;
   const vuaO = () => { const a = document.activeElement, bp = document.documentElement.classList.contains('banphim'), n = bp && a && a.closest && a.closest('.cottrai');
     if (ngan && ngan !== n) { ngan.style.height = ''; ngan.style.top = ''; ngan = null; }
@@ -4853,6 +4939,9 @@ var CV_ = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dsEm = a => [...new Set((Array.isArray(a) ? a : String(a || '').split(/[;,\s]+/)).map(em).filter(Boolean))];
   const loi = m => { throw Error(m); };
+  const dsHS = a => { if (a === undefined) return undefined; if (!Array.isArray(a)) return []; if (a.length > 20) loi('Tối đa 20 hồ sơ liên quan.'); const c = (v, n) => gon(v).slice(0, n), da = {};
+    return a.map(h => h && typeof h === 'object' ? { id: c(h.id, 100), f: c(h.f, 200), so: c(h.so, 100), loai: c(h.loai, 100), ng: c(h.ng, 20), nd: c(h.nd, 300), da: c(h.da, 300) } : null).filter(h => h && (h.id || h.f) && !da[h.f || h.id] && (da[h.f || h.id] = 1)); };
+  const chuHS = hs => (hs || []).map(h => esc([h.loai, h.so || '(chưa có số)', h.ng].filter(Boolean).join(' - '))).join('<br>');
   const dai = (x, max, ten) => { if (String(x || '').length > max) loi(ten + ' quá dài (tối đa ' + max.toLocaleString('vi-VN') + ' ký tự).'); return x; };
   const conLai = (han, now) => { const d = Math.ceil((han - now) / NGAY); return d > 0 ? 'còn ' + d + ' ngày' : d === 0 ? 'đến hạn hôm nay' : 'quá hạn ' + (-d) + ' ngày'; };
   const LAP = { '': 'Không', gio: 'Hàng giờ', ngay: 'Hàng ngày', ngaylv: 'Ngày thường', cuoituan: 'Cuối tuần', tuan: 'Hàng tuần', tuan2: 'Hai tuần một lần', thang: 'Hàng tháng', thang3: 'Mỗi 3 tháng', thang6: 'Mỗi 6 tháng', nam: 'Hàng năm', tc: 'Tùy chỉnh' };
@@ -4860,7 +4949,7 @@ var CV_ = (function () {
   const SOM = { 0: 'Không có', 5: '5 phút trước', 15: '15 phút trước', 30: '30 phút trước', 60: '1 giờ trước', 120: '2 giờ trước', 1440: '1 ngày trước', 2880: '2 ngày trước', 10080: '1 tuần trước' };
   const tenLap = n => !n || !n.lap ? '' : n.lap === 'tc' ? 'Mỗi ' + (n.lapN || 1) + ' ' + (DV_LAP[n.lapDv] || 'ngày') : LAP[n.lap] || '';
   const QT_MAC_DINH = () => [{ id: 'qt1', ten: 'Hồ sơ pháp lý', buoc: [{ ten: 'Quản lý', em: 'mau1@vi-du.vn' }, { ten: 'Pháp chế review', em: 'mau2@vi-du.vn' }, { ten: 'Lãnh đạo', em: 'mau3@vi-du.vn' }] }];
-  function moi() { return { viec: [], trinh: [], qt: QT_MAC_DINH(), gc: [], nhac: [], the: [] }; }
+  function moi() { return { viec: [], trinh: [], qt: QT_MAC_DINH(), gc: [], nhac: [], the: [], nhap: [] }; }
   const duocGiao = me => me.role === 'admin' || me.role === 'leader';
   const MAU = { xanh: '#0F6E8A', cam: '#BA7517', la: '#1D9E75', do: '#A32D2D' };
   function thu(env, o) {
@@ -4879,12 +4968,13 @@ var CV_ = (function () {
   }).join('') + '</div>';
   const fxMail = (den, tieuDe, html, traLoi, cc) => ({ loai: 'mail', den: dsEm(den), cc: dsEm(cc || []), tieuDe, html, traLoi: traLoi || '' });
   const fxPush = (den, tieuDe, nd, url, nhom) => ({ loai: 'push', den: dsEm(den), nhom: nhom || 'cv', tieuDe, nd, url });
+  const xung = (env, em) => env.xung ? env.xung(em) : 'anh/chị';
   const ndNgan = s => { s = gon(s); return s.length > 70 ? s.slice(0, 68) + '…' : s; };
   function thuGiao(env, v, ma, laLamLai) {
     const link = lienKet(env, 'cv=' + v.id), tieuDe = (laLamLai ? '[Làm lại] ' : '[Giao việc] ') + ndNgan(v.nd) + ' — hạn ' + ngay(v.han);
-    const html = thu(env, { chao: env.ten(v.nhan), mau: laLamLai ? 'cam' : 'xanh',
-      mo: esc(env.ten(v.giao)) + (laLamLai ? ' yêu cầu anh/chị làm lại công việc:' : ' vừa giao cho anh/chị một công việc:'),
-      bang: [['Nội dung', esc(v.nd).replace(/\n/g, '<br>')]].concat(v.da ? [['Dự án', esc(v.da)]] : [], laLamLai ? [['Lý do làm lại', esc(v.ls[v.ls.length - 1].ly)]] : [], [['Thời gian hoàn thành', '<b>' + ngayGio(v.han) + '</b> (' + conLai(v.han, env.now) + ')']]),
+    const html = thu(env, { chao: (env.chao || env.ten)(v.nhan), mau: laLamLai ? 'cam' : 'xanh',
+      mo: esc(env.ten(v.giao)) + (laLamLai ? ' yêu cầu ' + xung(env, v.nhan) + ' làm lại công việc:' : ' vừa giao cho ' + xung(env, v.nhan) + ' một công việc:'),
+      bang: [['Nội dung', esc(v.nd).replace(/\n/g, '<br>')]].concat(v.da ? [['Dự án', esc(v.da)]] : [], (v.hs || []).length ? [['Hồ sơ liên quan', chuHS(v.hs)]] : [], laLamLai ? [['Lý do làm lại', esc(v.ls[v.ls.length - 1].ly)]] : [], [['Thời gian hoàn thành', '<b>' + ngayGio(v.han) + '</b> (' + conLai(v.han, env.now) + ')']]),
       nut: [['Mở công việc', link, 'p'], ['Xác nhận hoàn thành', lienKet(env, 'xn=' + ma, 'xacnhan'), 's']] });
     return fxMail(v.nhan, tieuDe, html, v.giao);
   }
@@ -4893,13 +4983,14 @@ var CV_ = (function () {
     const nhan = dsEm(o.nhan), cc = dsEm(o.cc).filter(x => !nhan.includes(x)), nd = String(o.nd || '').replace(/\r/g, '').trim(), han = Number(o.han);
     if (!nhan.length) loi('Chọn ít nhất 1 người nhận.'); const sai = nhan.concat(cc).filter(x => !laEmail(x)); if (sai.length) loi('Email không hợp lệ: ' + sai.join(', '));
     if (!nd) loi('Nhập nội dung công việc.'); dai(nd, 5000, 'Nội dung'); if (!(han > env.now - 36e5)) loi('Thời gian hoàn thành phải sau thời điểm hiện tại.');
-    const nhom = env.id(), fx = [], tao = [];
+    const nhom = env.id(), fx = [], tao = [], hs = dsHS(o.hs) || []; boNhap(db, me, o.nhap);
     nhan.forEach(n => {
-      const ma = env.ma(), v = { id: env.id(), nhom, giao: me.email, nhan: n, cc, nd, da: gon(o.da), han, t: env.now, st: 'lam', xong: 0, kq: '', cach: '', lamLai: 0, maH: env.bam(ma), maHet: han + 30 * NGAY, nhac: {}, ls: [{ t: env.now, ai: me.email, viec: 'giao' }] };
+      const ma = env.ma(), v = { id: env.id(), nhom, giao: me.email, nhan: n, cc, nd, da: gon(o.da), hs, han, t: env.now, st: 'lam', xong: 0, kq: '', cach: '', lamLai: 0, maH: env.bam(ma), maHet: han + 30 * NGAY, nhac: {}, ls: [{ t: env.now, ai: me.email, viec: 'giao' }] };
       db.viec.push(v); tao.push(v); fx.push(thuGiao(env, v, ma), fxPush(n, 'Việc mới từ ' + env.ten(me.email), ndNgan(nd) + ' · hạn ' + ngayGio(han), lienKet(env, 'cv=' + v.id)));
     });
-    if (cc.length) fx.push(fxMail(cc, '[Giao việc · CC] ' + ndNgan(nd) + ' — hạn ' + ngay(han), thu(env, { chao: cc.length === 1 ? env.ten(cc[0]) : 'anh/chị', mo: esc(env.ten(me.email)) + ' vừa giao công việc cho ' + esc(nhan.map(env.ten).join(', ')) + ', anh/chị được CC:',
-      bang: [['Nội dung', esc(nd).replace(/\n/g, '<br>')], ['Thời gian hoàn thành', '<b>' + ngayGio(han) + '</b>']], nut: [['Mở công việc', lienKet(env, 'cv=' + tao[0].id), 'p']] }), me.email));
+    cc.forEach(c => fx.push(fxMail(c, '[Giao việc · CC] ' + ndNgan(nd) + ' — hạn ' + ngay(han), thu(env, { chao: (env.chao || env.ten)(c), mo: esc(env.ten(me.email)) + ' vừa giao công việc cho ' + esc(nhan.map(env.ten).join(', ')) + ':',
+      bang: [['Nội dung', esc(nd).replace(/\n/g, '<br>')]].concat(tao[0].da ? [['Dự án', esc(tao[0].da)]] : [], hs.length ? [['Hồ sơ liên quan', chuHS(hs)]] : [], [['Thời gian hoàn thành', '<b>' + ngayGio(han) + '</b>']]), nut: [['Xem công việc', lienKet(env, 'cv=' + tao[0].id), 'p']] }), me.email)));
+    if (cc.length) fx.push(fxPush(cc, 'CC: việc mới từ ' + env.ten(me.email), ndNgan(nd) + ' · giao cho ' + nhan.map(env.ten).join(', '), lienKet(env, 'cv=' + tao[0].id)));
     fx.push({ loai: 'lich', tieuDe: '[Hạn] ' + ndNgan(nd), luc: han, khach: nhan, mota: nd, gan: tao.map(v => v.id) });
     return { kq: tao.map(v => v.id), fx };
   }
@@ -4908,9 +4999,9 @@ var CV_ = (function () {
     const truoc = v.han - env.now, tt = truoc >= 0 ? (truoc >= NGAY ? 'trước hạn ' + Math.floor(truoc / NGAY) + ' ngày' : 'đúng hạn') : 'trễ ' + Math.ceil(-truoc / NGAY) + ' ngày';
     const bang = [['Nội dung', esc(v.nd).replace(/\n/g, '<br>')], ['Hoàn thành lúc', ngayGio(env.now) + ' (' + tt + ')']].concat(v.kq ? [['Kết quả', esc(v.kq).replace(/\n/g, '<br>')]] : [], cach === 'email' ? [['Xác nhận', 'qua email']] : []);
     const tieuDe = '[Hoàn thành] ' + ndNgan(v.nd), link = lienKet(env, 'cv=' + v.id);
-    const fx = [fxMail(v.giao, tieuDe, thu(env, { chao: env.ten(v.giao), mau: 'la', mo: esc(env.ten(v.nhan)) + ' đã báo hoàn thành công việc anh/chị giao:', bang, nut: [['Mở công việc', link, 'p'], ['Yêu cầu làm lại', lienKet(env, 'cv=' + v.id + '&lamlai=1'), 'd']],
-      chan: 'Không bấm gì thì công việc coi như kết thúc. Yêu cầu làm lại được trong 30 ngày.' }), v.nhan), fxPush(v.giao, env.ten(v.nhan) + ' đã hoàn thành việc', ndNgan(v.nd), link)];
-    if (v.cc.length) fx.push(fxMail(v.cc, tieuDe, thu(env, { chao: v.cc.length === 1 ? env.ten(v.cc[0]) : 'anh/chị', mau: 'la', mo: esc(env.ten(v.nhan)) + ' đã hoàn thành công việc do ' + esc(env.ten(v.giao)) + ' giao:', bang, nut: [['Mở công việc', link, 'p']] }), v.nhan));
+    const fx = [fxMail(v.giao, tieuDe, thu(env, { chao: (env.chao || env.ten)(v.giao), mau: 'la', mo: esc(env.ten(v.nhan)) + ' đã báo hoàn thành công việc ' + xung(env, v.giao) + ' giao:', bang, nut: [['Mở công việc', link, 'p'], ['Yêu cầu làm lại', lienKet(env, 'cv=' + v.id + '&lamlai=1'), 'd']],
+      chan: 'Không bấm gì thì công việc coi như kết thúc. Yêu cầu làm lại được trong 30 ngày.' }), v.nhan), fxPush(v.giao, env.ten(v.nhan) + ' đã hoàn thành việc', ndNgan(v.nd), link)].concat(v.cc.length ? [fxPush(v.cc, 'CC: ' + env.ten(v.nhan) + ' đã hoàn thành việc', ndNgan(v.nd), link)] : []);
+    v.cc.forEach(c => fx.push(fxMail(c, tieuDe, thu(env, { chao: (env.chao || env.ten)(c), mau: 'la', mo: esc(env.ten(v.nhan)) + ' đã hoàn thành công việc do ' + esc(env.ten(v.giao)) + ' giao:', bang, nut: [['Xem công việc', link, 'p']] }), v.nhan)));
     return fx;
   }
   function xong(db, me, o, env) {
@@ -4942,9 +5033,9 @@ var CV_ = (function () {
     const b = r.buoc[r.cur], cho = Math.max(1, Math.ceil((env.now - (b.tBat || r.t)) / NGAY));
     const tieuDe = (lanNhac ? '[Nhắc duyệt · lần ' + lanNhac + '] ' : '[Chờ duyệt · Bước ' + (r.cur + 1) + '/' + r.buoc.length + '] ') + ndNgan(r.tieuDe) + (lanNhac ? ' — chờ ' + cho + ' ngày' : '');
     const yCu = r.buoc.slice(0, r.cur).filter(x => x.y).map((x, i) => [ 'Ý kiến ' + x.ten, esc(x.y)]);
-    const html = thu(env, { chao: env.ten(b.em), mau: lanNhac ? 'cam' : 'xanh',
-      mo: lanNhac ? 'Hồ sơ dưới đây đang chờ anh/chị duyệt ở ' + esc(tenBuoc(r, r.cur)) + ' từ <b>' + ngay(b.tBat || r.t) + '</b> (' + cho + ' ngày).' : esc(env.ten(r.ai)) + ' trình hồ sơ, cần anh/chị duyệt ' + esc(tenBuoc(r, r.cur)) + '.',
-      buoc: thanhBuoc(r, env.now), bang: [['Người trình', esc(env.ten(r.ai))], ['Quy trình', esc(r.qtTen) + ' (' + r.buoc.length + ' bước)']].concat(r.da ? [['Dự án', esc(r.da)]] : [], [['Nội dung', esc(r.nd).replace(/\n/g, '<br>')]]).concat(r.link ? [['Link hồ sơ', '<a href="' + esc(r.link) + '">' + esc(r.link) + '</a>']] : [], yCu),
+    const html = thu(env, { chao: (env.chao || env.ten)(b.em), mau: lanNhac ? 'cam' : 'xanh',
+      mo: lanNhac ? 'Hồ sơ dưới đây đang chờ ' + xung(env, b.em) + ' duyệt ở ' + esc(tenBuoc(r, r.cur)) + ' từ <b>' + ngay(b.tBat || r.t) + '</b> (' + cho + ' ngày).' : esc(env.ten(r.ai)) + ' trình hồ sơ, cần ' + xung(env, b.em) + ' duyệt ' + esc(tenBuoc(r, r.cur)) + '.',
+      buoc: thanhBuoc(r, env.now), bang: [['Người trình', esc(env.ten(r.ai))], ['Quy trình', esc(r.qtTen) + ' (' + r.buoc.length + ' bước)']].concat(r.da ? [['Dự án', esc(r.da)]] : [], (r.hs || []).length ? [['Hồ sơ liên quan', chuHS(r.hs)]] : [], [['Nội dung', esc(r.nd).replace(/\n/g, '<br>')]]).concat(r.link ? [['Link hồ sơ', '<a href="' + esc(r.link) + '">' + esc(r.link) + '</a>']] : [], yCu),
       nut: [['Phê duyệt', lienKet(env, 'td=' + r.id + '&kq=duyet'), 'p'], ['Yêu cầu chỉnh sửa', lienKet(env, 'td=' + r.id + '&kq=sua'), 's'], ['Từ chối', lienKet(env, 'td=' + r.id + '&kq=tu'), 's']],
       chan: tuDong ? 'Hệ thống tự nhắc khi hồ sơ chờ quá 2 ngày.' : '' });
     return [fxMail(b.em, tieuDe, html, r.ai), fxPush(b.em, lanNhac ? 'Nhắc duyệt: ' + ndNgan(r.tieuDe) : 'Hồ sơ chờ bạn duyệt', lanNhac ? 'Chờ ' + cho + ' ngày ở ' + tenBuoc(r, r.cur) : ndNgan(r.tieuDe) + ' · ' + tenBuoc(r, r.cur), lienKet(env, 'td=' + r.id))];
@@ -4952,18 +5043,19 @@ var CV_ = (function () {
   function kiemTraTrinh(o) {
     const tieuDe = gon(o.tieuDe), nd = String(o.nd || '').replace(/\r/g, '').trim(), link = gon(o.link);
     if (!tieuDe) loi('Nhập tiêu đề.'); if (!nd) loi('Nhập nội dung.'); dai(tieuDe, 300, 'Tiêu đề'); dai(nd, 5000, 'Nội dung'); dai(link, 2000, 'Link'); if (link && !laLink(link)) loi('Link hồ sơ phải bắt đầu bằng http:// hoặc https://');
-    return { tieuDe, nd, link, da: gon(o.da) };
+    return { tieuDe, nd, link, da: gon(o.da), hs: dsHS(o.hs) || [] };
   }
   function trinh(db, me, o, env) {
     const q = db.qt.find(x => x.id === o.qt); if (!q) loi('Chọn loại quy trình.'); const c = kiemTraTrinh(o);
     const r = Object.assign({ id: env.id(), ai: me.email, qt: q.id, qtTen: q.ten, buoc: q.buoc.map(b => ({ ten: b.ten, em: em(b.em), st: '', t: 0, y: '', tBat: 0 })), cur: 0, st: 'cho', t: env.now, nhac: [], tuNhac: 0, ls: [{ t: env.now, ai: me.email, viec: 'trinh' }] }, c);
     r.buoc[0].st = 'cho'; r.buoc[0].tBat = env.now; db.trinh.push(r);
+    boNhap(db, me, o.nhap);
     return { kq: r.id, fx: thuChoDuyet(env, r) };
   }
   function layTrinh(db, me, id, chuSo) { const r = db.trinh.find(x => x.id === id); if (!r) loi('Không tìm thấy hồ sơ trình.'); if (chuSo && r.ai !== me.email) loi('Chỉ người trình được thao tác.'); return r; }
   function guiLai(db, me, o, env) {
     const r = layTrinh(db, me, o.id, true); if (!['sua', 'chuyen'].includes(r.st)) loi('Hồ sơ đang ở trạng thái không gửi được.');
-    Object.assign(r, kiemTraTrinh(Object.assign({ tieuDe: r.tieuDe, nd: r.nd, link: r.link, da: r.da }, o)));
+    Object.assign(r, kiemTraTrinh(Object.assign({ tieuDe: r.tieuDe, nd: r.nd, link: r.link, da: r.da, hs: r.hs }, o)));
     if (r.st === 'chuyen') { r.cur = r.buoc.findIndex((b, i) => i > r.cur && !['duyet', 'bo'].includes(b.st)); if (r.cur < 0) loi('Hồ sơ đã qua hết các bước.'); }
     const b = r.buoc[r.cur]; b.st = 'cho'; b.tBat = env.now; r.st = 'cho'; r.tuNhac = 0; r.ls.push({ t: env.now, ai: me.email, viec: o.chuyen ? 'chuyen' : 'guilai', buoc: r.cur });
     return { kq: true, fx: thuChoDuyet(env, r) };
@@ -4981,7 +5073,7 @@ var CV_ = (function () {
     r.ls.push({ t: env.now, ai: me.email, viec: kq, buoc: i, y, luon });
     const ten = { duyet: r.st === 'xong' ? 'Hoàn tất' : 'Đã duyệt · Bước ' + (i + 1) + '/' + r.buoc.length, sua: 'Cần chỉnh sửa · Bước ' + (i + 1) + '/' + r.buoc.length, tu: 'Từ chối · Bước ' + (i + 1) + '/' + r.buoc.length }[kq];
     const tiep = r.st === 'chuyen' ? r.buoc.findIndex((x, k) => k > i && !['duyet', 'bo'].includes(x.st)) : -1;
-    const html = thu(env, { chao: env.ten(r.ai), mau: kq === 'duyet' ? 'la' : kq === 'sua' ? 'cam' : 'do',
+    const html = thu(env, { chao: (env.chao || env.ten)(r.ai), mau: kq === 'duyet' ? 'la' : kq === 'sua' ? 'cam' : 'do',
       mo: esc(env.ten(me.email)) + ' (' + esc(b.ten) + ') đã ' + ({ duyet: 'phê duyệt', sua: 'yêu cầu chỉnh sửa', tu: 'từ chối' }[kq]) + ' hồ sơ <b>' + esc(r.tieuDe) + '</b>' + (r.st === 'xong' ? ' — hồ sơ đã được duyệt hoàn tất.' : '.'),
       buoc: thanhBuoc(r, env.now), bang: (y ? [['Ý kiến', esc(y).replace(/\n/g, '<br>')]] : []).concat(tiep >= 0 ? [['Bước tiếp theo', esc(tenBuoc(r, tiep)) + ' — xem lại nội dung rồi bấm "Chuyển bước".']] : []),
       nut: [[kq === 'duyet' && tiep >= 0 ? 'Xem lại và chuyển bước' : kq === 'sua' ? 'Sửa và gửi lại' : 'Mở hồ sơ', lienKet(env, 'td=' + r.id), 'p']] });
@@ -4996,6 +5088,24 @@ var CV_ = (function () {
     const r = layTrinh(db, me, o.id, true); if (['xong', 'tu', 'thuhoi'].includes(r.st)) loi('Hồ sơ đã kết thúc.');
     r.st = 'thuhoi'; r.ls.push({ t: env.now, ai: me.email, viec: 'thuhoi' }); return { kq: true, fx: [] };
   }
+  function hoanTat(db, me, o, env) {
+    const r = layTrinh(db, me, o.id, true); if (['xong', 'tu', 'thuhoi'].includes(r.st)) loi('Hồ sơ đã kết thúc.');
+    const y = String(o.y || '').replace(/\r/g, '').trim(); dai(y, 2000, 'Ghi chú');
+    const cho = r.st === 'cho' && r.buoc[r.cur] ? r.buoc[r.cur].em : '';
+    r.buoc.forEach(b => { if (b.st !== 'duyet' && b.st !== 'bo') { b.st = 'ngoai'; b.t = env.now; } });
+    r.st = 'xong'; r.ngoai = 1; r.ls.push({ t: env.now, ai: me.email, viec: 'hoantat', y });
+    return { kq: true, fx: cho && cho !== me.email ? [fxPush(cho, 'Hồ sơ đã hoàn thành ngoài hệ thống', ndNgan(r.tieuDe) + ' · bạn không cần duyệt nữa', lienKet(env, 'td=' + r.id))] : [] };
+  }
+  const LOAI_NHAP = ['trinh', 'giao'];
+  function luuNhap(db, me, o, env) {
+    if (!LOAI_NHAP.includes(o.loai)) loi('Loại bản nháp không hợp lệ.'); if (o.loai === 'giao' && !duocGiao(me)) loi('Chỉ admin và lãnh đạo được giao việc.');
+    const js = JSON.stringify(o.d && typeof o.d === 'object' ? o.d : {}); if (js.length > 30000) loi('Bản nháp quá dài.');
+    db.nhap = db.nhap || []; let n = o.id && db.nhap.find(x => x.id === o.id && x.ai === me.email);
+    if (!n) { if (db.nhap.filter(x => x.ai === me.email).length >= 50) loi('Đã có 50 bản nháp, hãy xóa bớt.'); n = { id: env.id(), ai: me.email, t: env.now }; db.nhap.push(n); }
+    n.loai = o.loai; n.d = JSON.parse(js); n.sua = env.now; return { kq: n.id, fx: [] };
+  }
+  const boNhap = (db, me, id) => { if (id) db.nhap = (db.nhap || []).filter(x => !(x.id === id && x.ai === me.email)); };
+  function xoaNhap(db, me, o) { boNhap(db, me, o.id); return { kq: true, fx: [] }; }
   function luuQT(db, me, ds) {
     if (me.role !== 'admin') loi('Chỉ admin sửa quy trình.');
     ds = (Array.isArray(ds) ? ds : []).map((q, i) => ({ id: gon(q.id) || 'qt' + Date.now().toString(36) + i, ten: gon(q.ten), buoc: (q.buoc || []).map(b => ({ ten: gon(b.ten), em: em(b.em) })) }));
@@ -5006,14 +5116,14 @@ var CV_ = (function () {
   function luuGC(db, me, o, env) {
     dai(o.tieuDe, 300, 'Tiêu đề'); dai(o.nd, 20000, 'Ghi chú'); dai(o.da, 300, 'Dự án');
     let g = o.id && db.gc.find(x => x.id === o.id); const chiaCu = g ? g.chia.slice() : [];
-    if (g && g.ai !== me.email && !g.chia.includes(me.email)) loi('Bạn không có quyền sửa ghi chú này.');
+    if (g && g.ai !== me.email && !g.chia.includes(me.email)) loi('Bạn không có quyền sửa lời nhắc này.');
     if (!g) { g = { id: env.id(), ai: me.email, t: env.now, chia: [] }; db.gc.push(g); }
-    ['tieuDe', 'nd', 'da'].forEach(k => { if (o[k] !== undefined) g[k] = String(o[k] || ''); }); if (o.ghim !== undefined) g.ghim = !!o.ghim;
+    ['tieuDe', 'nd', 'da'].forEach(k => { if (o[k] !== undefined) g[k] = String(o[k] || ''); }); if (o.ghim !== undefined) g.ghim = !!o.ghim; if (o.hs !== undefined) g.hs = dsHS(o.hs);
     if (o.the !== undefined) g.the = (Array.isArray(o.the) ? o.the : []).map(String).filter(id => db.the.some(t => t.id === id));
     if (o.chia !== undefined && g.ai === me.email) { const c = dsEm(o.chia).filter(x => x !== me.email), sai = c.filter(x => !laEmail(x)); if (sai.length) loi('Email chia sẻ không hợp lệ: ' + sai.join(', ')); g.chia = c; }
     g.sua = env.now; g.suaBoi = me.email;
     const moiChia = g.chia.filter(x => !chiaCu.includes(x));
-    return { kq: g.id, fx: moiChia.length ? [fxPush(moiChia, env.ten(me.email) + ' chia sẻ ghi chú', ndNgan(g.tieuDe || g.nd), lienKet(env, 'gc=' + g.id))] : [] };
+    return { kq: g.id, fx: moiChia.length ? [fxPush(moiChia, env.ten(me.email) + ' chia sẻ lời nhắc', ndNgan(g.tieuDe || g.nd), lienKet(env, 'gc=' + g.id))] : [] };
   }
   function luuThe(db, me, ds, env) {
     ds = (Array.isArray(ds) ? ds : []).map(x => ({ id: gon(x.id) || env.id(), ai: me.email, ten: gon(x.ten).slice(0, 40), mau: /^#[0-9a-f]{6}$/i.test(x.mau) ? x.mau : '#0f6b8a' }));
@@ -5023,7 +5133,7 @@ var CV_ = (function () {
     db.gc.forEach(g => { if (g.the) g.the = g.the.filter(id => !cu.includes(id) || con.includes(id)); });
     return { kq: ds.map(x => x.id), fx: [] };
   }
-  function xoaGC(db, me, o) { const g = db.gc.find(x => x.id === o.id); if (!g) return { kq: true, fx: [] }; if (g.ai !== me.email) loi('Chỉ người tạo được xóa ghi chú.'); db.gc = db.gc.filter(x => x !== g); db.nhac = db.nhac.filter(n => !(n.gan && n.gan.loai === 'gc' && n.gan.id === g.id)); return { kq: true, fx: [] }; }
+  function xoaGC(db, me, o) { const g = db.gc.find(x => x.id === o.id); if (!g) return { kq: true, fx: [] }; if (g.ai !== me.email) loi('Chỉ người tạo được xóa lời nhắc.'); db.gc = db.gc.filter(x => x !== g); db.nhac = db.nhac.filter(n => !(n.gan && n.gan.loai === 'gc' && n.gan.id === g.id)); return { kq: true, fx: [] }; }
   function luuNhac(db, me, o, env) {
     let n = o.id && db.nhac.find(x => x.id === o.id); if (n && n.ai !== me.email) loi('Không sửa được nhắc của người khác.');
     const nd = gon(o.nd), luc = Number(o.luc), lap = Object.keys(LAP).includes(o.lap) ? o.lap : '';
@@ -5053,7 +5163,7 @@ var CV_ = (function () {
       if (!loai) return; if (loai === 'den') nh.den = now; if (loai === 'qh') nh.qh = homNay; if (loai === 'mot') nh.mot = now;
       const qh = Math.max(1, homNay - ngayVN(v.han)), tieuDe = loai === 'mot' ? '[Nhắc việc] Còn 1 ngày: ' : loai === 'den' ? '[Nhắc việc] Đến hạn: ' : '[Quá hạn ' + qh + ' ngày] ';
       const ma = env.ma(); v.maH = env.bam(ma); v.maHet = v.han + 30 * NGAY;
-      fx.push(fxMail(v.nhan, tieuDe + ndNgan(v.nd), thu(env, { chao: env.ten(v.nhan), mau: loai === 'qh' ? 'do' : 'cam', mo: loai === 'qh' ? 'Công việc sau đã <b>quá hạn ' + qh + ' ngày</b> (hạn ' + ngayGio(v.han) + '):' : 'Công việc sau ' + (loai === 'mot' ? 'sẽ đến hạn lúc <b>' + ngayGio(v.han) + '</b>' : 'đến hạn lúc <b>' + ngayGio(v.han) + '</b>') + ':',
+      fx.push(fxMail(v.nhan, tieuDe + ndNgan(v.nd), thu(env, { chao: (env.chao || env.ten)(v.nhan), mau: loai === 'qh' ? 'do' : 'cam', mo: loai === 'qh' ? 'Công việc sau đã <b>quá hạn ' + qh + ' ngày</b> (hạn ' + ngayGio(v.han) + '):' : 'Công việc sau ' + (loai === 'mot' ? 'sẽ đến hạn lúc <b>' + ngayGio(v.han) + '</b>' : 'đến hạn lúc <b>' + ngayGio(v.han) + '</b>') + ':',
         bang: [['Nội dung', esc(v.nd).replace(/\n/g, '<br>')], ['Người giao', esc(env.ten(v.giao))]], nut: [['Mở công việc', link, 'p'], ['Xác nhận hoàn thành', lienKet(env, 'xn=' + ma, 'xacnhan'), 's']],
         chan: loai === 'qh' ? 'Nhắc mỗi sáng đến khi hoàn thành.' : '' }), v.giao),
         fxPush(v.nhan, loai === 'mot' ? 'Còn 1 ngày' : loai === 'den' ? 'Đến hạn' : 'Quá hạn ' + qh + ' ngày', ndNgan(v.nd), link));
@@ -5066,10 +5176,10 @@ var CV_ = (function () {
     const lkNhac = n => n.gan && n.gan.loai === 'gc' ? 'gc=' + n.gan.id : n.gan && n.gan.loai === 'viec' ? 'cv=' + n.gan.id : '';
     db.nhac.filter(n => !n.daGui && n.som && !n.daSom && n.luc > now && n.luc - n.som * 6e4 <= now).forEach(n => { n.daSom = now;
       if (n.app !== false) fx.push(fxPush(n.ai, 'Sắp tới: ' + ndNgan(n.nd), SOM[n.som].replace(' trước', '') + ' nữa · ' + ngayGio(n.luc), lienKet(env, lkNhac(n))));
-      if (n.email) fx.push(fxMail(n.ai, '[Sắp tới] ' + ndNgan(n.nd), thu(env, { chao: env.ten(n.ai), mau: 'cam', mo: 'Lời nhắc sẽ đến lúc <b>' + ngayGio(n.luc) + '</b>:', bang: [['Nội dung', esc(n.nd)]], nut: [['Mở Cổng', lienKet(env, lkNhac(n)), 'p']] }))); });
+      if (n.email) fx.push(fxMail(n.ai, '[Sắp tới] ' + ndNgan(n.nd), thu(env, { chao: (env.chao || env.ten)(n.ai), mau: 'cam', mo: 'Lời nhắc sẽ đến lúc <b>' + ngayGio(n.luc) + '</b>:', bang: [['Nội dung', esc(n.nd)]], nut: [['Mở Cổng', lienKet(env, lkNhac(n)), 'p']] }))); });
     db.nhac.filter(n => !n.daGui && n.luc <= now).forEach(n => {
       const vg = n.gan && n.gan.loai === 'viec' && db.viec.find(v => v.id === n.gan.id); if (vg && vg.st === 'xong') { n.daGui = now; return; }
-      if (n.email) fx.push(fxMail(n.ai, '[Nhắc] ' + ndNgan(n.nd), thu(env, { chao: env.ten(n.ai), mau: 'cam', mo: 'Nhắc việc anh/chị đã đặt lúc <b>' + ngayGio(n.luc) + '</b>:', bang: [['Nội dung', esc(n.nd)]], nut: [['Mở Cổng', lienKet(env, lkNhac(n)), 'p']] })));
+      if (n.email) fx.push(fxMail(n.ai, '[Nhắc] ' + ndNgan(n.nd), thu(env, { chao: (env.chao || env.ten)(n.ai), mau: 'cam', mo: 'Nhắc việc ' + xung(env, n.ai) + ' đã đặt lúc <b>' + ngayGio(n.luc) + '</b>:', bang: [['Nội dung', esc(n.nd)]], nut: [['Mở Cổng', lienKet(env, lkNhac(n)), 'p']] })));
       if (n.app !== false) fx.push(fxPush(n.ai, 'Nhắc việc', ndNgan(n.nd), lienKet(env, lkNhac(n))));
       if (n.lap) { n.daSom = 0; n.luc = tiepLap(n.luc, n.lap, n); while (n.luc <= now) n.luc = tiepLap(n.luc, n.lap, n); if (n.lich) fx.push({ loai: 'lich', tieuDe: '[Nhắc] ' + n.nd, luc: n.luc, khach: [n.ai], mota: n.nd, nhacNgay: 1, ganNhac: n.id }); }
       else n.daGui = now;
@@ -5086,14 +5196,15 @@ var CV_ = (function () {
       trinh: db.trinh.filter(r => r.ai === e || r.buoc.some(b => b.em === e)),
       qt: db.qt, gc: db.gc.filter(g => g.ai === e || g.chia.includes(e)), nhac: db.nhac.filter(n => n.ai === e),
       the: (db.the || []).filter(t => t.ai === e || db.gc.some(g => g.ai === t.ai && g.chia.includes(e) && (g.the || []).includes(t.id))),
+      nhap: (db.nhap || []).filter(n => n.ai === e),
       giao: duocGiao(me)
     };
   }
-  const LENH = { giao, xong, lamLai, trinh, guiLai, duyet, nhacDuyet, thuHoi, luuQT, luuGC, xoaGC, luuThe, luuNhac, xoaNhac };
+  const LENH = { giao, xong, lamLai, trinh, guiLai, duyet, nhacDuyet, thuHoi, hoanTat, luuNhap, xoaNhap, luuQT, luuGC, xoaGC, luuThe, luuNhac, xoaNhac };
   return { moi, LENH, tai, quet, luuTruCua, LAP, DV_LAP, SOM, tenLap, xemMa, xacNhanMa, ngayGio, ngay, conLai, NGAY, HAN_LAM_LAI };
 })();
 let CV_KY = 'nam', CV_LT = null, CV_THE = '';
-let CV = null, CV_TAB = 'trinh', CV_LOC = { viec: 'lam', dagiao: 'lam', trinh: '', gc: 'toi' }, CV_TIM = '', CV_CHON = '';
+let CV = null, CV_TAB = 'trinh', CV_LOC = { viec: 'toi', trinh: '', gc: 'toi' }, CV_TIM = '', CV_CHON = '';
 const cvMe = () => ({ email: String(ME() || '').toLowerCase(), role: ROLE });
 const cvTen = em => { em = String(em || '').toLowerCase(); const n = CV && CV.nguoi && CV.nguoi.find(x => x[0] === em); return (n && n[1]) || TEN_HIEN[em] || em.split('@')[0]; };
 const cvTenEm = em => { const t = cvTen(em); return t && t !== em.split('@')[0] ? t : em; };
@@ -5118,11 +5229,16 @@ const CV_PV = LIVE ? null : (() => {
     { id: id(), ai: 'mau1@vi-du.vn', t: h(-6), tieuDe: 'Danh bạ Sở NN&MT', nd: 'Phòng Đất đai: anh Hùng 0909 xxx\nPhòng Quy hoạch: chị Lan', mau: '', ghim: false, chia: ['mau3@vi-du.vn', 'mau2@vi-du.vn'], da: '', sua: h(-6) });
   db.the.push({ id: 'th1', ai: 'mau3@vi-du.vn', ten: 'Họp', mau: '#e08a3c' }, { id: 'th2', ai: 'mau3@vi-du.vn', ten: 'Pháp lý', mau: '#7b5ea7' }, { id: 'th3', ai: 'mau1@vi-du.vn', ten: 'Liên hệ', mau: '#14a3a3' }); db.gc[1].the = ['th3']; db.gc[0].the = ['th1'];
   db.nhac.push({ id: id(), ai: 'mau3@vi-du.vn', t: now, nd: 'Gọi Sở NN&MT hỏi kết quả thẩm định', luc: h(1), lap: '', email: true, lich: true, app: true, gan: { loai: 'viec', id: db.viec[1].id }, daGui: 0 });
+  try { const tom = x => ({ id: String(x.id), f: '', so: x.so, loai: x.loai, ng: ngayVN(x), nd: String(x.nd || '').slice(0, 300), da: x.p.ten });
+    const vb = ten => DOCS.filter(x => x.so && x.p && x.p.ten.endsWith(ten)).slice(0, 3).map(tom), a = vb('FU Đà Nẵng'), b = vb('FU Hòa Lạc');
+    if (a.length) [db.viec[0], db.viec[1], db.gc[0], db.gc[1]].forEach((x, i) => { x.da = a[0].da; x.hs = a.slice(i % 2, i % 2 + 2); });
+    if (b.length) { r.da = r.da || b[0].da; r.hs = b.slice(0, 2); } } catch (e) { }
   return { db, thu: [], nguoi: [['mau1@vi-du.vn', 'Phòng Đầu tư', 'admin'], ['mau2@vi-du.vn', 'Trần Thị B', 'leader'], ['mau3@vi-du.vn', 'Nguyễn Văn A', 'staff'], ['mau4@vi-du.vn', 'Lê Văn C', 'staff'], ['mau5@vi-du.vn', 'Lãnh đạo Ban', 'leader']] };
 })();
-const cvEnv = () => ({ now: Date.now(), id: () => Math.random().toString(36).slice(2, 12), ma: () => [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join(''), bam: s => 'h' + s, ten: cvTen, url: location.href.split(/[?#]/)[0] });
+const cvEnv = () => ({ now: Date.now(), id: () => Math.random().toString(36).slice(2, 12), ma: () => [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join(''), bam: s => 'h' + s, ten: cvTen, chao: em => { const x = cvXung(em); return (x ? x + ' ' : '') + cvTen(em); }, xung: em => (cvXung(em) || 'anh/chị').toLowerCase(), url: location.href.split(/[?#]/)[0] });
 function cvPVFX(fx) { (fx || []).forEach(f => { if (f.loai === 'mail') CV_PV.thu.unshift(Object.assign({ luc: Date.now() }, f)); if (f.loai === 'luutru') (CV_PV.luuTru = CV_PV.luuTru || []).push(...f.ds); }); CV_PV.thu.length = Math.min(CV_PV.thu.length, 40); const n = (fx || []).filter(f => f.loai === 'mail').length; if (n) toast('Đã gửi ' + n + ' email (bản xem trước: xem ở nút "Thư đã gửi").'); }
-const cvNapPV = () => { CV = Object.assign(CV_.tai(CV_PV.db, cvMe()), { nguoi: CV_PV.nguoi, me: cvMe().email }); };
+const cvNapPV = () => { CV = Object.assign(CV_.tai(CV_PV.db, cvMe()), { nguoi: CV_PV.nguoi, dx: CV_PV.dx || (CV_PV.dx = {}), me: cvMe().email }); };
+const cvXung = em => (CV && CV.dx || {})[String(em || '').toLowerCase()] || '';
 async function cvNap(im) {
   if (ROLE === 'guest') return;
   if (LIVE) { if (typeof goiMayChu !== 'function') return; try { CV = await goiMayChu('cvTai'); cvNho(); } catch (e) { if (!im) toast('Chưa tải được công việc: ' + e.message); return; } }
@@ -5131,7 +5247,7 @@ async function cvNap(im) {
 }
 let CV_NUT = null;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) CV_NUT = { b, t: Date.now() }; }, true);
-const CHU_CHAY = fn => /^luu|^xong$/.test(fn) ? 'Đang lưu…' : /^xoa/.test(fn) ? 'Đang xóa…' : fn === 'duyet' ? 'Đang gửi ý kiến…' : fn === 'thuHoi' ? 'Đang thu hồi…' : 'Đang gửi…';
+const CHU_CHAY = fn => /^luu|^xong$/.test(fn) ? 'Đang lưu…' : /^xoa/.test(fn) ? 'Đang xóa…' : fn === 'duyet' ? 'Đang gửi ý kiến…' : fn === 'thuHoi' ? 'Đang thu hồi…' : fn === 'hoanTat' ? 'Đang lưu…' : 'Đang gửi…';
 function banNut(b, chu) {
   if (!b || !b.isConnected || b.classList.contains('dangchay')) return () => { };
   const cu = { html: b.innerHTML, dis: b.disabled, mw: b.style.minWidth }, coChu = [...b.querySelectorAll('.bt,.tx')].some(x => getComputedStyle(x).display !== 'none') || (!b.querySelector('svg') && b.textContent.trim());
@@ -5153,7 +5269,13 @@ const cvHanPill = v => { if (v.st === 'xong') return '<span class="pill ok">Đã
 const cvBuocToi = r => r.buoc.findIndex((b, k) => k >= r.cur && b.em === cvMe().email && !['duyet', 'bo'].includes(b.st));
 const cvChoToi = r => ['cho', 'chuyen'].includes(r.st) && cvBuocToi(r) >= 0 && !(r.st === 'chuyen' && cvBuocToi(r) === r.cur);
 const cvDenLuot = r => r.st === 'cho' && cvBuocToi(r) === r.cur;
-const TT_TRINH = r => ({ cho: ['wa', 'Chờ duyệt · Bước ' + (r.cur + 1) + '/' + r.buoc.length], sua: ['da', 'Cần chỉnh sửa · Bước ' + (r.cur + 1)], chuyen: ['ok', 'Đã duyệt bước ' + (r.cur + 1) + ' · chờ chuyển'], xong: ['ok', 'Hoàn tất'], tu: ['da', 'Từ chối'], thuhoi: ['ne', 'Đã thu hồi'] }[r.st] || ['ne', r.st]);
+function cvVaiTD() { if (ROLE === 'leader') return 'ld'; const e = cvMe().email; return (CV.qt || []).some(q => q.buoc.some(b => b.em === e)) || CV.trinh.some(r => r.ai !== e && r.buoc.some(b => b.em === e)) ? 'ca' : 'cb'; }
+const TT_TRINH = r => { const e = cvMe().email, trinh = r.ai === e, b = r.buoc[r.cur] || {};
+  if (r.st === 'cho') return cvDenLuot(r) ? ['wa', 'Chờ bạn duyệt · Bước ' + (r.cur + 1) + '/' + r.buoc.length] : ['wa', 'Chờ duyệt · Bước ' + (r.cur + 1) + '/' + r.buoc.length];
+  if (r.st === 'sua') return trinh ? ['da', 'Cần chỉnh sửa · Bước ' + (r.cur + 1)] : b.em === e ? ['da', 'Đã yêu cầu chỉnh sửa · Bước ' + (r.cur + 1)] : ['da', 'Đang chỉnh sửa · Bước ' + (r.cur + 1)];
+  if (r.st === 'chuyen') return trinh ? ['ok', 'Đã duyệt bước ' + (r.cur + 1) + ' · chờ bạn chuyển bước'] : ['ok', 'Đã duyệt bước ' + (r.cur + 1) + ' · chờ người trình chuyển'];
+  return TT_TRINH0(r); };
+const TT_TRINH0 = r => ({ cho: ['wa', 'Chờ duyệt · Bước ' + (r.cur + 1) + '/' + r.buoc.length], sua: ['da', 'Cần chỉnh sửa · Bước ' + (r.cur + 1)], chuyen: ['ok', 'Đã duyệt bước ' + (r.cur + 1) + ' · chờ chuyển'], xong: ['ok', r.ngoai ? 'Hoàn tất · duyệt ngoài hệ thống' : 'Hoàn tất'], tu: ['da', 'Từ chối'], thuhoi: ['ne', 'Đã thu hồi'] }[r.st] || ['ne', r.st]);
 function cvSo() {
   const e = cvMe().email, now = Date.now(), toi = (CV ? CV.viec : []).filter(v => v.nhan === e && v.st === 'lam');
   const tat = (CV ? CV.viec : []).filter(v => v.nhan === e), cc = (CV ? CV.viec : []).filter(v => v.cc.includes(e));
@@ -5161,6 +5283,7 @@ function cvSo() {
 }
 const cvDaXem = () => { try { return JSON.parse(localStorage.getItem('cv_xem') || '[]'); } catch (e) { return []; } };
 function cvDem() {
+  cvTrLkLai();
   if (!CV) return; const xem = cvDaXem(), e = cvMe().email, n = CV.viec.filter(v => v.nhan === e && v.st === 'lam' && !xem.includes(v.id + ':' + v.lamLai)).length + CV.trinh.filter(cvDenLuot).length;
   const b = $('#cvN'); if (b) { b.textContent = n; b.hidden = !n; } try { capMbar(); } catch (er) { }
   const den = CV.trinh.filter(cvDenLuot).length, t = $('#cvTrN'); if (t) { t.hidden = !den; t.title = den + ' hồ sơ đang chờ bạn duyệt'; }
@@ -5172,67 +5295,122 @@ function cvLayNho() { try { const x = JSON.parse(localStorage.getItem(cvKhoaNho(
 function cvVao() { if (!CV && LIVE) CV = cvLayNho(); if (!CV) { $('#cvBody').innerHTML = '<p class="cvtrong">Đang tải công việc…</p>'; cvNap(); } else { veCV(); cvNap(true); } }
 function veCV() {
   if (!CV || $('#v-congviec').hidden) return; if (CV_KY === 'tat' && !CV_LT) cvTaiLuuTru();
-  const tabGiao = $('[data-cvt=dagiao]'); tabGiao.hidden = !CV.giao; if (CV_TAB === 'dagiao' && !CV.giao) CV_TAB = 'viec';
+  if (CV_TAB === 'dagiao') { CV_TAB = 'viec'; CV_LOC.viec = 'giao'; }
   $('[data-cvt=trinh] .tx').textContent = ROLE === 'leader' ? 'Phê duyệt' : 'Trình duyệt';
   $$('[data-cvt]').forEach(b => b.setAttribute('aria-selected', b.dataset.cvt === CV_TAB));
-  const khoa = cvKhoaLoc(); if (!CV_LOC[khoa] || !cvO().some(o => o[0] === CV_LOC[khoa])) CV_LOC[khoa] = khoa === 'trinh' && !cvLoc('cho').length ? 'toi' : cvO()[0][0];
+  const khoa = cvKhoaLoc(); if (!CV_LOC[khoa] || !cvO().some(o => o[0] === CV_LOC[khoa])) CV_LOC[khoa] = khoa === 'trinh' && cvO().some(o => o[0] === 'cho') && cvLoc('cho').length ? 'cho' : cvO()[0][0];
   $('#cvTiles').innerHTML = cvO().map(([k, nhan, cls]) => { const so = cvLoc(k).length, on = CV_LOC[khoa] === k;
-    return '<button type="button" class="tl ' + (so ? cls || '' : '') + (on ? ' on' : '') + '" data-tl="' + k + '" aria-pressed="' + on + '"><span>' + nhan + '</span><b>' + so + '</b></button>'; }).join('');
-  $('#cvTiles').classList.toggle('ba', cvO().length === 3);
+    return '<button type="button" class="tl ' + (so ? cls || '' : '') + (on ? ' on' : '') + '" data-tl="' + k + '" aria-pressed="' + on + '" title="' + nhan + '"><span data-dai="' + nhan + '">' + nhan + '</span><b>' + so + '</b></button>'; }).join('');
+  { const bar = $('#cvDaBar'); if (bar) { bar.hidden = !CV_DA; bar.innerHTML = CV_DA ? '<span class="note">Đang lọc dự án</span>' + cvDaTag(CV_DA) + cvNutHS(CV_DA) + '<button type="button" class="i" data-boda title="Bỏ lọc dự án" aria-label="Bỏ lọc dự án">' + ic('x') + '</button>' : ''; } }
+  $('#cvTiles').classList.toggle('ba', cvO().length === 3); $('#cvTiles').classList.toggle('nam', cvO().length === 5); cvNganO();
   const nut = $('#cvNut'); nut.innerHTML = '';
   if (CV_TAB !== 'ghichu') nut.insertAdjacentHTML('beforeend', '<label class="f cvloc" title="Việc đã xong, hồ sơ đã kết thúc trong kỳ này (việc đang làm luôn hiện)">Kỳ<select id="cvKy">' + [['thang', 'Tháng này'], ['quy', 'Quý này'], ['nam', 'Năm nay'], ['tat', 'Tất cả']].map(([k, x]) => '<option value="' + k + '"' + (CV_KY === k ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>');
   else nut.insertAdjacentHTML('beforeend', '<label class="f cvloc">Lọc<select id="cvThe"><option value="">Tất cả</option><option value="st:chua"' + (CV_THE === 'st:chua' ? ' selected' : '') + '>Chưa xong</option><option value="st:xong"' + (CV_THE === 'st:xong' ? ' selected' : '') + '>Đã xong</option>'
     + '<optgroup label="Thẻ">' + ((CV.the || []).filter(x => x.ai === cvMe().email || CV.gc.some(g => (g.the || []).includes(x.id))).map(x => '<option value="' + esc(x.id) + '" data-mau="' + esc(x.mau) + '"' + (CV_THE === x.id ? ' selected' : '') + '>' + esc(x.ten) + '</option>').join('') || '<option value="" disabled>Chưa có thẻ nào</option>') + '</optgroup>'
     + '<option value="ql:the">Quản lý thẻ…</option></select></label>');
   { const ky = $('#cvKy'); if (ky) ky.onchange = () => { CV_KY = ky.value; veCV(); }; const th = $('#cvThe'); if (th) th.onchange = () => { if (th.value === 'ql:the') { th.value = CV_THE; th.dispatchEvent(new Event('input')); cvSuaThe(); return; } CV_THE = th.value; veCV(); }; }
-  if (!LIVE) nut.appendChild(cvTip(mkBtn(ic('send') + '<span class="tx">Thư đã gửi (' + CV_PV.thu.length + ')</span>', cvXemThu, 'pvthu'), 'Bản xem trước: các email hệ thống sẽ gửi'));
-  if ((CV_TAB === 'viec' || CV_TAB === 'dagiao') && CV.giao) nut.appendChild(mkBtn(ic('plus') + 'Giao việc', () => cvGiao(), 'p'));
-  if (CV_TAB === 'trinh') { nut.appendChild(mkBtn(ic('plus') + 'Trình mới', () => cvTrinhMoi(), 'p')); if (isAdmin()) nut.appendChild(mkBtn(ic('edit') + 'Quy trình', cvSuaQT)); }
-  if (CV_TAB === 'ghichu') nut.appendChild(mkBtn(ic('plus') + 'Ghi chú', () => cvSuaGC(), 'p'));
-  ({ viec: veViec, dagiao: veDaGiao, trinh: veTrinh, ghichu: veGhiChu })[CV_TAB]();
+  if (CV_TAB === 'trinh' || CV_TAB === 'viec' && CV.giao) { const n = (CV.nhap || []).length; const bn = cvTip(mkBtn(ic('draft') + '<span class="tx">Bản nháp' + (n ? ' (' + n + ')' : '') + '</span>', cvMoNhap, 'nhapn' + (n ? ' co' : '')), n ? 'Bản nháp đang lưu: ' + n : 'Bản nháp (chưa có)'); nut.appendChild(bn); }
+  if (!LIVE) { const pt = $('#pvThu'); if (pt) { pt.onclick = cvXemThu; $('#pvThuN').textContent = CV_PV.thu.length; } }
+  if (CV_TAB === 'viec' && CV.giao) nut.appendChild(mkBtn(ic('plus') + 'Giao việc', () => cvGiao(), 'p'));
+  if (CV_TAB === 'trinh') { nut.appendChild(cvTip(mkBtn(ic('plus') + 'Trình mới', () => cvTrinhMoi(), 'p'), 'Gửi hồ sơ xin duyệt theo quy trình nhiều bước')); if (isAdmin()) nut.appendChild(cvTip(mkBtn(ic('edit') + 'Quy trình', cvSuaQT), 'Sửa các quy trình duyệt: tên bước, người duyệt, thứ tự (chỉ admin)')); }
+  if (CV_TAB === 'ghichu') nut.appendChild(mkBtn(ic('plus') + 'Lời nhắc', () => cvSuaGC(), 'p'));
+  { const o = $('#cvTool'); if (o) o.replaceChildren(); }
+  ({ viec: veViec, trinh: veTrinh, ghichu: veGhiChu })[CV_TAB]();
+  { const t = $('#cvBody > .cvtool'), o = $('#cvTool'); if (o) o.replaceChildren(...(t ? [t] : [])); }
   gonCvNut();
 }
+try { new ResizeObserver(() => { const t = $('#cvTop'); if (t) $('#v-congviec').style.setProperty('--cvtoph', t.offsetHeight + 'px'); }).observe($('#cvTop')); } catch (e) { }
 function gonCvNut() {
   const n = $('#cvNut'); if (!n || !n.offsetParent) return; [...n.querySelectorAll('button')].forEach(chuanNut);
   const tran = () => n.scrollWidth > n.clientWidth + 1 || [...n.children].some(c => c.offsetTop >= n.children[0].offsetTop + n.children[0].offsetHeight - 4);
   n.classList.remove('g1', 'g2'); if (!tran()) return; n.classList.add('g1'); if (!tran()) return; n.classList.add('g2');
 }
-addEventListener('resize', () => { if (CV && !$('#v-congviec').hidden) gonCvNut(); });
+const CV_NGAN = { 'Yêu cầu chỉnh sửa': 'YC chỉnh sửa', 'Đang chờ duyệt': 'Chờ duyệt', 'Sắp đến hạn': 'Sắp hạn', 'Việc đã giao': 'Đã giao', 'Chờ chuyển bước': 'Chờ chuyển', 'Cần chỉnh sửa': 'Cần sửa', 'Được chia sẻ': 'Chia sẻ' };
+function cvNganO() { $$('#cvTiles .tl>span[data-dai]').forEach(sp => { sp.textContent = sp.dataset.dai; if (sp.scrollWidth > sp.clientWidth && CV_NGAN[sp.dataset.dai]) sp.textContent = CV_NGAN[sp.dataset.dai]; }); }
+addEventListener('resize', () => { if (CV && !$('#v-congviec').hidden) { gonCvNut(); cvNganO(); } });
 $$('[data-cvt]').forEach(b => b.onclick = () => { CV_TAB = b.dataset.cvt; CV_TIM = ''; veCV(); });
 if (!LIVE) $('#role').addEventListener('change', () => { CV_LOC.trinh = ''; CV_CHON = ''; setTimeout(() => cvNap(true), 0); });
 $('#cvTiles').onclick = e => { const t = e.target.closest('[data-tl]'); if (!t) return; CV_LOC[cvKhoaLoc()] = t.dataset.tl; CV_CHON = ''; veCV(); };
 const cvKhoaLoc = () => CV_TAB === 'ghichu' ? 'gc' : CV_TAB;
-const cvO = () => ({ viec: [['tat', 'Tất cả'], ['cc', 'Được CC'], ['xong', 'Đã xong'], ['lam', 'Đang làm'], ['sap', 'Sắp đến hạn', 'wa'], ['qua', 'Quá hạn', 'da']],
-  dagiao: [['tat', 'Tất cả'], ['lamlai', 'Đang làm lại'], ['xong', 'Đã xong'], ['lam', 'Đang làm'], ['sap', 'Sắp đến hạn', 'wa'], ['qua', 'Quá hạn', 'da']],
-  trinh: [['tat', 'Tất cả'], ['cho', 'Chờ tôi duyệt', 'wa'], ['toi', 'Tôi trình'], ['sua', 'Cần chỉnh sửa', 'da'], ['chuyen', 'Chờ chuyển bước'], ['xong', 'Hoàn tất']],
+const cvO = () => ({ viec: [['toi', 'Việc của tôi']].concat(CV.giao ? [['giao', 'Đã giao']] : [], [['cc', 'Được CC'], ['xong', 'Đã xong'], ['lam', 'Đang làm'], ['qua', 'Quá hạn', 'da']]),
+  trinh: { ld: [['tat', 'Tất cả'], ['cho', 'Chờ tôi duyệt', 'wa'], ['daduyet', 'Đã duyệt'], ['yeucau', 'Yêu cầu chỉnh sửa', 'da'], ['tu', 'Từ chối'], ['xong', 'Hoàn tất']],
+    cb: [['tat', 'Tất cả'], ['dangcho', 'Đang chờ duyệt', 'wa'], ['sua', 'Cần chỉnh sửa', 'da'], ['chuyen', 'Chờ chuyển bước'], ['tu', 'Bị từ chối'], ['xong', 'Hoàn tất']],
+    ca: [['tat', 'Tất cả'], ['cho', 'Chờ tôi duyệt', 'wa'], ['toi', 'Tôi trình'], ['sua', 'Cần chỉnh sửa', 'da'], ['chuyen', 'Chờ chuyển bước'], ['xong', 'Hoàn tất']] }[cvVaiTD()],
   ghichu: [['tat', 'Tất cả'], ['toi', 'Của tôi'], ['chia', 'Được chia sẻ']] })[CV_TAB];
-function cvLoc(k) {
+let CV_DA = '';
+const cvCungDA = (a, b) => !!a && !!b && boDau(a).trim() === boDau(b).trim();
+const cvDaTag = da => da ? '<button type="button" class="datag" data-da="' + esc(da) + '" title="Lọc theo dự án này">' + ic('pin') + '<span>' + esc(da) + '</span></button>' : '';
+const cvNutHS = da => '<button type="button" class="dahs" data-hsda="' + esc(da) + '" title="Mở Tra cứu hồ sơ của dự án này" aria-label="Hồ sơ dự án">' + ic('search') + '<span class="tx">Hồ sơ dự án</span></button>';
+function moTraCuuDA(da) { try { closeModal(); } catch (e) { } location.hash = '#tracuu'; setTimeout(() => { const i = $('#fDa'); if (!i) return; i.value = da; i.dispatchEvent(new Event('input', { bubbles: true })); }, 80); }
+function cvLocDA(da) { CV_DA = da; try { if (!$('#modal').hidden) closeModal(); } catch (e) { } veCV(); }
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-da],[data-hsda],[data-boda],[data-mocv]'); if (!t) return; e.stopPropagation(); e.preventDefault();
+  if (t.dataset.hsda != null) moTraCuuDA(t.dataset.hsda); else if (t.dataset.boda != null) cvLocDA(''); else if (t.dataset.mocv != null) { CV_DA = t.dataset.mocv; CV_TAB = t.dataset.tab || CV_TAB; if (t.dataset.loc0) CV_LOC[CV_TAB === 'ghichu' ? 'gc' : CV_TAB] = t.dataset.loc0; location.hash = '#congviec'; setTimeout(() => cvVao(), 0); } else cvLocDA(t.dataset.da); }, true);
+function cvVeTrLk(da) { const box = $('#cvTrLk'); if (!box) return; if (!da || !CV || ROLE === 'guest') { box.hidden = true; return; }
+  const e = cvMe().email, v = CV.viec.filter(x => cvCungDA(x.da, da) && x.st === 'lam' && (x.nhan === e || x.giao === e || x.cc.includes(e))), t = CV.trinh.filter(x => cvCungDA(x.da, da) && ['cho', 'sua', 'chuyen'].includes(x.st)), g = CV.gc.filter(x => cvCungDA(x.da, da));
+  if (!v.length && !t.length && !g.length) { box.hidden = true; return; }
+  const locV = v.some(x => x.nhan === e) ? 'toi' : v.some(x => x.giao === e) ? 'giao' : 'cc';
+  box.hidden = false; box.innerHTML = '<span class="ti" title="Quản lý công việc">' + ic('task') + '<span class="tx">Quản lý công việc</span></span>' + [[v.length, 'công việc', 'viec', locV, 'Việc đang làm của dự án này mà bạn nhận, đã giao hoặc được CC'], [t.length, 'hồ sơ trình', 'trinh', 'tat', 'Hồ sơ đang chờ duyệt, cần chỉnh sửa hoặc chờ chuyển bước'], [g.length, 'lời nhắc', 'ghichu', 'tat', 'Lời nhắc của bạn hoặc được chia sẻ với bạn']].filter(x => x[0]).map(([n, ten, tab, loc, tip]) => '<button type="button" class="trlk" data-mocv="' + esc(da) + '" data-tab="' + tab + '" data-loc0="' + loc + '" title="' + tip + '"><b>' + n + '</b> ' + ten + '</button>').join('<span class="trsep" aria-hidden="true">|</span>'); }
+function cvTrLkLai() { try { const i = $('#fDa'), d = i && i.value && projByName(i.value); cvVeTrLk(d ? d.ten : ''); } catch (e) { } }
+function cvLoc(k) { return cvLoc0(k).filter(x => !CV_DA || cvCungDA(x.da, CV_DA)); }
+function cvLoc0(k) {
   const e = cvMe().email, now = Date.now(), sap = v => v.st === 'lam' && v.han >= now && v.han - now <= 3 * NGAY_MS, qua = v => v.st === 'lam' && v.han < now;
   const dau = cvDauKy(CV_KY), trongKy = v => !(v.st === 'xong' && v.xong < dau), ds = CV.viec.concat(CV_KY === 'tat' && CV_LT ? CV_LT : []).filter(trongKy);
   if (CV_TAB === 'viec') { const toi = ds.filter(v => v.nhan === e);
-    return k === 'cc' ? ds.filter(v => v.cc.includes(e)) : toi.filter(v => k === 'tat' || (k === 'lam' ? v.st === 'lam' : k === 'sap' ? sap(v) : k === 'qua' ? qua(v) : v.st === 'xong')); }
-  if (CV_TAB === 'dagiao') { const cua = ds.filter(v => v.giao === e);
-    return cua.filter(v => k === 'tat' || (k === 'lam' ? v.st === 'lam' : k === 'sap' ? sap(v) : k === 'qua' ? qua(v) : k === 'lamlai' ? v.st === 'lam' && v.lamLai > 0 : v.st === 'xong')); }
-  if (CV_TAB === 'trinh') return CV.trinh.filter(r => !['xong', 'tu', 'thuhoi'].includes(r.st) || r.ls[r.ls.length - 1].t >= dau).filter(r => k === 'tat' || (k === 'cho' ? cvChoToi(r) : k === 'toi' ? r.ai === e : k === 'sua' ? r.ai === e && r.st === 'sua' : k === 'chuyen' ? r.ai === e && r.st === 'chuyen' : r.st === 'xong'));
+    if (k === 'tat') return ds.filter(v => v.nhan === e || v.cc.includes(e) || v.giao === e);
+    if (k === 'giao') return ds.filter(v => v.giao === e);
+    if (k === 'toi') return toi;
+    return k === 'cc' ? ds.filter(v => v.cc.includes(e)) : toi.filter(v => (k === 'lam' ? v.st === 'lam' : k === 'sap' ? sap(v) : k === 'qua' ? qua(v) : v.st === 'xong')); }
+  if (CV_TAB === 'trinh') return CV.trinh.filter(r => !['xong', 'tu', 'thuhoi'].includes(r.st) || r.ls[r.ls.length - 1].t >= dau).filter(r => k === 'tat' || (k === 'cho' ? cvChoToi(r) : k === 'toi' ? r.ai === e : k === 'sua' ? r.ai === e && r.st === 'sua' : k === 'chuyen' ? r.ai === e && r.st === 'chuyen'
+    : k === 'dangcho' ? r.ai === e && r.st === 'cho' : k === 'daduyet' ? !['xong', 'tu', 'thuhoi'].includes(r.st) && r.buoc.some(b => b.em === e && b.st === 'duyet')
+    : k === 'yeucau' ? r.st === 'sua' && (r.buoc[r.cur] || {}).em === e : k === 'tu' ? r.st === 'tu' : r.st === 'xong'));
   const conViec = g => /(^|\n)\s*☐/.test(g.nd || ''), xongViec = g => !conViec(g) && /(^|\n)\s*☑/.test(g.nd || '');
   return CV.gc.filter(g => !CV_THE || (CV_THE === 'st:chua' ? conViec(g) : CV_THE === 'st:xong' ? xongViec(g) : (g.the || []).includes(CV_THE))).filter(g => k === 'tat' || (k === 'toi' ? g.ai === e : g.ai !== e));
 }
 const cvChip = (k, ds) => '<div class="cvchip" data-loc="' + k + '">' + ds.map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (CV_LOC[k] === v) + '">' + t + '</button>').join('') + '</div>';
-const cvTimO = ph => '<input type="search" class="grow" id="cvTim" placeholder="' + ph + '" value="' + esc(CV_TIM) + '">';
+const cvTimO = (ph, sx) => { const ds = CV_SXDS[sx === 'giao' ? 'viec' : sx], cur = CV_SXT[sx === 'giao' ? 'viec' : sx];
+  return '<input type="search" class="grow" id="cvTim" placeholder="' + ph + '" value="' + esc(CV_TIM) + '">' + (ds ? '<button type="button" class="i cvsxn' + (sx === 'giao' && CV_GLOC !== 'tat' ? ' on' : '') + '" id="cvSx" data-k="' + sx + '" title="' + (sx === 'giao' ? 'Lọc: ' + CV_GLOC_DS.find(x => x[0] === CV_GLOC)[1] + ' · ' : '') + 'Sắp xếp: ' + ds.find(x => x[0] === cur)[1] + '" aria-label="' + (sx === 'giao' ? 'Lọc và sắp xếp' : 'Sắp xếp') + '">' + ic('sort') + '</button>' : ''); };
+const CV_GLOC_DS = [['tat', 'Tất cả'], ['lam', 'Đang làm'], ['qua', 'Quá hạn'], ['xong', 'Đã xong']];
+let CV_GLOC = 'tat';
+const CV_SXDS = { viec: [['han', 'Hạn gần trước'], ['hanxa', 'Hạn xa trước'], ['moi', 'Giao mới nhất'], ['cu', 'Giao cũ nhất'], ['nguoi', 'Theo tên (A→Z)']],
+  trinh: [['luot', 'Cần tôi xử lý trước'], ['moi', 'Trình mới nhất'], ['cu', 'Trình cũ nhất'], ['ten', 'Theo tên (A→Z)']],
+  gc: [['sua', 'Sửa gần nhất'], ['moi', 'Tạo mới nhất'], ['cu', 'Tạo cũ nhất'], ['ten', 'Theo tên (A→Z)']] };
+const CV_SXT = { viec: 'han', trinh: 'luot', gc: 'sua' };
+Object.keys(CV_SXT).forEach(k => { try { const x = localStorage.getItem('hsdt:cvsx' + (k === 'viec' ? '' : ':' + k)); if (CV_SXDS[k].some(y => y[0] === x)) CV_SXT[k] = x; } catch (e) { } });
+function cvSapXep(ds, nguoi) {
+  const mac = (a, b) => a.st === b.st ? (a.st === 'lam' ? a.han - b.han : b.xong - a.xong) : a.st === 'lam' ? -1 : 1;
+  const f = { han: mac, hanxa: (a, b) => b.han - a.han, moi: (a, b) => b.t - a.t, cu: (a, b) => a.t - b.t, nguoi: (a, b) => cvTen(nguoi(a)).localeCompare(cvTen(nguoi(b)), 'vi') || mac(a, b) }[CV_SXT.viec] || mac;
+  return ds.sort(f);
+}
+function cvMoSx(nut) {
+  const cu = document.querySelector('.cvsxp'); if (cu) { cu.remove(); return; }
+  const p = document.createElement('div'); p.className = 'cvsxp'; p.setAttribute('role', 'menu');
+  const nhom = (tieu, ds, cur, k0) => '<div class="cvsxt">' + tieu + '</div>' + ds.map(([k, t]) => '<button type="button" role="menuitemradio" aria-checked="' + (k === cur) + '" data-' + k0 + '="' + k + '"><span>' + t + '</span>' + (k === cur ? ic('check') : '') + '</button>').join('');
+  const K = nut.dataset.k === 'giao' ? 'viec' : nut.dataset.k;
+  p.innerHTML = (nut.dataset.k === 'giao' ? nhom('Hiện', CV_GLOC_DS, CV_GLOC, 'gl') + '<div class="cvsxg"></div>' : '') + nhom('Sắp xếp', CV_SXDS[K], CV_SXT[K], 'sx');
+  document.body.appendChild(p); const r = nut.getBoundingClientRect(), w = p.offsetWidth;
+  p.style.top = Math.min(r.bottom + 4, innerHeight - p.offsetHeight - 8) + 'px'; p.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + 'px';
+  const dong = ev => { if (ev && (p.contains(ev.target) || ev.target === nut || nut.contains(ev.target))) return; p.remove(); document.removeEventListener('pointerdown', dong, true); };
+  setTimeout(() => document.addEventListener('pointerdown', dong, true), 0);
+  p.onclick = ev => { const g = ev.target.closest('[data-gl]'); if (g) { CV_GLOC = g.dataset.gl; dong(); veCV(); return; }
+    const b = ev.target.closest('[data-sx]'); if (!b) return; CV_SXT[K] = b.dataset.sx; try { localStorage.setItem('hsdt:cvsx' + (K === 'viec' ? '' : ':' + K), CV_SXT[K]); } catch (e) { } dong(); veCV(); };
+}
+const hsChu = x => (x.hs || []).map(h => h.so).join(' ');
 const cvKhop = (...s) => !CV_TIM.trim() || khopTu(boDau(s.join(' · ')), boDau(CV_TIM));
 function cvGanTool() {
-  $$('#cvBody [data-loc]').forEach(c => c.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; CV_LOC[c.dataset.loc] = b.dataset.v; veCV(); });
+  $$('#v-congviec [data-loc]').forEach(c => c.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; CV_LOC[c.dataset.loc] = b.dataset.v; veCV(); });
   try { nangCapGoiY(); } catch (er) { }
+  const sx = $('#cvSx'); if (sx) sx.onclick = () => cvMoSx(sx);
   const t = $('#cvTim'); if (t) t.oninput = () => { CV_TIM = t.value; const pos = t.selectionStart; veCV(); const n = $('#cvTim'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } };
 }
 function veViec() {
   const e = cvMe().email, now = Date.now(), loc = CV_LOC.viec;
+  if (loc === 'giao') { veDaGiao(); return; }
   let ds = cvLoc(loc);
-  ds = ds.filter(v => cvKhop(v.nd, cvTen(v.giao), v.nhan, v.giao)).sort((a, b) => a.st === b.st ? (a.st === 'lam' ? a.han - b.han : b.xong - a.xong) : a.st === 'lam' ? -1 : 1);
-  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm nội dung, người giao') + '</div>'
-    + '<div class="cvls"><div class="cvr hd"><span>Nội dung</span><span>' + (loc === 'cc' ? 'Người nhận' : 'Người giao') + '</span><span>Hạn</span><span></span></div>'
-    + (ds.length ? ds.map(v => '<div class="cvr" data-cv="' + v.id + '"><span class="nd"><b>' + esc(v.nd) + '</b>' + cvNhacPill(v.id) + (v.da ? '<small>' + esc(v.da) + '</small>' : '') + '</span><span class="ng">' + esc(cvTen(loc === 'cc' ? v.nhan : v.giao)) + '</span><span class="hn">' + cvNgayGio(v.han) + ' ' + cvHanPill(v) + '</span><span class="ac">'
-      + (v.st === 'lam' && v.nhan === e ? '<button type="button" class="p" data-xong="' + v.id + '">' + ic('check') + 'Hoàn thành</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Không có công việc nào.</p>') + '</div>'
+  ds = cvSapXep(ds.filter(v => cvKhop(v.nd, cvTen(v.giao), v.nhan, v.giao, v.da, hsChu(v))), v => loc === 'cc' || v.giao === e ? v.nhan : v.giao);
+  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm nội dung, người, dự án', 'viec') + '</div>'
+    + '<div class="cvls"><div class="cvr hd"><span>Nội dung</span><span>' + (loc === 'cc' ? 'Người nhận' : loc === 'tat' && CV.giao ? 'Giao / nhận' : 'Người giao') + '</span><span>Hạn</span><span></span></div>'
+    + (ds.length ? ds.map(v => '<div class="cvr" data-cv="' + v.id + '"><span class="nd"><b>' + esc(v.nd) + '</b>' + (v.nhan === e ? '' : v.giao === e ? ' <span class="pill ne" title="Việc bạn giao">Đã giao</span>' : loc !== 'cc' ? ' <span class="pill ne" title="Bạn được CC">CC</span>' : '') + cvNhacPill(v.id) + cvDaTag(v.da) + '</span><span class="ng">' + (v.giao === e && v.nhan !== e ? '→ ' + esc(cvTen(v.nhan)) : esc(cvTen(loc === 'cc' ? v.nhan : v.giao))) + '</span><span class="hn">' + cvNgayGio(v.han) + ' ' + cvHanPill(v) + '</span><span class="ac">'
+      + (v.st === 'lam' && v.nhan === e ? '<button type="button" class="p" data-xong="' + v.id + '">' + ic('check') + 'Hoàn thành</button>' : v.st === 'xong' && v.giao === e && v.nhan !== e && now - v.xong <= CV_.HAN_LAM_LAI ? '<button type="button" class="d" data-lamlai="' + v.id + '">Yêu cầu làm lại</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Không có công việc nào.</p>') + '</div>'
 ;
   cvGanTool();
 }
@@ -5246,7 +5424,7 @@ function cvXemViec(id) {
   const v = CV.viec.find(x => x.id === id); if (!v) { toast('Không tìm thấy công việc (có thể đã bị xóa hoặc bạn không có quyền xem).'); return; }
   const e = cvMe().email; if (v.nhan === e) cvXem(v);
   const tenLS = { giao: 'Giao việc', xong: 'Báo hoàn thành', lamlai: 'Yêu cầu làm lại' };
-  const html = '<div class="cvkv"><span>Nội dung</span><span>' + esc(v.nd) + '</span>' + (v.da ? '<span>Dự án</span><span>' + esc(v.da) + '</span>' : '') + '<span>Người giao</span><span>' + esc(cvTenEm(v.giao)) + '</span><span>Người nhận</span><span>' + esc(cvTenEm(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài hệ thống</span>') + '</span>'
+  const html = '<div class="cvkv"><span>Nội dung</span><span>' + esc(v.nd) + '</span>' + (v.da ? '<span>Dự án</span><span class="dakv">' + cvDaTag(v.da) + cvNutHS(v.da) + '</span>' : '') + ((v.hs || []).length ? '<span>Hồ sơ liên quan</span><span>' + hsDS(v.hs, 'viec:' + v.id, 1) + '</span>' : '') + '<span>Người giao</span><span>' + esc(cvTenEm(v.giao)) + '</span><span>Người nhận</span><span>' + esc(cvTenEm(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài hệ thống</span>') + '</span>'
     + (v.cc.length ? '<span>CC</span><span>' + esc(v.cc.map(cvTenEm).join(', ')) + '</span>' : '') + '<span>Thời gian hoàn thành</span><span>' + cvNgayGio(v.han) + ' ' + cvHanPill(v) + '</span>'
     + (cvNhacCua(v.id) ? '<span>Nhắc tôi</span><span>' + cvNgayGio(cvNhacCua(v.id).luc) + (cvNhacCua(v.id).lap ? ' · ' + ({ ngay: 'hằng ngày', tuan: 'hằng tuần', thang: 'hằng tháng' }[cvNhacCua(v.id).lap]) : '') + '</span>' : '')
     + (v.st === 'xong' ? '<span>Hoàn thành lúc</span><span>' + cvNgayGio(v.xong) + (v.cach === 'email' ? ' · xác nhận qua email' : ' · xác nhận trên Cổng') + '</span>' + (v.kq ? '<span>Kết quả</span><span>' + esc(v.kq) + '</span>' : '') : '') + '</div>'
@@ -5258,7 +5436,7 @@ function cvXemViec(id) {
   openModal('Công việc', html, { size: 'w', foot });
 }
 const cvNhacCua = id => CV.nhac.find(n => n.gan && n.gan.loai === 'viec' && n.gan.id === id && !n.daGui);
-const cvNhacPill = id => { const n = cvNhacCua(id); return n ? ' <span class="pill ne" title="Đã đặt nhắc">' + ic('bell') + cvNgayGio(n.luc) + '</span>' : ''; };
+const cvNhacPill = id => { const n = cvNhacCua(id); return n ? '<span class="pill ne nhp" title="Đã đặt nhắc">' + ic('bell') + cvNgayGio(n.luc) + '</span>' : ''; };
 function cvHoi(tieuDe, html, nutOk, o = {}) {
   return new Promise(ok => { const d = document.createElement('div'); d.className = 'lydo';
     d.innerHTML = '<div class="lydo-box" role="dialog" aria-modal="true"><h3>' + esc(tieuDe) + '</h3><div style="margin:6px 0 0">' + (html || '') + '</div>'
@@ -5282,17 +5460,18 @@ async function cvLamLai(id) {
   try { await cvGoi('lamLai', { id, ly: t.y, han: t.han }); closeModal(); toast('Đã gửi yêu cầu làm lại.'); } catch (e) { toast(e.message); }
 }
 function veDaGiao() {
-  const e = cvMe().email, now = Date.now(), loc = CV_LOC.dagiao;
+  const e = cvMe().email, now = Date.now();
   const cua = CV.viec.concat(CV_KY === 'tat' && CV_LT ? CV_LT : []).filter(v => v.giao === e), dau = cvDauKy(CV_KY);
   const nguoi = {}; cua.forEach(v => { if (v.st === 'xong' && v.xong < dau) return; const o = nguoi[v.nhan] || (nguoi[v.nhan] = { lam: 0, qua: 0, xong: 0, dung: 0 }); if (v.st === 'lam') { o.lam++; if (v.han < now) o.qua++; } else { o.xong++; if (v.xong <= v.han) o.dung++; } });
-  let ds = cvLoc(loc).filter(v => cvKhop(v.nd, cvTen(v.nhan), v.nhan)).sort((a, b) => a.st === b.st ? (a.st === 'lam' ? a.han - b.han : b.xong - a.xong) : a.st === 'lam' ? -1 : 1);
+  const quaH = v => v.st === 'lam' && v.han < now;
+  let ds = cvSapXep(cvLoc('giao').filter(v => (CV_GLOC === 'tat' || (CV_GLOC === 'lam' ? v.st === 'lam' && !quaH(v) : CV_GLOC === 'qua' ? quaH(v) : v.st === 'xong')) && cvKhop(v.nd, cvTen(v.nhan), v.nhan, v.da, hsChu(v))), v => v.nhan);
   const ks = Object.keys(nguoi).sort((a, b) => nguoi[b].qua - nguoi[a].qua || nguoi[b].lam - nguoi[a].lam);
   $('#cvBody').innerHTML = (ks.length ? '<div class="cvsec">Theo người nhận</div>' + (CV_KY === 'tat' && !CV_LT ? '<p class="note" style="margin:0 0 4px">Đang tải việc lưu trữ…</p>' : '') + '<table class="cvsumtb"><thead><tr><th>Người nhận <span class="goiy" tabindex="0" data-goiy="Số % cạnh tên: tỷ lệ việc hoàn thành đúng hạn trong kỳ đang chọn.">i</span></th><th>Đang làm</th><th><span class="ldai">Quá hạn</span><span class="lngan">Chậm</span></th><th><span class="ldai">Hoàn thành</span><span class="lngan">Xong</span></th></tr></thead><tbody>'
       + ks.map(k => { const o = nguoi[k], tl = o.xong ? Math.round(o.dung / o.xong * 100) : -1;
         return '<tr><td><b>' + esc(cvTenEm(k)) + '</b>' + (tl >= 0 ? ' <span class="pill ' + (tl >= 80 ? 'ok' : tl >= 50 ? 'wa' : 'da') + '" title="Hoàn thành đúng hạn ' + o.dung + '/' + o.xong + ' việc trong kỳ">' + tl + '%</span>' : '') + '</td><td>' + o.lam + '</td><td' + (o.qua ? ' class="qua"' : '') + '>' + o.qua + '</td><td>' + o.xong + '</td></tr>'; }).join('') + '</tbody></table>' : '')
-    + '<div class="cvsec" style="margin-top:14px">Danh sách việc đã giao</div><div class="cvtool">' + cvTimO('Tìm nội dung, người nhận') + '</div>'
+    + '<div class="cvsec" style="margin-top:14px">Danh sách việc đã giao</div><div class="cvtool">' + cvTimO('Tìm nội dung, người nhận, dự án', 'giao') + '</div>'
     + '<div class="cvls"><div class="cvr hd"><span>Nội dung</span><span>Người nhận</span><span>Hạn</span><span></span></div>'
-    + (ds.length ? ds.map(v => '<div class="cvr" data-cv="' + v.id + '"><span class="nd"><b>' + esc(v.nd) + '</b>' + cvNhacPill(v.id) + (v.cach === 'email' ? '<small>Xác nhận qua email</small>' : '') + '</span><span class="ng">' + esc(cvTen(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài</span>') + '</span><span class="hn">' + cvNgayGio(v.han) + ' ' + cvHanPill(v) + '</span><span class="ac">'
+    + (ds.length ? ds.map(v => '<div class="cvr" data-cv="' + v.id + '"><span class="nd"><b>' + esc(v.nd) + '</b>' + cvNhacPill(v.id) + cvDaTag(v.da) + (v.cach === 'email' ? '<small>Xác nhận qua email</small>' : '') + '</span><span class="ng">' + esc(cvTen(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài</span>') + '</span><span class="hn">' + cvNgayGio(v.han) + ' ' + cvHanPill(v) + '</span><span class="ac">'
       + (v.st === 'xong' && now - v.xong <= CV_.HAN_LAM_LAI ? '<button type="button" class="d" data-lamlai="' + v.id + '">Yêu cầu làm lại</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Chưa có việc nào.</p>') + '</div>';
   cvGanTool();
 }
@@ -5318,60 +5497,128 @@ function ganEmChip(box, ds0, o = {}) {
   box.onclick = e => { if (e.target === box) inp.focus(); };
   ve(); return { lay: () => { if (inp.value.trim()) them(inp.value); return ds.slice(); }, dat: d => { ds = d.slice(); ve(); } };
 }
+const hsTomTat = x => ({ id: String(x.id), f: x.fileId || x.thuMuc || '', so: x.so || '', loai: x.loai || '', ng: ngayVN(x) || '', nd: String(x.nd || '').slice(0, 300), da: x.p ? x.p.ten : '' });
+const hsKhoa = h => h.f || h.id;
+function hsTim(h) { const so = chuanSo(h.so);
+  return DOCS.find(d => h.f && (d.fileId === h.f || d.thuMuc === h.f)) || DOCS.find(d => String(d.id) === h.id && chuanSo(d.so) === so) || (so ? DOCS.find(d => chuanSo(d.so) === so && (!h.da || cvCungDA(d.p.ten, h.da))) : null); }
+const hsTen = h => [h.loai, h.so || '(chưa có số)', h.ng].filter(Boolean).join(' - ');
+const hsGoiY = h => [(h.loai ? h.loai + ' ' : '') + (h.so || '(chưa có số)') + (h.ng ? ' ngày ' + h.ng : ''), h.nd, h.da ? 'Dự án: ' + h.da : ''].filter(Boolean).join('\n');
+const hsNut = (h, i, xoa, day) => '<span class="hslq' + (day ? ' day' : '') + '"><button type="button" class="hsxem" data-hsi="' + i + '" title="' + esc(hsGoiY(h) + '\nBấm để xem văn bản') + '">' + ic('file') + '<span>' + esc(hsTen(h)) + '</span></button>' + (xoa ? '<button type="button" class="hsbo" data-hsbo="' + i + '" aria-label="Bỏ ' + esc(hsTen(h)) + '">×</button>' : '') + '</span>';
+const hsDS = (hs, nguon, day) => (hs || []).length ? '<span class="hsds' + (day ? ' day' : '') + '" data-hsnguon="' + esc(nguon) + '">' + hs.map((h, i) => hsNut(h, i, 0, day)).join('') + '</span>' : '';
+function hsXem(h) { const x = hsTim(h); if (!x) { toast('Không mở được ' + hsTen(h) + ': văn bản đã bị xóa khỏi kho hồ sơ hoặc tài khoản của bạn chưa được xem dự án này.'); return; } moChong(() => xemHoSo(x)); }
+document.addEventListener('click', e => { const b = e.target.closest('.hsds [data-hsi]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const [k, id] = b.closest('.hsds').dataset.hsnguon.split(':'), x = (CV[k] || []).find(y => y.id === id), h = x && (x.hs || [])[+b.dataset.hsi]; if (h) hsXem(h); }, true);
+function ganHSLQ(box, ds0, layDa, doi) {
+  let ds = (ds0 || []).slice(), chon = -1, goiY = [];
+  box.classList.add('emchip', 'hschon'); box.innerHTML = '<input type="text" data-xo="1" autocomplete="off" spellcheck="false" placeholder="Gõ số văn bản để thêm"><div class="emgy" hidden></div>';
+  const inp = box.querySelector('input'), gy = box.querySelector('.emgy');
+  const ve = () => { box.querySelectorAll(':scope>.hslq').forEach(s => s.remove()); inp.insertAdjacentHTML('beforebegin', ds.map((h, i) => hsNut(h, i, 1)).join('')); };
+  const them = x => { const h = hsTomTat(x); if (ds.length >= 20) { toast('Tối đa 20 hồ sơ liên quan.'); return; } if (!ds.some(y => hsKhoa(y) === hsKhoa(h))) ds.push(h); inp.value = ''; gy.hidden = true; ve(); doi && doi(); };
+  const veGY = () => { const q = boDau(inp.value.trim()), qs = q.replace(/\s+/g, ''); if (!q) { gy.hidden = true; goiY = []; return; }
+    const da = projByName(layDa() || ''), co = new Set(ds.map(hsKhoa));
+    goiY = DOCS.filter(x => (!da || x.p === da) && !co.has(hsKhoa(hsTomTat(x)))).map(x => { const so = chuanSo(x.so); return [x, so.startsWith(qs) ? 3 : so.includes(qs) ? 2 : boDau(x.nd || '').includes(q) ? 1 : 0]; })
+      .filter(z => z[1]).sort((a, b) => b[1] - a[1] || (b[0].y || 0) - (a[0].y || 0)).slice(0, 8).map(z => z[0]);
+    chon = goiY.length ? 0 : -1;
+    gy.innerHTML = goiY.map((x, i) => '<div data-i="' + i + '" class="hsgy' + (i === chon ? ' on' : '') + '"><b>' + esc(x.so || '(chưa có số)') + '</b> <small>' + esc([x.loai, ngayVN(x), da ? '' : x.p.ten].filter(Boolean).join(' · ')) + '</small><span>' + esc(x.nd || '') + '</span></div>').join('')
+      || '<div class="none">' + (da ? 'Không có văn bản phù hợp trong dự án ' + esc(da.ten) : 'Không có văn bản phù hợp') + '</div>';
+    gy.hidden = false; };
+  inp.oninput = veGY;
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (goiY[chon]) them(goiY[chon]); }
+    else if (e.key === 'Backspace' && !inp.value && ds.length) { ds.pop(); ve(); doi && doi(); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && goiY.length) { e.preventDefault(); chon = (chon + (e.key === 'ArrowDown' ? 1 : goiY.length - 1)) % goiY.length; gy.querySelectorAll('[data-i]').forEach((d, i) => d.classList.toggle('on', i === chon)); }
+    else if (e.key === 'Escape' && !gy.hidden) { e.stopPropagation(); gy.hidden = true; } };
+  gy.onmousedown = e => { e.preventDefault(); const d = e.target.closest('[data-i]'); if (d) { them(goiY[+d.dataset.i]); inp.focus(); } };
+  inp.onblur = () => setTimeout(() => { gy.hidden = true; }, 120);
+  box.onclick = e => { const bo = e.target.closest('[data-hsbo]'); if (bo) { ds.splice(+bo.dataset.hsbo, 1); ve(); doi && doi(); return; }
+    const xem = e.target.closest('[data-hsi]'); if (xem) { hsXem(ds[+xem.dataset.hsi]); return; } if (e.target === box) inp.focus(); };
+  ve(); return { lay: () => ds.slice(), dat: d => { ds = (d || []).slice(); ve(); } };
+}
+const hsO = id => '<div class="f" style="margin-top:12px"><span class="lt">Hồ sơ liên quan <span class="goiy" tabindex="0" data-goiy="Gõ số văn bản (hoặc vài chữ trích yếu) rồi chọn trong danh sách gợi ý; đã chọn dự án thì chỉ gợi ý văn bản của dự án đó. Người xem bấm vào văn bản để mở, đóng khung xem là quay lại cửa sổ này.">i</span></span><div id="' + id + '"></div></div>';
+function cvNhapGan(loai, b, lay, coNoiDung, id0) {
+  let id = id0 || '', hen = 0, dang = null, xong = false, cuoi = '', snap = null;
+  const doc = () => { try { snap = lay(); } catch (e) { } return snap; };
+  const tt = document.createElement('span'); tt.className = 'note nhtt'; tt.id = 'nhTT';
+  const luu = async () => { clearTimeout(hen); hen = 0; if (xong) return; const d = doc(); if (!d) return; const js = JSON.stringify(d); if (!coNoiDung(d) || js === cuoi) return;
+    while (dang) await dang; if (xong) return;
+    dang = (async () => { try { CV_NUT = null; const k = await cvGoi('luuNhap', { id, loai, d }); id = k || id; cuoi = js; if (tt.isConnected) tt.textContent = 'Đã lưu nháp ' + cvNgayGio(Date.now()).split(' · ')[0]; } catch (e) { if (tt.isConnected) tt.textContent = 'Chưa lưu được nháp'; } })();
+    await dang; dang = null; };
+  const go = () => { if (xong) return; doc(); tt.textContent = 'Đang soạn…'; clearTimeout(hen); hen = setTimeout(luu, 1500); };
+  const mark0 = b.mark; b.mark = () => { mark0(); const d = $('#mFoot [data-dong]'); if (d) { d.textContent = 'Đóng'; d.classList.remove('huy'); d.title = 'Đóng cửa sổ, nội dung đang soạn được giữ trong Bản nháp'; } };
+  return { tt, go, id: () => id,
+    dong: () => { if (hen && !xong) luu().then(() => { if (id) toast('Đã lưu vào Bản nháp.'); }); },
+    truocGui: async () => { clearTimeout(hen); hen = 0; while (dang) await dang; return id; },
+    xong: () => { xong = true; clearTimeout(hen); } };
+}
+const cvTenNhap = n => { const d = n.d || {}; return (n.loai === 'trinh' ? d.tieuDe : '') || String(d.nd || '').split('\n')[0].trim() || (n.loai === 'giao' && (d.nhan || []).length ? 'Giao cho ' + d.nhan.map(cvTen).join(', ') : '(Chưa có nội dung)'); };
+function cvMoNhap() {
+  const ve = () => { const ds = (CV.nhap || []).slice().sort((a, b) => (b.sua || b.t) - (a.sua || a.t)), b = $('#mBody .nhds'); if (!b) return;
+    b.innerHTML = ds.length ? ds.map(n => '<div class="nhit"><button type="button" class="nhmo" data-nhmo="' + n.id + '" title="Mở để soạn tiếp"><span class="pill ' + (n.loai === 'trinh' ? 'wa' : 'ne') + '">' + (n.loai === 'trinh' ? 'Trình duyệt' : 'Giao việc') + '</span><b>' + esc(cvTenNhap(n)) + '</b><small>' + [n.d && n.d.da ? esc(n.d.da) : '', 'Lưu lúc ' + cvNgayGio(n.sua || n.t)].filter(Boolean).join(' · ') + '</small></button>'
+      + '<button type="button" class="i nhxoa" data-nhxoa="' + n.id + '" title="Xóa bản nháp" aria-label="Xóa bản nháp">' + ic('trash') + '</button></div>').join('') : '<p class="cvtrong">Chưa có bản nháp nào. Khi đang soạn Trình mới hoặc Giao việc, nội dung tự lưu vào đây.</p>'; };
+  openModal('Bản nháp', '<div class="nhds"></div>', { size: 'w' }); ve();
+  $('#mBody').addEventListener('click', async ev => {
+    const mo = ev.target.closest('[data-nhmo]'); if (mo) { const n = (CV.nhap || []).find(x => x.id === mo.dataset.nhmo); if (!n) return; closeModal(); if (n.loai === 'trinh') cvTrinhMoi(null, Object.assign({}, n.d, { nhap: n })); else cvGiao(Object.assign({}, n.d, { nhap: n })); return; }
+    const xo = ev.target.closest('[data-nhxoa]'); if (xo) { const n = (CV.nhap || []).find(x => x.id === xo.dataset.nhxoa); if (!n) return;
+      const t = await cvHoi('Xóa bản nháp?', '<b>' + esc(cvTenNhap(n)) + '</b><p class="note" style="margin:6px 0 0">Xóa rồi không khôi phục được.</p>', 'Xóa', { cls: 'd' }); if (!t) return;
+      try { await cvGoi('xoaNhap', { id: n.id }); toast('Đã xóa bản nháp.'); } catch (er) { toast(er.message); } ve(); } });
+}
 function cvGiao(goc) {
   const html = '<div class="f"><span class="lt">Người nhận *</span><div id="gvNhan"></div></div><div class="f" style="margin-top:12px"><span class="lt">CC tới</span><div id="gvCC"></div></div>'
     + '<label class="f" style="margin-top:12px">Nội dung *<textarea id="gvNd" rows="4">' + esc(goc && goc.nd || '') + '</textarea></label>'
-    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="gvDa" list="dlDa" value="' + esc(goc && goc.da || '') + '"></label>'
-    + '<label class="f" style="margin-top:12px">Thời gian hoàn thành *<input type="datetime-local" id="gvHan" value="' + cvGT(cv17(3)) + '"></label>'
+    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="gvDa" list="dlDa" value="' + esc(goc && goc.da || '') + '"></label>' + hsO('gvHS')
+    + '<label class="f" style="margin-top:12px">Thời gian hoàn thành *<input type="datetime-local" id="gvHan" value="' + cvGT(goc && goc.han || cv17(3)) + '"></label>'
     + '<div class="cvqk"><button type="button" data-qk="0">Hôm nay</button><button type="button" data-qk="3">3 ngày</button><button type="button" data-qk="7">1 tuần</button></div>';
   const b = huyCapNhat(async () => {
-    const nhan = n.lay(), cc = c.lay(), nd = $('#gvNd').value.trim(), han = cvTu($('#gvHan').value), da = $('#gvDa').value.trim();
+    const nhan = n.lay(), cc = c.lay(), nd = $('#gvNd').value.trim(), han = cvTu($('#gvHan').value), da = $('#gvDa').value.trim(), hs = h.lay();
     if (!nhan.length) { toast('Chọn ít nhất 1 người nhận.'); return; } if (!nd) { toast('Nhập nội dung công việc.'); return; } if (!(han > Date.now())) { toast('Thời gian hoàn thành phải sau hiện tại.'); return; }
     b.disabled = true; b.textContent = 'Đang giao…';
-    try { await cvGoi('giao', { nhan, cc, nd, han, da }); closeModal(); CV_TAB = 'dagiao'; CV_LOC.dagiao = 'lam'; veCV(); toast('Đã giao việc cho ' + nhan.map(cvTen).join(', ') + '.'); if (goc && goc.sauKhi) goc.sauKhi(); }
+    try { const nhap = await nh.truocGui(); await cvGoi('giao', { nhan, cc, nd, han, da, hs, nhap }); nh.xong(); closeModal(); CV_TAB = 'viec'; CV_LOC.viec = 'giao'; veCV(); toast('Đã giao việc cho ' + nhan.map(cvTen).join(', ') + '.'); if (goc && goc.sauKhi) goc.sauKhi(); }
     catch (e) { b.disabled = false; b.textContent = 'Giao việc'; toast(e.message); }
   });
   b.textContent = 'Giao việc';
-  openModal('Giao việc', html, { size: 'w', foot: [b] });
-  const n = ganEmChip($('#gvNhan'), [], { doi: b.mark }), c = ganEmChip($('#gvCC'), [], { doi: b.mark });
-  $('#mBody').addEventListener('input', b.mark); $('#mBody').addEventListener('change', b.mark);
-  $('#mBody').querySelector('.cvqk').onclick = e => { const q = e.target.closest('[data-qk]'); if (!q) return; $('#gvHan').value = cvGT(cv17(+q.dataset.qk)); b.mark(); };
-  if (goc && goc.nd) b.mark();
+  const layNhap = () => ({ nhan: n.lay(), cc: c.lay(), nd: $('#gvNd').value, da: $('#gvDa').value, han: cvTu($('#gvHan').value), hs: h.lay() });
+  const nh = cvNhapGan('giao', b, layNhap, d => !!(d.nd.trim() || d.nhan.length), goc && goc.nhap && goc.nhap.id);
+  openModal(goc && goc.nhap ? 'Giao việc (bản nháp)' : 'Giao việc', html, { size: 'w', foot: [{ slot: 'left', el: nh.tt }, b], onClose: nh.dong });
+  const doi = () => { b.mark(); nh.go(); };
+  const n = ganEmChip($('#gvNhan'), goc && goc.nhan || [], { doi }), c = ganEmChip($('#gvCC'), goc && goc.cc || [], { doi }), h = ganHSLQ($('#gvHS'), goc && goc.hs, () => $('#gvDa').value, doi);
+  $('#mBody').addEventListener('input', doi); $('#mBody').addEventListener('change', doi);
+  $('#mBody').querySelector('.cvqk').onclick = e => { const q = e.target.closest('[data-qk]'); if (!q) return; $('#gvHan').value = cvGT(cv17(+q.dataset.qk)); doi(); };
+  if (goc && (goc.nd || goc.nhap)) b.mark();
 }
 function veTrinh() {
   const e = cvMe().email, loc = CV_LOC.trinh;
-  const ds = cvLoc(loc).filter(r => cvKhop(r.tieuDe, r.nd, cvTen(r.ai))).sort((a, b) => (cvDenLuot(b) - cvDenLuot(a)) || b.t - a.t);
+  const sx = CV_SXT.trinh, ds = cvLoc(loc).filter(r => cvKhop(r.tieuDe, r.nd, cvTen(r.ai), r.da, hsChu(r))).sort(sx === 'moi' ? (a, b) => b.t - a.t : sx === 'cu' ? (a, b) => a.t - b.t : sx === 'ten' ? (a, b) => String(a.tieuDe).localeCompare(String(b.tieuDe), 'vi') : (a, b) => (cvDenLuot(b) - cvDenLuot(a)) || ((b.ai === e && ['sua', 'chuyen'].includes(b.st)) - (a.ai === e && ['sua', 'chuyen'].includes(a.st))) || b.t - a.t);
   if (!ds.some(r => r.id === CV_CHON)) CV_CHON = ds[0] ? ds[0].id : '';
-  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm tiêu đề, nội dung') + '</div>'
+  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm tiêu đề, nội dung, dự án', 'trinh') + '</div>'
     + (ds.length ? '<div class="cvg2"><div>' + ds.map(r => { const [c, t] = TT_TRINH(r), toi = cvBuocToi(r);
       return '<div class="cvit' + (r.id === CV_CHON ? ' sel' : '') + '" data-td="' + r.id + '"><b>' + esc(r.tieuDe) + '</b><br><span class="pill ' + c + '" style="margin-left:0">' + esc(t) + '</span>'
-        + (r.ai !== e ? ' <span class="note">· ' + esc(cvTen(r.ai)) + '</span>' : '') + (cvChoToi(r) && toi !== r.cur ? '<small>Đang ở bước ' + (r.cur + 1) + '/' + r.buoc.length + ' – ' + esc(r.buoc[r.cur].ten) + '; bước của bạn: ' + (toi + 1) + '</small>' : '') + '</div>'; }).join('')
-      + '</div><div class="cvct" id="cvCT"></div></div>' : '<p class="cvtrong">' + (loc === 'cho' ? 'Không có hồ sơ nào chờ bạn duyệt.' : 'Chưa có hồ sơ trình nào.') + '</p>');
+        + (r.ai !== e ? ' <span class="note">· ' + esc(cvTen(r.ai)) + '</span>' : '') + (r.da ? '<br>' + cvDaTag(r.da) : '') + (cvChoToi(r) && toi !== r.cur ? '<small>Đang ở bước ' + (r.cur + 1) + '/' + r.buoc.length + ' – ' + esc(r.buoc[r.cur].ten) + '; bước của bạn: ' + (toi + 1) + '</small>' : '') + '</div>'; }).join('')
+      + '</div><div class="cvct" id="cvCT"></div></div>' : '<p class="cvtrong">' + (loc === 'cho' ? 'Không có hồ sơ nào chờ bạn duyệt.' : loc === 'tat' && cvVaiTD() === 'ld' ? 'Chưa có hồ sơ nào cần bạn duyệt.' : loc === 'tat' ? 'Chưa có hồ sơ trình nào.' : 'Không có hồ sơ nào.') + '</p>');
   cvGanTool(); const ct = $('#cvCT'); if (ct && CV_CHON) { ct.innerHTML = cvTrinhHTML(CV.trinh.find(r => r.id === CV_CHON)); cvGanNutTrinh(ct); }
 }
 $('#cvBody').addEventListener('click', e => { const it = e.target.closest('[data-td]'); if (!it || e.target.closest('button')) return; CV_CHON = it.dataset.td; if (laDT()) cvMoTrinh(CV_CHON); else veCV(); });
 function cvMoTrinh(id) { const r = CV.trinh.find(x => x.id === id); if (!r) { toast('Không tìm thấy hồ sơ trình.'); return; } openModal('Trình duyệt', '<div class="cvct" style="border:0;padding:0">' + cvTrinhHTML(r) + '</div>', { size: 'w' }); cvGanNutTrinh($('#mBody')); }
 function cvTrinhHTML(r) {
   if (!r) return ''; const e = cvMe().email, [c, t] = TT_TRINH(r), toi = cvBuocToi(r), denLuot = cvDenLuot(r);
-  const buoc = r.buoc.map((b, i) => '<span class="d ' + ({ duyet: 'ok', bo: 'bo', sua: 'x', tu: 'x' }[b.st] || (i === r.cur && r.st === 'cho' ? 'cho' : '')) + '" title="' + esc(b.ten + ' – ' + cvTenEm(b.em)) + '">' + (b.st === 'duyet' ? '✓' : i + 1) + '</span><span>' + esc(b.ten) + (b.st === 'bo' ? ' <small class="note">(bỏ qua)</small>' : '') + '</span>').join('<span class="ln"></span>');
-  const tenLS = { trinh: 'Trình hồ sơ', duyet: 'Phê duyệt', sua: 'Yêu cầu chỉnh sửa', tu: 'Từ chối', guilai: 'Sửa và gửi lại', chuyen: 'Chuyển bước', thuhoi: 'Thu hồi' };
+  const buoc = r.buoc.map((b, i) => '<span class="d ' + ({ duyet: 'ok', ngoai: 'ok', bo: 'bo', sua: 'x', tu: 'x' }[b.st] || (i === r.cur && r.st === 'cho' ? 'cho' : '')) + '" title="' + esc(b.ten + ' – ' + cvTenEm(b.em)) + '">' + (['duyet', 'ngoai'].includes(b.st) ? '✓' : i + 1) + '</span><span>' + esc(b.ten) + (b.st === 'bo' ? ' <small class="note">(bỏ qua)</small>' : '') + '</span>').join('<span class="ln"></span>');
+  const tenLS = { hoantat: 'Đánh dấu hoàn thành – lãnh đạo đã duyệt ngoài hệ thống', trinh: 'Trình hồ sơ', duyet: 'Phê duyệt', sua: 'Yêu cầu chỉnh sửa', tu: 'Từ chối', guilai: 'Sửa và gửi lại', chuyen: 'Chuyển bước', thuhoi: 'Thu hồi' };
   const nhacB = r.nhac.filter(x => x.b === r.cur);
   let nut = '';
   if (r.ai === e) {
-    if (r.st === 'sua') nut += '<button type="button" class="p" data-tdl="gui">' + ic('edit') + 'Sửa và gửi lại</button>';
-    if (r.st === 'chuyen') nut += '<button type="button" class="p" data-tdl="chuyen">' + ic('send') + 'Xem lại và chuyển bước</button>';
-    if (r.st === 'cho') nut += '<button type="button" data-tdl="nhac">' + ic('bell') + 'Nhắc lại</button>';
-    if (!['xong', 'tu', 'thuhoi'].includes(r.st)) nut += '<button type="button" class="d" data-tdl="thuhoi">Thu hồi</button>';
+    if (r.st === 'sua') nut += '<button type="button" class="p" data-tdl="gui" title="Sửa nội dung theo ý kiến người duyệt rồi gửi lại cùng bước">' + ic('edit') + 'Sửa và gửi lại</button>';
+    if (r.st === 'chuyen') nut += '<button type="button" class="p" data-tdl="chuyen" title="Bước này đã duyệt: xem lại, sửa nếu cần rồi chuyển sang bước tiếp theo">' + ic('send') + 'Xem lại và chuyển bước</button>';
+    if (r.st === 'cho') nut += '<button type="button" data-tdl="nhac" title="Gửi email + thông báo nhắc người đang duyệt (1 lần/ngày)">' + ic('bell') + 'Nhắc lại</button>';
+    if (!['xong', 'tu', 'thuhoi'].includes(r.st)) nut += '<button type="button" data-tdl="hoantat" title="Lãnh đạo đã duyệt hồ sơ trực tiếp bên ngoài hệ thống (ký giấy, duyệt trong họp…): đánh dấu hồ sơ hoàn tất, người đang được chờ duyệt không cần duyệt nữa">' + ic('check') + 'Đã hoàn thành</button>';
+    if (!['xong', 'tu', 'thuhoi'].includes(r.st)) nut += '<button type="button" class="d" data-tdl="thuhoi" title="Dừng hồ sơ, người duyệt không xử lý được nữa">Thu hồi</button>';
   }
   if (toi >= 0 && ['cho', 'chuyen'].includes(r.st) && !(r.st === 'chuyen' && toi === r.cur)) {
-    if (denLuot) nut += '<button type="button" class="p" data-tdl="duyet">' + ic('check') + 'Phê duyệt</button><button type="button" data-tdl="sua">Yêu cầu chỉnh sửa</button><button type="button" class="d" data-tdl="tu">Từ chối</button>';
-    else nut += '<button type="button" class="p" data-tdl="luon">' + ic('check') + 'Duyệt luôn</button>';
+    if (denLuot) nut += '<button type="button" class="p" data-tdl="duyet" title="Đồng ý ở bước của bạn (ý kiến không bắt buộc); người trình xem lại rồi chuyển bước">' + ic('check') + 'Phê duyệt</button><button type="button" data-tdl="sua" title="Trả hồ sơ về người trình kèm nội dung cần sửa; sửa xong gửi lại đúng bước này">Yêu cầu chỉnh sửa</button><button type="button" class="d" data-tdl="tu" title="Kết thúc hồ sơ, bắt buộc ghi lý do">Từ chối</button>';
+    else nut += '<button type="button" class="p" data-tdl="luon" title="Bạn duyệt ở bước sau: duyệt luôn thì các bước trước chưa duyệt được ghi Bỏ qua – cấp trên đã duyệt">' + ic('check') + 'Duyệt luôn</button>';
   }
   return '<h4>' + esc(r.tieuDe) + '</h4><span class="pill ' + c + '" style="margin-left:0">' + esc(t) + '</span> <span class="note">· ' + esc(r.qtTen) + '</span>'
     + '<div class="cvbuoc">' + buoc + '</div>'
     + (toi >= 0 && !denLuot && cvChoToi(r) ? '<p class="note" style="margin:0 0 6px">Đang ở bước ' + (r.cur + 1) + '/' + r.buoc.length + ' – ' + esc(r.buoc[r.cur].ten) + '. Bạn duyệt ở bước ' + (toi + 1) + ' – ' + esc(r.buoc[toi].ten) + '.</p>' : '')
-    + '<div class="cvkv"><span>Người trình</span><span>' + esc(cvTenEm(r.ai)) + '</span>' + (r.da ? '<span>Dự án</span><span>' + esc(r.da) + '</span>' : '') + '<span>Nội dung</span><span>' + esc(r.nd) + '</span>' + (r.link ? '<span>Link hồ sơ</span><span><a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.link) + '</a></span>' : '')
-    + r.buoc.map((b, i) => '<span>' + (i + 1) + '. ' + esc(b.ten) + '</span><span>' + esc(cvTenEm(b.em)) + (b.st ? ' · ' + ({ duyet: 'đã duyệt', bo: 'bỏ qua – cấp trên đã duyệt', sua: 'yêu cầu chỉnh sửa', tu: 'từ chối', cho: 'đang chờ' }[b.st]) + (b.t ? ' ' + cvNgay(b.t) : '') : '') + (b.y ? '\n“' + esc(b.y) + '”' : '') + '</span>').join('') + '</div>'
+    + '<div class="cvkv"><span>Người trình</span><span>' + esc(cvTenEm(r.ai)) + '</span>' + (r.da ? '<span>Dự án</span><span class="dakv">' + cvDaTag(r.da) + cvNutHS(r.da) + '</span>' : '') + '<span>Nội dung</span><span>' + esc(r.nd) + '</span>' + (r.link ? '<span>Link hồ sơ</span><span><a href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.link) + '</a></span>' : '') + ((r.hs || []).length ? '<span>Hồ sơ liên quan</span><span>' + hsDS(r.hs, 'trinh:' + r.id, 1) + '</span>' : '')
+    + r.buoc.map((b, i) => '<span>' + (i + 1) + '. ' + esc(b.ten) + '</span><span>' + esc(cvTenEm(b.em)) + (b.st ? ' · ' + ({ duyet: 'đã duyệt', ngoai: 'duyệt ngoài hệ thống', bo: 'bỏ qua – cấp trên đã duyệt', sua: 'yêu cầu chỉnh sửa', tu: 'từ chối', cho: 'đang chờ' }[b.st]) + (b.t ? ' ' + cvNgay(b.t) : '') : '') + (b.y ? '\n“' + esc(b.y) + '”' : '') + '</span>').join('') + '</div>'
     + (r.st === 'cho' && nhacB.length ? '<p class="note" style="margin:0">Đã nhắc ' + nhacB.length + ' lần, lần cuối ' + cvNgayGio(nhacB[nhacB.length - 1].t) + '</p>' : '')
     + (nut ? '<div class="btns" style="margin-top:10px;flex-wrap:wrap">' + nut + '</div>' : '')
     + '<div class="cvlog">' + r.ls.map(l => '<span>' + cvNgayGio(l.t) + ' · ' + esc(cvTen(l.ai)) + ': ' + (tenLS[l.viec] || l.viec) + (l.buoc != null ? ' (bước ' + (l.buoc + 1) + ')' : '') + (l.luon ? ' – duyệt luôn' : '') + (l.y ? ' – ' + esc(l.y) : '') + '</span>').join('') + '</div>';
@@ -5387,35 +5634,41 @@ async function cvTrinhLam(id, viec) {
     if (viec === 'sua') { const t = await cvHoi('Yêu cầu chỉnh sửa', '<b>' + esc(r.tieuDe) + '</b>', 'Gửi yêu cầu chỉnh sửa', { nhap: 'Nội dung cần chỉnh sửa', batBuoc: 1 }); if (!t) return; await cvGoi('duyet', { id, kq: 'sua', y: t.y }); toast('Đã trả hồ sơ để chỉnh sửa.'); }
     if (viec === 'tu') { const t = await cvHoi('Từ chối hồ sơ', '<b>' + esc(r.tieuDe) + '</b>', 'Từ chối', { nhap: 'Lý do từ chối', batBuoc: 1, cls: 'd' }); if (!t) return; await cvGoi('duyet', { id, kq: 'tu', y: t.y }); toast('Đã từ chối hồ sơ.'); }
     if (viec === 'nhac') { await cvGoi('nhacDuyet', { id }); toast('Đã nhắc ' + cvTen(r.buoc[r.cur].em) + '.'); }
+    if (viec === 'hoantat') { const t = await cvHoi('Đánh dấu đã hoàn thành?', '<b>' + esc(r.tieuDe) + '</b><p class="note" style="margin:6px 0 0">Dùng khi lãnh đạo đã duyệt hồ sơ trực tiếp bên ngoài hệ thống. Các bước chưa duyệt được ghi "duyệt ngoài hệ thống"' + (r.st === 'cho' ? '; ' + esc(cvTen(r.buoc[r.cur].em)) + ' nhận thông báo không cần duyệt nữa' : '') + '.</p>', 'Đã hoàn thành', { nhap: 'Ghi chú (vd: Lãnh đạo ký duyệt bản giấy ngày …)' }); if (!t) return; await cvGoi('hoanTat', { id, y: t.y }); toast('Hồ sơ đã chuyển sang Hoàn tất.'); }
     if (viec === 'thuhoi') { const t = await cvHoi('Thu hồi hồ sơ?', '<b>' + esc(r.tieuDe) + '</b><p class="note" style="margin:6px 0 0">Hồ sơ dừng lại, người duyệt không xử lý được nữa.</p>', 'Thu hồi', { cls: 'd' }); if (!t) return; await cvGoi('thuHoi', { id }); toast('Đã thu hồi hồ sơ.'); }
     if (viec === 'gui' || viec === 'chuyen') { cvTrinhMoi(r); return; }
     if (!$('#modal').hidden && $('#mBody .cvct')) closeModal();
   } catch (e) { toast(e.message); }
 }
-function cvTrinhMoi(r) {
+function cvTrinhMoi(r, mac) {
+  mac = mac || {};
   const sua = !!r, tiep = r && r.st === 'chuyen' ? r.buoc.findIndex((b, i) => i > r.cur && !['duyet', 'bo'].includes(b.st)) : -1;
-  const qtOpt = CV.qt.map(q => '<option value="' + esc(q.id) + '"' + (r && r.qt === q.id ? ' selected' : '') + '>' + esc(q.ten) + ' (' + q.buoc.length + ' bước)</option>').join('');
-  const html = '<label class="f">Tiêu đề *<input type="text" id="tdTieu" value="' + esc(r ? r.tieuDe : '') + '"></label>'
+  const qtOpt = CV.qt.map(q => '<option value="' + esc(q.id) + '"' + ((r ? r.qt : mac.qt) === q.id ? ' selected' : '') + '>' + esc(q.ten) + ' (' + q.buoc.length + ' bước)</option>').join('');
+  const html = '<label class="f">Tiêu đề *<input type="text" id="tdTieu" value="' + esc(r ? r.tieuDe : mac.tieuDe || '') + '"></label>'
     + (sua ? '<div class="note" style="margin-top:8px">Quy trình: <b>' + esc(r.qtTen) + '</b></div>' : '<label class="f" style="margin-top:12px">Loại quy trình *<select id="tdQT">' + qtOpt + '</select></label>')
     + '<div class="cvbuoc" id="tdBuoc"></div><div class="note" id="tdNhan" style="margin:-4px 0 4px"></div>'
-    + '<label class="f" style="margin-top:8px">Nội dung *<textarea id="tdNd" rows="5">' + esc(r ? r.nd : '') + '</textarea></label>'
-    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="tdDa" list="dlDa" value="' + esc(r ? r.da || '' : '') + '"></label>'
-    + '<label class="f" style="margin-top:12px">Link hồ sơ<input type="url" id="tdLink" placeholder="https://drive.google.com/…" value="' + esc(r ? r.link : '') + '"></label>';
+    + '<label class="f" style="margin-top:8px">Nội dung *<textarea id="tdNd" rows="5">' + esc(r ? r.nd : mac.nd || '') + '</textarea></label>'
+    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="tdDa" list="dlDa" value="' + esc(r ? r.da || '' : mac.da || '') + '"></label>'
+    + '<label class="f" style="margin-top:12px">Link hồ sơ<input type="url" id="tdLink" placeholder="https://drive.google.com/…" value="' + esc(r ? r.link : mac.link || '') + '"></label>' + hsO('tdHS');
   const b = huyCapNhat(async () => {
-    const o = { tieuDe: $('#tdTieu').value.trim(), nd: $('#tdNd').value.trim(), link: $('#tdLink').value.trim(), da: $('#tdDa').value.trim() };
+    const o = { tieuDe: $('#tdTieu').value.trim(), nd: $('#tdNd').value.trim(), link: $('#tdLink').value.trim(), da: $('#tdDa').value.trim(), hs: hl.lay() };
     if (!o.tieuDe) { toast('Nhập tiêu đề.'); return; } if (!o.nd) { toast('Nhập nội dung.'); return; } if (o.link && !/^https?:\/\/\S+$/i.test(o.link)) { toast('Link hồ sơ phải bắt đầu bằng http:// hoặc https://'); return; }
     b.disabled = true;
-    try { if (sua) await cvGoi('guiLai', Object.assign({ id: r.id, chuyen: r.st === 'chuyen' ? 1 : 0 }, o)); else { o.qt = $('#tdQT').value; CV_CHON = await cvGoi('trinh', o); }
-      closeModal(); CV_TAB = 'trinh'; CV_LOC.trinh = 'toi'; veCV(); toast(sua && r.st === 'chuyen' ? 'Đã chuyển sang bước tiếp theo.' : sua ? 'Đã gửi lại hồ sơ.' : 'Đã trình hồ sơ.'); }
+    try { if (sua) await cvGoi('guiLai', Object.assign({ id: r.id, chuyen: r.st === 'chuyen' ? 1 : 0 }, o)); else { o.qt = $('#tdQT').value; o.nhap = await nh.truocGui(); CV_CHON = await cvGoi('trinh', o); nh.xong(); }
+      closeModal(); CV_TAB = 'trinh'; CV_LOC.trinh = cvO().some(o => o[0] === 'toi') ? 'toi' : 'tat'; veCV(); toast(sua && r.st === 'chuyen' ? 'Đã chuyển sang bước tiếp theo.' : sua ? 'Đã gửi lại hồ sơ.' : 'Đã trình hồ sơ.'); }
     catch (e) { b.disabled = false; toast(e.message); }
   });
   b.textContent = !sua ? 'Trình duyệt' : r.st === 'chuyen' ? 'Chuyển bước ' + (tiep + 1) : 'Gửi lại';
-  openModal(!sua ? 'Trình duyệt mới' : r.st === 'chuyen' ? 'Xem lại và chuyển bước' : 'Sửa và gửi lại', html, { size: 'w', foot: [b] });
+  let hl = null;
+  const nh = sua ? null : cvNhapGan('trinh', b, () => ({ qt: $('#tdQT').value, tieuDe: $('#tdTieu').value, nd: $('#tdNd').value, da: $('#tdDa').value, link: $('#tdLink').value, hs: hl ? hl.lay() : [] }), d => !!(d.tieuDe.trim() || d.nd.trim()), mac.nhap && mac.nhap.id);
+  openModal(!sua ? (mac.nhap ? 'Trình duyệt mới (bản nháp)' : 'Trình duyệt mới') : r.st === 'chuyen' ? 'Xem lại và chuyển bước' : 'Sửa và gửi lại', html, { size: 'w', foot: nh ? [{ slot: 'left', el: nh.tt }, b] : [b], onClose: nh ? nh.dong : undefined });
   const veB = () => { const q = sua ? { buoc: r.buoc } : CV.qt.find(x => x.id === $('#tdQT').value); if (!q) return; const den = sua ? (r.st === 'chuyen' ? tiep : r.cur) : 0;
     $('#tdBuoc').innerHTML = q.buoc.map((x, i) => '<span class="d ' + (sua && ['duyet', 'bo'].includes(r.buoc[i].st) ? 'ok' : i === den ? 'cho' : '') + '">' + (i + 1) + '</span><span>' + esc(x.ten) + '</span>').join('<span class="ln"></span>');
     $('#tdNhan').textContent = 'Người nhận: ' + cvTenEm(q.buoc[den].em) + ' (' + q.buoc[den].ten + ')'; };
+  hl = ganHSLQ($('#tdHS'), r ? r.hs : mac.hs, () => $('#tdDa').value, () => { b.mark(); if (nh) nh.go(); });
   veB(); if (!sua) $('#tdQT').onchange = veB;
-  $('#mBody').addEventListener('input', b.mark); if (sua) b.mark();
+  if (!sua && (mac.tieuDe || mac.nd || mac.nhap)) b.mark();
+  $('#mBody').addEventListener('input', () => { b.mark(); if (nh) nh.go(); }); if (!sua) $('#mBody').addEventListener('change', () => nh.go()); if (sua) b.mark();
 }
 function cvSuaQT() {
   let ds = JSON.parse(JSON.stringify(CV.qt));
@@ -5449,49 +5702,86 @@ function moBangMau(nut, xong) {
 }
 const cvThe = id => (CV.the || []).find(x => x.id === id);
 const cvThePill = id => { const x = cvThe(id); return x ? '<span class="pill the" style="--tm:' + esc(x.mau) + '">' + esc(x.ten) + '</span>' : ''; };
+const GC_CHO = {};
+function gcDanhDau(g, i) {
+  const ds = String(g.nd || '').split('\n'); if (!/^[☐☑]/.test(ds[i] || '')) return; ds[i] = (ds[i][0] === '☐' ? '☑' : '☐') + ds[i].slice(1); g.nd = ds.join('\n'); veCV();
+  clearTimeout(GC_CHO[g.id]); GC_CHO[g.id] = setTimeout(async () => { delete GC_CHO[g.id]; try { await cvGoi('luuGC', { id: g.id, nd: g.nd }); } catch (er) { toast('Chưa lưu được: ' + er.message); cvNap(true); } }, 600);
+}
 function veGhiChu() {
   const e = cvMe().email, loc = CV_LOC.gc;
-  const ds = cvLoc(loc).filter(g => cvKhop(g.tieuDe, g.nd, g.da)).sort((a, b) => (b.ghim - a.ghim) || (b.sua || b.t) - (a.sua || a.t));
-  const dong = g => String(g.nd || '').split('\n').slice(0, 6).map((l, i) => /^[☐☑]/.test(l) ? '<span data-ln="' + i + '" style="cursor:pointer">' + esc(l) + '</span>' : esc(l)).join('\n');
-  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm ghi chú') + '</div>'
-    + (ds.length ? '<div class="cvnt">' + ds.map(g => { const nh = CV.nhac.find(n => n.gan && n.gan.loai === 'gc' && n.gan.id === g.id && !n.daGui);
-      return '<div class="cvnc" data-gc="' + g.id + '" style="--nm:' + ((g.the || []).map(cvThe).filter(Boolean).map(x => x.mau)[0] || 'var(--line)') + '"><b>' + (g.ghim ? ic('pin') : '') + esc(g.tieuDe || 'Không tiêu đề') + '</b>' + (g.ai !== e ? '<small class="cua">Của ' + esc(cvTen(g.ai)) + '</small>' : '') + '<div class="nd">' + dong(g) + '</div>' + (nh || g.da ? '<div class="ft">' + (nh ? '<span class="pill wa" style="margin:0">' + ic('bell') + cvNgayGio(nh.luc) + '</span>' : '') + (g.da ? '<span class="pill ac" style="margin:0">' + esc(g.da) + '</span>' : '') + '</div>' : '')
-        + (g.chia.length || (g.the || []).length ? '<div class="ft ftc">' + (g.chia.length ? '<span class="pill ne" style="margin:0">Chia sẻ ' + g.chia.length + ' người</span>' : '') + (g.the || []).map(cvThePill).join('') + '</div>' : '') + '</div>'; }).join('') + '</div>' : '<p class="cvtrong">Chưa có ghi chú nào.</p>');
+  const sx = CV_SXT.gc, ds = cvLoc(loc).filter(g => cvKhop(g.tieuDe, g.nd, g.da, hsChu(g))).sort((a, b) => (b.ghim - a.ghim) || (sx === 'moi' ? b.t - a.t : sx === 'cu' ? a.t - b.t : sx === 'ten' ? String(a.tieuDe || '').localeCompare(String(b.tieuDe || ''), 'vi') : (b.sua || b.t) - (a.sua || a.t)));
+  $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm lời nhắc', 'gc') + '</div>'
+    + (ds.length ? '<div class="cvnt">' + ds.map(gcThe).join('') + '</div>' : '<p class="cvtrong">Chưa có lời nhắc nào.</p>');
   cvGanTool();
 }
-$('#cvBody').addEventListener('click', async e => {
-  const c = e.target.closest('[data-gc]'); if (!c) return; const g = CV.gc.find(x => x.id === c.dataset.gc); if (!g) return;
-  const ln = e.target.closest('[data-ln]'); if (ln) { e.stopPropagation(); const ds = g.nd.split('\n'), i = +ln.dataset.ln; ds[i] = (ds[i][0] === '☐' ? '☑' : '☐') + ds[i].slice(1); try { await cvGoi('luuGC', { id: g.id, nd: ds.join('\n') }); } catch (er) { toast(er.message); } return; }
-  cvSuaGC(g);
+const gcDem = g => { const L = String(g.nd || '').split('\n'), v = L.filter(l => /^[☐☑]/.test(l)); return { tong: v.length, xong: v.filter(l => l[0] === '☑').length, chu: L.filter(l => !/^[☐☑]/.test(l) && l.trim()).map(l => l.trim()).join(' · ') }; };
+const gcNhac = g => CV.nhac.find(n => n.gan && n.gan.loai === 'gc' && n.gan.id === g.id && !n.daGui);
+function gcThe(g) { const e = cvMe().email, d = gcDem(g), nh = gcNhac(g), nhs = (g.hs || []).length;
+  return '<div class="cvnc" data-gc="' + g.id + '" role="button" tabindex="0" aria-label="Xem lời nhắc ' + esc(g.tieuDe || 'Không tiêu đề') + '" style="--nm:' + ((g.the || []).map(cvThe).filter(Boolean).map(x => x.mau)[0] || 'var(--line)') + '">'
+    + '<button type="button" class="i gcsua" data-gcsua title="Chỉnh sửa lời nhắc" aria-label="Chỉnh sửa lời nhắc">' + ic('edit') + '</button>'
+    + '<b class="gct">' + (g.ghim ? ic('pin') : '') + esc(g.tieuDe || 'Không tiêu đề') + '</b>'
+    + (d.tong ? '<div class="gcvc' + (d.xong === d.tong ? ' het' : '') + '"><span>Công việc: <b>' + d.xong + '/' + d.tong + '</b> đã hoàn thành</span><i style="--p:' + Math.round(d.xong / d.tong * 100) + '%"></i></div>' : '')
+    + (d.chu ? '<div class="gctt">' + esc(d.chu) + '</div>' : '')
+    + (nh ? '<div class="gcnh' + (nh.luc < Date.now() ? ' qua' : '') + '">' + ic('bell') + 'Nhắc: <b>' + cvNgayGio(nh.luc) + '</b>' + (nh.lap ? ' · ' + esc(CV_.tenLap(nh)) : '') + '</div>' : '')
+    + (g.da ? '<div class="gcda">' + cvDaTag(g.da) + '</div>' : '')
+    + (nhs ? '<div class="gcvb">' + ic('file') + 'Văn bản đính kèm: <b>' + nhs + '</b> văn bản</div>' : '')
+    + (g.ai !== e || g.chia.length || (g.the || []).length ? '<div class="ft ftc">' + (g.ai !== e ? '<span class="pill ne" title="Lời nhắc được chia sẻ với bạn">Của ' + esc(cvTen(g.ai)) + '</span>' : '') + (g.chia.length ? '<span class="pill ne">Chia sẻ ' + g.chia.length + ' người</span>' : '') + (g.the || []).map(cvThePill).join('') + '</div>' : '')
+    + '</div>'; }
+$('#cvBody').addEventListener('click', e => {
+  const c = e.target.closest('[data-gc]'); if (!c || e.target.closest('.datag')) return; const g = CV.gc.find(x => x.id === c.dataset.gc); if (!g) return;
+  if (e.target.closest('[data-gcsua]')) cvSuaGC(g); else cvXemGC(g.id);
 });
+$('#cvBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cvnc[data-gc]')) { e.preventDefault(); cvXemGC(e.target.dataset.gc); } });
+function cvXemGC(id) {
+  const lay = () => CV.gc.find(x => x.id === id); let g = lay(); if (!g) { toast('Không tìm thấy lời nhắc.'); return; }
+  const e = cvMe().email;
+  const ve = () => { g = lay() || g; const d = gcDem(g), nh = gcNhac(g), b = $('#mBody .gcxem'); if (!b) return;
+    const nd = String(g.nd || '').split('\n').map((l, i) => /^[☐☑]/.test(l) ? '<span class="gcln' + (l[0] === '☑' ? ' xong' : '') + '" data-ln="' + i + '" role="checkbox" tabindex="0" aria-checked="' + (l[0] === '☑') + '"><i class="gcck">' + (l[0] === '☑' ? ic('check') : '') + '</i><span>' + esc(l.slice(1).trim()) + '</span></span>' : '<span class="gctx">' + (esc(l) || '&nbsp;') + '</span>').join('');
+    b.innerHTML = '<h4>' + (g.ghim ? ic('pin') : '') + esc(g.tieuDe || 'Không tiêu đề') + '</h4>'
+      + (d.tong ? '<div class="gcvc' + (d.xong === d.tong ? ' het' : '') + '"><span>Công việc: <b>' + d.xong + '/' + d.tong + '</b> đã hoàn thành</span><i style="--p:' + Math.round(d.xong / d.tong * 100) + '%"></i></div>' : '')
+      + '<div class="nd">' + nd + '</div>'
+      + '<div class="cvkv">' + (g.da ? '<span>Dự án</span><span class="dakv">' + cvDaTag(g.da) + cvNutHS(g.da) + '</span>' : '')
+      + ((g.hs || []).length ? '<span>Văn bản đính kèm</span><span>' + hsDS(g.hs, 'gc:' + g.id, 1) + '</span>' : '')
+      + '<span>Người tạo</span><span>' + esc(cvTenEm(g.ai)) + '</span>'
+      + (g.chia.length ? '<span>Chia sẻ với</span><span>' + esc(g.chia.map(cvTenEm).join(', ')) + '</span>' : '')
+      + ((g.the || []).length ? '<span>Thẻ</span><span class="dakv">' + (g.the || []).map(cvThePill).join('') + '</span>' : '')
+      + (nh ? '<span>Nhắc</span><span>' + cvNgayGio(nh.luc) + '</span>' : '')
+      + '<span>Sửa lần cuối</span><span>' + cvNgayGio(g.sua || g.t) + (g.suaBoi && g.suaBoi !== e ? ' · ' + esc(cvTen(g.suaBoi)) : '') + '</span></div>'; };
+  const sua = mkBtn(ic('edit') + 'Chỉnh sửa', () => { const x = lay(); if (x) cvSuaGC(x); }, 'p');
+  openModal('Lời nhắc', '<div class="gcxem"></div>', { size: 'w', foot: [sua] }); ve();
+  const tich = ln => { const x = lay(); if (!x) return; gcDanhDau(x, +ln.dataset.ln); ve(); const m = $('#mBody .gcxem [data-ln="' + ln.dataset.ln + '"]'); if (m) m.focus({ preventScroll: true }); };
+  $('#mBody').addEventListener('click', ev => { const ln = ev.target.closest('[data-ln]'); if (ln) tich(ln); });
+  $('#mBody').addEventListener('keydown', ev => { const ln = ev.target.closest && ev.target.closest('[data-ln]'); if (ln && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); tich(ln); } });
+}
 function cvSuaGC(g) {
-  const e = cvMe().email, chu = !g || g.ai === e; let id = g ? g.id : '', hen = 0, dangLuu = false;
+  const e = cvMe().email, chu = !g || g.ai === e; let id = g ? g.id : '', hen = 0, dangLuu = false, hl = null;
   let chon = g ? (g.the || []).slice() : (CV_THE && !/^st:/.test(CV_THE) ? [CV_THE] : []); const html = '<label class="f">Tiêu đề<input type="text" id="gcTieu" value="' + esc(g ? g.tieuDe : '') + '"></label>'
-    + '<label class="f" style="margin-top:12px">Nội dung<textarea id="gcNd" rows="8" placeholder="Mỗi dòng bắt đầu bằng ☐ là một việc cần làm">' + esc(g ? g.nd : '') + '</textarea></label>'
-    + '<div class="cvqk"><button type="button" id="gcViec">☐ Thêm dòng việc cần làm</button></div>'
+    + '<label class="f" style="margin-top:12px">Nội dung <span class="goiy" tabindex="0" data-goiy="Enter: thêm dòng việc ☐ mới. Enter ở dòng ☐ còn trống: bỏ ô ☐, viết chữ thường. Enter ở dòng trống: thêm lại ô ☐.">i</span><textarea id="gcNd" rows="8" placeholder="Mỗi dòng là một việc cần làm (Enter để thêm dòng)">' + esc(g ? g.nd : '') + '</textarea></label>'
     + '<div class="f" style="margin-top:12px"><span class="lt">Thẻ</span><div class="gcthe" id="gcThe"></div></div>'
-    + '<label class="chk" style="margin-top:10px"><input type="checkbox" id="gcGhim"' + (g && g.ghim ? ' checked' : '') + '> Ghim lên đầu</label>'
+    + '<label class="chk" style="margin:10px 0 0 13px"><input type="checkbox" id="gcGhim"' + (g && g.ghim ? ' checked' : '') + '> Ghim lên đầu</label>'
     + cvNhacO(g ? CV.nhac.find(n => n.gan && n.gan.loai === 'gc' && n.gan.id === g.id && !n.daGui) : null)
-    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="gcDa" list="dlDa" value="' + esc(g ? g.da : '') + '"></label>'
-    + (chu ? '<div class="f" style="margin-top:12px"><span class="lt">Chia sẻ với</span><div id="gcChia"></div></div>' : '<p class="note" style="margin-top:10px">Ghi chú của ' + esc(cvTenEm(g.ai)) + ' chia sẻ với bạn.</p>')
+    + '<label class="f" style="margin-top:12px">Dự án (không bắt buộc)<input type="text" id="gcDa" list="dlDa" value="' + esc(g ? g.da : '') + '"></label>' + hsO('gcHS')
+    + (chu ? '<div class="f" style="margin-top:12px"><span class="lt">Chia sẻ với</span><div id="gcChia"></div></div>' : '<p class="note" style="margin-top:10px">Lời nhắc của ' + esc(cvTenEm(g.ai)) + ' chia sẻ với bạn.</p>')
     + '<p class="note" id="gcTT" style="margin:8px 0 0"></p>';
-  const lay = () => Object.assign({ id, nhac: cvNhacLay(), tieuDe: $('#gcTieu').value.trim(), nd: $('#gcNd').value, the: chu ? chon : undefined, ghim: $('#gcGhim').checked, da: $('#gcDa').value.trim() }, chu && ch ? { chia: ch.lay() } : {});
+  const lay = () => Object.assign({ id, nhac: cvNhacLay(), tieuDe: $('#gcTieu').value.trim(), nd: $('#gcNd').value, the: chu ? chon : undefined, ghim: $('#gcGhim').checked, da: $('#gcDa').value.trim(), hs: hl ? hl.lay() : undefined }, chu && ch ? { chia: ch.lay() } : {});
   let banCuoi = null;
   const luu = async (imLang, o = lay()) => { if (!o.id && !o.tieuDe && !o.nd.trim()) return; if (dangLuu) { hen = setTimeout(() => luu(imLang, o), 400); return; } dangLuu = true;
-    try { const k = await cvGoi('luuGC', o); if (!id) id = k; await luuNhacGC(o); $('#gcTT') && $('#mBody #gcTT') && ($('#gcTT').textContent = 'Đã lưu ' + cvNgayGio(Date.now()).split(' · ')[0]); if (!imLang) { closeModal(); toast('Đã lưu ghi chú.'); } } catch (er) { toast(er.message); } dangLuu = false; };
-  const tuLuu = () => { clearTimeout(hen); banCuoi = lay(); $('#gcTT').textContent = 'Đang soạn…'; hen = setTimeout(() => luu(true), 1500); };
+    if (!o.id && id) o = Object.assign({}, o, { id });
+    try { const k = await cvGoi('luuGC', o); if (!id) id = k; await luuNhacGC(o); $('#gcTT') && $('#mBody #gcTT') && ($('#gcTT').textContent = 'Đã lưu ' + cvNgayGio(Date.now()).split(' · ')[0]); if (!imLang) { closeModal(); toast('Đã lưu lời nhắc.'); } } catch (er) { toast(er.message); } dangLuu = false; };
+  const tuLuu = () => { if (!$('#mBody #gcTieu')) return; clearTimeout(hen); banCuoi = lay(); $('#gcTT').textContent = 'Đang soạn…'; hen = setTimeout(() => luu(true), 1500); };
   const foot = [];
-  if (g && chu) foot.push(mkBtn(ic('trash') + 'Xóa', async () => { const t = await cvHoi('Xóa ghi chú?', '<b>' + esc(g.tieuDe || 'Không tiêu đề') + '</b>', 'Xóa', { cls: 'd' }); if (!t) return; try { clearTimeout(hen); await cvGoi('xoaGC', { id: g.id }); closeModal(); toast('Đã xóa ghi chú.'); } catch (er) { toast(er.message); } }, 'd'));
+  if (g && chu) foot.push(mkBtn(ic('trash') + 'Xóa', async () => { const t = await cvHoi('Xóa lời nhắc?', '<b>' + esc(g.tieuDe || 'Không tiêu đề') + '</b>', 'Xóa', { cls: 'd' }); if (!t) return; try { clearTimeout(hen); await cvGoi('xoaGC', { id: g.id }); closeModal(); toast('Đã xóa lời nhắc.'); } catch (er) { toast(er.message); } }, 'd'));
   let nhacDoi = false; const luuNhacGC = async o => { if (!nhacDoi || !id) return; nhacDoi = false; const n = CV.nhac.find(x => x.gan && x.gan.loai === 'gc' && x.gan.id === id && !x.daGui), d = o.nhac || {};
     if (!d.bat) { if (n) await cvGoi('xoaNhac', { id: n.id }); return; }
     if (!(d.luc > Date.now())) { toast('Thời điểm nhắc phải sau hiện tại.'); return; }
-    await cvGoi('luuNhac', { id: n ? n.id : '', nd: o.tieuDe || String(o.nd || '').split('\n')[0].replace(/^[☐☑]\s*/, '') || 'Ghi chú', luc: d.luc, lap: d.lap, lapN: d.lapN, lapDv: d.lapDv, som: d.som, email: d.email, lich: d.lich, app: d.app, gan: { loai: 'gc', id } }); };
+    await cvGoi('luuNhac', { id: n ? n.id : '', nd: o.tieuDe || String(o.nd || '').split('\n')[0].replace(/^[☐☑]\s*/, '') || 'Lời nhắc', luc: d.luc, lap: d.lap, lapN: d.lapN, lapDv: d.lapDv, som: d.som, email: d.email, lich: d.lich, app: d.app, gan: { loai: 'gc', id } }); };
   const choLuu = async () => { clearTimeout(hen); while (dangLuu) await new Promise(r => setTimeout(r, 100)); await luu(true); };
-  if (CV.giao) foot.push(cvTip(mkBtn(ic('task') + 'Giao việc', async () => { await choLuu(); cvGiao({ nd: [lay().tieuDe, lay().nd].filter(Boolean).join('\n'), da: lay().da }); }), 'Chuyển ghi chú thành việc giao'));
-  foot.push(cvTip(mkBtn(ic('send') + 'Trình duyệt', async () => { await choLuu(); const o = lay(); cvTrinhMoi(); setTimeout(() => { $('#tdTieu').value = o.tieuDe || ''; $('#tdNd').value = o.nd || ''; $('#tdDa').value = o.da || ''; }, 0); }), 'Chuyển ghi chú thành hồ sơ trình duyệt'));
-  const b = mkBtn(ic('check') + 'Xong', async () => { clearTimeout(hen); await luu(false); if (!lay().tieuDe && !lay().nd.trim()) closeModal(); }, 'p');
+  if (CV.giao) foot.push(cvTip(mkBtn(ic('task') + 'Giao việc', async () => { await choLuu(); cvGiao({ nd: [lay().tieuDe, lay().nd].filter(Boolean).join('\n'), da: lay().da, hs: lay().hs }); }), 'Chuyển lời nhắc thành việc giao'));
+  foot.push(cvTip(mkBtn(ic('send') + 'Trình duyệt', async () => { await choLuu(); const o = lay(); cvTrinhMoi(null, o); }), 'Chuyển lời nhắc thành hồ sơ trình duyệt'));
+  const b = mkBtn(ic('check') + 'Xong', async () => { clearTimeout(hen); const o = lay(); if (!o.id && !o.tieuDe && !o.nd.trim()) { closeModal(); return; } await luu(false, o); }, 'p');
   foot.push(b);
-  openModal(g ? 'Ghi chú' : 'Ghi chú mới', html, { size: 'w', foot, onClose: () => { if (hen && banCuoi) { clearTimeout(hen); luu(true, banCuoi); } } });
+  openModal(g ? 'Lời nhắc' : 'Lời nhắc mới', html, { size: 'w', foot, onClose: () => { if (hen && banCuoi) { clearTimeout(hen); luu(true, banCuoi); } } });
+  hl = ganHSLQ($('#gcHS'), g ? g.hs : [], () => $('#gcDa').value, tuLuu);
   const ch = chu ? ganEmChip($('#gcChia'), g ? g.chia : [], { doi: tuLuu, ph: 'Gõ tên hoặc email người được xem và sửa' }) : null;
   const veThe = () => { const e = cvMe().email, cua = (CV.the || []).filter(x => x.ai === e);
     $('#gcThe').innerHTML = !chu ? (chon.map(id => { const x = cvThe(id); return x ? '<div class="theds"><span style="color:' + esc(x.mau) + '">' + ic('tag') + '</span>' + esc(x.ten) + '</div>' : ''; }).join('') || '<span class="note">Không có thẻ</span>')
@@ -5507,7 +5797,16 @@ function cvSuaGC(g) {
     if (ev.target.closest('[data-luuthe]')) { const ten = $('#gcTheTen').value.trim(); if (!ten) { toast('Nhập tên thẻ.'); return; }
       const cua = (CV.the || []).filter(x => x.ai === cvMe().email), mau = $('#gcTheMau').dataset.mau;
       try { const ids = await cvGoi('luuThe', cua.map(x => ({ id: x.id, ten: x.ten, mau: x.mau })).concat({ ten, mau })); chon = chon.concat(ids[ids.length - 1]); veThe(); tuLuu(); } catch (er) { toast(er.message); } } };
-  $('#gcViec').onclick = () => { const t = $('#gcNd'); t.value = t.value.replace(/\s*$/, '') + (t.value.trim() ? '\n' : '') + '☐ '; t.focus(); t.setSelectionRange(t.value.length, t.value.length); tuLuu(); };
+  { const t = $('#gcNd'), dat = (v, c) => { t.value = v; t.setSelectionRange(c, c); t.dispatchEvent(new Event('input', { bubbles: true })); };
+    t.addEventListener('focus', () => { if (!t.value.trim()) dat('☐ ', 2); });
+    t.addEventListener('blur', () => { if (t.isConnected && /^[☐☑]\s*$/.test(t.value)) dat('', 0); });
+    t.addEventListener('beforeinput', ev => { if (ev.isComposing || !/^insert(LineBreak|Paragraph)$/.test(ev.inputType)) return;
+      const v = t.value, a = t.selectionStart, b = t.selectionEnd, dau = v.lastIndexOf('\n', a - 1) + 1, dong = v.slice(dau, a);
+      if (/^[☐☑]\s*$/.test(v.slice(dau, v.indexOf('\n', a) < 0 ? v.length : v.indexOf('\n', a)))) { ev.preventDefault(); const cuoi = v.indexOf('\n', a) < 0 ? v.length : v.indexOf('\n', a); dat(v.slice(0, dau) + v.slice(cuoi), dau); return; }
+      const hetDong = v.indexOf('\n', a) < 0 ? v.length : v.indexOf('\n', a);
+      if (!/^[☐☑]/.test(dong) && !v.slice(dau, hetDong).trim()) { ev.preventDefault(); dat(v.slice(0, dau) + '☐ ' + v.slice(hetDong), dau + 2); return; }
+      if (!/^[☐☑]/.test(dong)) return;
+      ev.preventDefault(); dat(v.slice(0, a) + '\n☐ ' + v.slice(b), a + 3); }); }
   $('#mBody').addEventListener('input', e => { if (e.target.closest('.nhaco')) nhacDoi = true; if (!['gcTheTen', 'gcTheTim'].includes(e.target.id)) tuLuu(); }); $('#gcGhim').onchange = tuLuu;
   $('#mBody').addEventListener('change', e => { if (e.target.closest('.nhaco')) { nhacDoi = true; cvNhacVe(); tuLuu(); } }); cvNhacVe();
   if (!g) setTimeout(() => $('#gcTieu').focus(), 30);
@@ -5527,7 +5826,7 @@ const cvNhacVe = () => { const b = $('#nhBat'); if (b) $('.nhacct').hidden = !b.
 const cvTip = (b, t) => { b.title = t; b.setAttribute('aria-label', t); return b; };
 function cvSuaThe() {
   let ds = (CV.the || []).filter(x => x.ai === cvMe().email).map(x => ({ id: x.id, ten: x.ten, mau: x.mau }));
-  const ve = () => { $('#theDs').innerHTML = ds.length ? ds.map((x, i) => '<div class="qtst" data-i="' + i + '" style="grid-template-columns:auto minmax(0,1fr) auto">' + nutMau(x.mau) + '<input type="text" data-xo="1" value="' + esc(x.ten) + '" aria-label="Tên thẻ" maxlength="40"><button type="button" class="i" data-xt title="Xóa thẻ (gỡ khỏi các ghi chú, ghi chú giữ nguyên)" aria-label="Xóa thẻ">' + ic('trash') + '</button></div>').join('') : '<p class="note">Chưa có thẻ nào.</p>'; };
+  const ve = () => { $('#theDs').innerHTML = ds.length ? ds.map((x, i) => '<div class="qtst" data-i="' + i + '" style="grid-template-columns:auto minmax(0,1fr) auto">' + nutMau(x.mau) + '<input type="text" data-xo="1" value="' + esc(x.ten) + '" aria-label="Tên thẻ" maxlength="40"><button type="button" class="i" data-xt title="Xóa thẻ (gỡ khỏi các lời nhắc, lời nhắc giữ nguyên)" aria-label="Xóa thẻ">' + ic('trash') + '</button></div>').join('') : '<p class="note">Chưa có thẻ nào.</p>'; };
   const b = huyCapNhat(async () => { try { await cvGoi('luuThe', ds); closeModal(); toast('Đã lưu thẻ.'); } catch (e) { toast(e.message); } });
   openModal('Thẻ phân loại ghi chú', '<div id="theDs"></div><button type="button" id="theThem" style="margin-top:8px">' + ic('plus') + 'Thêm thẻ</button>', { size: 'w', foot: [b] });
   ve();
@@ -5559,8 +5858,8 @@ function cvMoLienKet() {
   const sach = () => { try { history.replaceState(null, '', location.pathname + '#congviec'); } catch (e) { } };
   if (location.hash !== '#congviec') { location.hash = '#congviec'; }
   setTimeout(() => {
-    if (q.get('cv')) { const v = CV.viec.find(x => x.id === q.get('cv')); CV_TAB = v && v.giao === cvMe().email && v.nhan !== cvMe().email ? 'dagiao' : 'viec'; veCV(); if (q.get('lamlai')) cvLamLai(q.get('cv')); else cvXemViec(q.get('cv')); }
-    else if (q.get('td')) { CV_TAB = 'trinh'; CV_CHON = q.get('td'); const r = CV.trinh.find(x => x.id === CV_CHON); if (r) CV_LOC.trinh = cvChoToi(r) ? 'cho' : r.ai === cvMe().email ? 'toi' : 'tat'; veCV();
+    if (q.get('cv')) { const v = CV.viec.find(x => x.id === q.get('cv')); CV_TAB = 'viec'; if (v && v.giao === cvMe().email && v.nhan !== cvMe().email) CV_LOC.viec = 'giao'; veCV(); if (q.get('lamlai')) cvLamLai(q.get('cv')); else cvXemViec(q.get('cv')); }
+    else if (q.get('td')) { CV_TAB = 'trinh'; CV_CHON = q.get('td'); const r = CV.trinh.find(x => x.id === CV_CHON); if (r) CV_LOC.trinh = cvChoToi(r) ? 'cho' : r.ai === cvMe().email && cvO().some(o => o[0] === 'toi') ? 'toi' : 'tat'; veCV();
       const kq = q.get('kq'); if (r && kq && cvChoToi(r)) cvTrinhLam(r.id, cvDenLuot(r) ? kq : 'luon'); else if (laDT()) cvMoTrinh(CV_CHON); }
     else if (q.get('gc')) { CV_TAB = 'ghichu'; veCV(); const g = CV.gc.find(x => x.id === q.get('gc')); if (g) cvSuaGC(g); }
     sach();
@@ -5586,6 +5885,7 @@ const daCai = () => matchMedia('(display-mode: standalone)').matches || navigato
 async function tbMayNay() { try { if (!tbHoTro()) return null; const r = await navigator.serviceWorker.getRegistration(); return r ? await r.pushManager.getSubscription() : null; } catch (e) { return null; } }
 let TB_TT = null;
 const tbKhoa = () => 'hsdt:tb:' + ((cvMe() || {}).email || '');
+const tenMay = ua => /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Máy khác';
 const tbHan = (p, ms, mac) => Promise.race([p, new Promise(r => setTimeout(() => r(mac), ms))]);
 function moThongBao() {
   try { dongMenu('xong'); } catch (e) { } const am = $('#acctMenu'); if (am) am.hidden = true;
@@ -5597,16 +5897,23 @@ function moThongBao() {
     : !coMay ? '<p class="note">Trên iPhone: bấm Chia sẻ → "Thêm vào MH chính", mở Cổng từ biểu tượng đó rồi bật thông báo tại đây.</p>'
     : '<div class="tbrow tbmay" style="border-top:0"><span><b>Máy này</b><br><span class="note" id="tbTTMay">Đang kiểm tra…</span></span><button type="button" class="p" id="tbMay" disabled>Bật thông báo trên máy này</button></div>';
   const soMay = x => x.may == null ? 'Đang tải…' : 'Đang nhận trên ' + x.may + ' máy.';
-  openModal('Thông báo', may + '<p class="note" style="margin:8px 0 0" data-tbm><span id="tbSoMay">' + soMay(tt) + '</span> Chạm vào thông báo để mở đúng màn hình trên Cổng.</p><div class="cvsec" style="margin-top:12px">Nhận thông báo về</div>'
+  openModal('Thông báo', may + '<p class="note" style="margin:8px 0 0" data-tbm><span id="tbSoMay">' + soMay(tt) + '</span> Chạm vào thông báo để mở đúng màn hình trên Cổng.</p><div id="tbDs"></div><div class="cvsec" style="margin-top:12px">Nhận thông báo về</div>'
     + NHOM_TB.map(([k, t, m]) => '<label class="tbrow"><span><b>' + t + '</b><br><span class="note">' + m + '</span></span><input type="checkbox" data-tb="' + k + '"' + (tt.cd[k] ? ' checked' : '') + '></label>').join(''), { size: 'w' });
   const conMo = () => !!$('#mBody [data-tbm]'); let daDoi = false;
   $$('#mBody [data-tb]').forEach(c => c.onchange = async () => { daDoi = true; const cd = {}; $$('#mBody [data-tb]').forEach(x => cd[x.dataset.tb] = x.checked ? 1 : 0);
     TB_TT = Object.assign({}, TB_TT || tt, { cd }); try { localStorage.setItem(tbKhoa(), JSON.stringify(TB_TT)); } catch (e) { }
     if (!LIVE) { toast('Đã lưu (bản xem trước).'); return; } try { await goiMayChu('tbCaiDat', cd); toast('Đã lưu cài đặt thông báo.'); } catch (e) { toast(e.message); } });
-  tai.then(x => { if (!conMo()) return; $('#tbSoMay').textContent = soMay(x); if (!daDoi) $$('#mBody [data-tb]').forEach(c => c.checked = !!x.cd[c.dataset.tb]); })
+  let subMay = null;
+  const veDs = (ds, thu) => { const box = $('#tbDs'); if (!box || !ds || !ds.length) { if (box) box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="tbds">' + ds.map(d => { const ok = d.ma >= 200 && d.ma < 300, nay = subMay && subMay.endpoint.endsWith(d.duoi);
+      return '<div class="tbd"><span class="tbdc ' + (ok ? 'ok' : d.ma ? 'loi' : '') + '"></span><span><b>' + esc(tenMay(d.ua)) + (nay ? ' (máy này)' : '') + '</b> · ' + (d.ma ? (ok ? (thu ? 'đã gửi thử' : 'gửi được lúc ' + cvNgayGio(d.lan)) : 'gửi lỗi ' + d.ma + (d.loi ? ': ' + esc(d.loi) : '')) : 'chưa gửi lần nào') + '</span></div>'; }).join('')
+      + '</div><div class="btns r" style="margin-top:6px"><button type="button" id="tbThu">' + ic('bell') + 'Gửi thử</button></div>';
+    $('#tbThu').onclick = async () => { const nut = $('#tbThu'), tra = banNut(nut, 'Đang gửi…'); try { const kq = LIVE ? await goiMayChu('tbThu') : []; tra(); if (conMo()) veDs(kq, true); toast(kq.every(k => k.ma >= 200 && k.ma < 300) ? 'Đã gửi thử. Vài giây nữa máy sẽ hiện thông báo.' : 'Có máy gửi lỗi – xem dòng màu đỏ.'); } catch (e) { tra(); toast(e.message); } }; };
+  veDs(tt.ds);
+  tai.then(x => { if (!conMo()) return; $('#tbSoMay').textContent = soMay(x); if (!daDoi) $$('#mBody [data-tb]').forEach(c => c.checked = !!x.cd[c.dataset.tb]); veDs(x.ds); })
     .catch(e => { if (conMo()) $('#tbSoMay').textContent = 'Chưa tải được số máy (' + e.message + ').'; });
   if (!coMay) return;
-  tbHan(tbMayNay(), 1500, null).then(sub => { if (!conMo()) return; const nut = $('#tbMay'), nh = $('#tbTTMay');
+  tbHan(tbMayNay(), 1500, null).then(sub => { if (!conMo()) return; subMay = sub; tai.then(x => { if (conMo()) veDs(x.ds); }).catch(() => { }); const nut = $('#tbMay'), nh = $('#tbTTMay');
     nh.textContent = sub ? 'Đã bật thông báo' : Notification.permission === 'denied' ? 'Đã chặn thông báo trong cài đặt trình duyệt/điện thoại – mở lại cài đặt để cho phép' : 'Chưa bật';
     nut.textContent = sub ? 'Tắt trên máy này' : 'Bật thông báo trên máy này'; nut.className = sub ? '' : 'p'; nut.disabled = false; delete nut.dataset.cn;
     nut.onclick = async () => { const tra = banNut(nut, sub ? 'Đang tắt…' : 'Đang bật…'); try { if (sub) await tatThongBao(sub); else await batThongBao((await tai).pub); moThongBao(); } catch (e) { tra(); toast(e.message); } }; });
@@ -5626,18 +5933,27 @@ async function tatThongBao(sub) { try { await goiMayChu('tbHuy', { ep: sub.endpo
 setTimeout(() => { if (LIVE && !CV) { CV = cvLayNho(); if (CV) cvDem(); } cvNap(true); }, LIVE ? 1500 : 300);
 setInterval(() => { if (!document.hidden) cvNap(true); }, 90000);
 let TN_SUA = null;
+const DANH_XUNG = ['Anh', 'Chị', 'Ông', 'Bà'];
+let DX_SUA = null;
+const dxHien = () => DX_SUA || Object.assign({}, CV && CV.dx || {});
+const optDX = v => '<option value="">—</option>' + DANH_XUNG.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('');
 function veTenTK() {
-  const box = $('#tnList'); if (!box) return; const m = TN_SUA || Object.assign({}, TEN_HIEN);
-  const ds = [...new Set(Object.keys(m).concat(ADMINS, LEADERS, CANBO, KHACH || []).map(x => String(x).toLowerCase()).filter(x => x.includes('@')))].sort(), q = boDau(($('#tnTim') || {}).value || '');
-  box.innerHTML = '<div class="cvr hd" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><span>Email</span><span>Tên</span></div>' + ds.filter(e => !q || boDau(e + ' ' + (m[e] || '')).includes(q)).map(e => '<div class="cvr" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);cursor:default"><span class="nd" style="overflow-wrap:anywhere">' + esc(e) + '</span><input type="text" data-tn="' + esc(e) + '" value="' + esc(m[e] || '') + '" placeholder="Chưa có tên" aria-label="Tên của ' + esc(e) + '"></div>').join('');
+  const box = $('#tnList'); if (!box) return; const m = TN_SUA || Object.assign({}, TEN_HIEN), d = dxHien(), cot = '';
+  const ds = [...new Set(Object.keys(m).concat(Object.keys(d), ADMINS, LEADERS, CANBO, KHACH || []).map(x => String(x).toLowerCase()).filter(x => x.includes('@')))].sort(), q = boDau(($('#tnTim') || {}).value || '');
+  box.innerHTML = '<div class="cvr hd tnr"><span>Email</span><span>Danh xưng</span><span>Tên</span></div>' + ds.filter(e => !q || boDau(e + ' ' + (m[e] || '')).includes(q)).map(e => '<div class="cvr tnr" style="' + cot + ';cursor:default"><span class="nd" style="overflow-wrap:anywhere">' + esc(e) + '</span><select data-dx="' + esc(e) + '" aria-label="Danh xưng của ' + esc(e) + '">' + optDX(d[e] || '') + '</select><input type="text" data-tn="' + esc(e) + '" value="' + esc(m[e] || '') + '" placeholder="Chưa có tên" aria-label="Tên của ' + esc(e) + '"></div>').join('');
+  try { nangCapGoiY(); } catch (er) { }
 }
 if ($('#tnList')) {
+  if ($('#tnDx')) $('#tnDx').innerHTML = optDX('');
   $('#tnList').addEventListener('input', e => { const i = e.target.closest('[data-tn]'); if (!i) return; TN_SUA = TN_SUA || Object.assign({}, TEN_HIEN); const v = i.value.trim(); if (v) TN_SUA[i.dataset.tn] = v; else delete TN_SUA[i.dataset.tn]; $('#tnSave').disabled = false; });
+  $('#tnList').addEventListener('change', e => { const i = e.target.closest('select[data-dx]'); if (!i) return; DX_SUA = dxHien(); if (i.value) DX_SUA[i.dataset.dx] = i.value; else delete DX_SUA[i.dataset.dx]; $('#tnSave').disabled = false; });
   $('#tnTim').oninput = veTenTK;
-  $('#tnAdd').onclick = () => { const e = $('#tnEm').value.trim().toLowerCase(), n = $('#tnTen').value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { toast('Email chưa hợp lệ.'); return; } if (!n) { toast('Nhập tên.'); return; }
-    TN_SUA = TN_SUA || Object.assign({}, TEN_HIEN); TN_SUA[e] = n; $('#tnEm').value = ''; $('#tnTen').value = ''; $('#tnSave').disabled = false; veTenTK(); };
-  $('#tnSave').onclick = async () => { if (!TN_SUA) return; const b = $('#tnSave'), tra = banNut(b, 'Đang lưu…');
-    try { TEN_HIEN = LIVE ? await goiMayChu('datTen', Object.entries(TN_SUA)) : (await new Promise(r => setTimeout(r, 200)), Object.assign({}, TN_SUA)); tra(); TN_SUA = null; b.disabled = true; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { tra(); b.disabled = false; toast(e.message); } };
+  $('#tnAdd').onclick = () => { const e = $('#tnEm').value.trim().toLowerCase(), n = $('#tnTen').value.trim(), x = $('#tnDx') ? $('#tnDx').value : ''; if (!/^\S+@\S+\.\S+$/.test(e)) { toast('Email chưa hợp lệ.'); return; } if (!n) { toast('Nhập tên.'); return; }
+    TN_SUA = TN_SUA || Object.assign({}, TEN_HIEN); TN_SUA[e] = n; if (x) { DX_SUA = dxHien(); DX_SUA[e] = x; } $('#tnEm').value = ''; $('#tnTen').value = ''; if ($('#tnDx')) { $('#tnDx').value = ''; $('#tnDx').dispatchEvent(new Event('change')); } $('#tnSave').disabled = false; veTenTK(); };
+  $('#tnSave').onclick = async () => { if (!TN_SUA && !DX_SUA) return; const b = $('#tnSave'), tra = banNut(b, 'Đang lưu…'), m = TN_SUA || TEN_HIEN, d = dxHien(), coDX = !!(CV && CV.dx) || !!DX_SUA;
+    const ds = [...new Set(Object.keys(m).concat(Object.keys(d)))].map(e => coDX ? [e, m[e] || '', d[e] || ''] : [e, m[e] || '']);
+    try { const r = LIVE ? await goiMayChu('datTen', ds) : (await new Promise(x => setTimeout(x, 200)), { ten: Object.assign({}, m), dx: Object.assign({}, d) });
+      tra(); TEN_HIEN = r.ten; if (CV) CV.dx = r.dx; if (!LIVE) CV_PV.dx = r.dx; TN_SUA = null; DX_SUA = null; b.disabled = true; veTenTK(); toast('Đã lưu tên tài khoản.'); if (CV) cvNap(true); } catch (e) { tra(); b.disabled = false; toast(e.message); } };
   addEventListener('hashchange', () => { if (location.hash === '#chiase') veTenTK(); }); setTimeout(veTenTK, 500);
 }</script>
 <script>(function () {
