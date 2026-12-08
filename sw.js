@@ -11,6 +11,10 @@ self.addEventListener('push', e => e.waitUntil((async () => {
       const j = await r.json(); if (j.ok && Array.isArray(j.data)) ds = j.data; } catch (err) { }
   }
   if (!ds.length) ds = [{ tieuDe: 'Cổng hồ sơ Đầu tư', nd: 'Có thông báo mới', url: self.registration.scope }];   /* iPhone bắt buộc mỗi cú gõ phải hiện 1 thông báo */
+  /* số trên biểu tượng app = số thông báo chưa đọc (mở app thì về 0); báo cho cửa sổ đang mở tải lại dữ liệu */
+  try { const c = await caches.open('hsdt-tb'), r = await c.match('./__dem'), n = (r ? +(await r.text()) || 0 : 0) + ds.length;
+    await c.put('./__dem', new Response(String(n))); if (self.navigator.setAppBadge) await self.navigator.setAppBadge(n); } catch (err) { }
+  try { (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach(w => w.postMessage({ loai: 'tbmoi' })); } catch (err) { }
   await Promise.all(ds.slice(-5).map(x => self.registration.showNotification(x.tieuDe || 'Cổng hồ sơ Đầu tư', { body: x.nd || '', tag: x.id || undefined, data: { url: x.url || self.registration.scope }, icon: 'icon-192.png', badge: 'favicon-32.png' })));
 })()));
 self.addEventListener('notificationclick', e => {
