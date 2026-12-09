@@ -17,14 +17,29 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   try { (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach(w => w.postMessage({ loai: 'tbmoi' })); } catch (err) { }
   await Promise.all(ds.slice(-5).map(x => self.registration.showNotification(x.tieuDe || 'Cổng hồ sơ Đầu tư', { body: x.nd || '', tag: x.id || undefined, data: { url: x.url || self.registration.scope, id: x.id || '' }, icon: 'icon-192.png', badge: 'favicon-32.png' })));
 })()));
+/* Điện thoại / trình duyệt tự làm mới đăng ký nhận thông báo: đăng ký lại ngay và báo máy chủ địa chỉ mới (nếu không, thông báo sẽ không tới nữa) */
+self.addEventListener('pushsubscriptionchange', e => e.waitUntil((async () => {
+  try { let s = e.newSubscription; if (!s && e.oldSubscription && e.oldSubscription.options) s = await self.registration.pushManager.subscribe(e.oldSubscription.options); if (!s) return;
+    const ch = await cauHinh(); if (ch && ch.api && ch.tk) await fetch(ch.api, { method: 'POST', body: JSON.stringify({ fn: 'tbDoiMay', sid: '', args: [ch.tk, s.endpoint] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' }); } catch (err) { }
+})()));
+/* link thuộc app (cùng địa chỉ GitHub; chấp nhận thiếu dấu / cuối như ".../repo?td=…") */
+const trongApp = u => { try { const a = new URL(u), s = new URL(self.registration.scope); return a.origin === s.origin && (a.pathname.replace(/\/?$/, '/')).startsWith(s.pathname); } catch (err) { return false; } };
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = (e.notification.data && e.notification.data.url) || self.registration.scope, id = e.notification.data && e.notification.data.id;
   e.waitUntil((async () => {
+    /* Mở đúng chỗ trước (iPhone chỉ cho mở / chuyển app ngay lúc chạm), rồi mới báo máy chủ đã đọc.
+       App đang mở: chuyển app lên và nhắn app tự mở đúng mục (không tải lại trang); app không trả lời trong 2 giây thì chuyển hẳn tới link */
+    const ws = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const w = ws.find(c => trongApp(c.url));
+    if (w) {
+      try { await w.focus(); } catch (err) { }
+      if (trongApp(url)) {
+        const daNhan = await new Promise(ok => { const ch = new MessageChannel(), hen = setTimeout(() => ok(false), 2000); ch.port1.onmessage = () => { clearTimeout(hen); ok(true); }; try { w.postMessage({ loai: 'mo', url }, [ch.port2]); } catch (err) { clearTimeout(hen); ok(false); } });
+        if (!daNhan) { try { await w.navigate(url); } catch (err) { } }
+      }
+    } else { try { await self.clients.openWindow(url); } catch (err) { } }
     /* chạm vào thông báo = đã đọc thông báo đó: báo máy chủ, cập nhật số trên biểu tượng app */
     if (id) { try { const ch = await cauHinh(); if (ch && ch.api && ch.tk) { const r = await fetch(ch.api, { method: 'POST', body: JSON.stringify({ fn: 'tbDocMay', sid: '', args: [ch.tk, id] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' });
       const j = await r.json(); if (j.ok && j.data && j.data.chua != null) { const n = +j.data.chua || 0; await (await caches.open('hsdt-tb')).put('./__dem', new Response(String(n))); if (self.navigator.setAppBadge) await (n ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge()); } } } catch (err) { } }
-    const ws = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const w of ws) if (w.url.startsWith(self.registration.scope) && 'focus' in w) { await w.focus(); if (url.startsWith(self.registration.scope)) { try { await w.navigate(url); } catch (err) { } } return; }
-    await self.clients.openWindow(url);
   })());
 });

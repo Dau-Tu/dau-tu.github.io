@@ -883,7 +883,9 @@ nav#tabs.tabs a .reqn{min-width:8px;width:8px;height:8px;padding:0;font-size:0;l
 #cvNut.g05 .nhapn .tx{display:none}#cvNut.g05 .nhapn{width:40px;padding:0!important;justify-content:center}
 .cvtiles .tl{position:relative}.cvtiles .tl .tldot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--bad,#dc2626)}.cvtiles .tl{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left}
 .cvr .nd .cvndp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:13px;font-weight:400;margin-top:1px}
-.cvr,.cvit{position:relative}.rowdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad,#dc2626);pointer-events:none}.cvnc.moi{position:relative}.cvnc.moi::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad,#dc2626);z-index:2}</style>
+.cvr,.cvit{position:relative}.rowdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad,#dc2626);pointer-events:none}.cvnc.moi{position:relative}.cvnc.moi::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad,#dc2626);z-index:2}
+@media (min-width:901px) and (min-height:501px){.cvls.k3 .cvr{grid-template-columns:minmax(0,1fr) 150px 290px}}
+#dqXem .dqb{display:flex;align-items:center;gap:8px;min-height:34px}#dqXem .dqb.giu{color:var(--mute)}#dqXem .qtn{width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}#dqXem .qtn.ok{background:var(--ok,#16724a);color:#fff;border-color:transparent}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -1674,6 +1676,29 @@ function hl(text, toks) {
 }
 const tachGoc = v => String(v == null ? '' : v).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const tachTu = v => boDau(String(v == null ? '' : v)).split(/[^a-z0-9]+/).filter(Boolean);
+function chamGY(gy, chon, inp, chonSel = '[data-i]') {
+  let t0 = null;
+  gy.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY, d: e.target.closest(chonSel) }; gy.dataset.cham = 1; }, { passive: true });
+  gy.addEventListener('touchmove', e => { if (!t0) return; const t = e.touches[0]; if (Math.hypot(t.clientX - t0.x, t.clientY - t0.y) > 10) t0.d = null; }, { passive: true });
+  const het = () => { t0 = null; setTimeout(() => { delete gy.dataset.cham; }, 400); };
+  gy.addEventListener('touchend', e => { const d = t0 && t0.d; het(); if (!d) return; e.preventDefault(); chon(d); if (inp && inp.isConnected) inp.focus(); }, { passive: false });
+  gy.addEventListener('touchcancel', het);
+  gy.addEventListener('mousedown', e => { e.preventDefault(); const d = e.target.closest(chonSel); if (d) { chon(d); if (inp) inp.focus(); } });
+}
+const anGY = gy => !gy.dataset.cham;
+function giuViTri() {
+  const dd = el => { const p = []; let e = el; while (e && e !== document.body && !e.id) { const c = e.parentElement; if (!c) return null; p.unshift([Array.prototype.indexOf.call(c.children, e), e.tagName]); e = c; } return e ? { id: e.id || '', p } : null; };
+  const tim = d => { let e = d.id ? document.getElementById(d.id) : document.body; for (const [i, t] of d.p) { e = e && e.children[i]; if (!e || e.tagName !== t) return null; } return e; };
+  const goc = document.scrollingElement || document.documentElement;
+  const ds = [goc].concat([...document.querySelectorAll('#main, #main *, #mBody, #mBody *')]).filter(e => e && (e.scrollTop > 0 || e.scrollLeft > 0))
+    .map(e => ({ d: e === goc ? 'goc' : dd(e), y: e.scrollTop, x: e.scrollLeft })).filter(x => x.d);
+  const a = document.activeElement, ad = a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? dd(a) : null, sel = ad && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null;
+  return () => {
+    const dat = () => ds.forEach(x => { const e = x.d === 'goc' ? goc : tim(x.d); if (!e || !e.isConnected) return; if (Math.abs(e.scrollTop - x.y) > 1) e.scrollTop = x.y; if (Math.abs(e.scrollLeft - x.x) > 1) e.scrollLeft = x.x; });
+    dat(); requestAnimationFrame(dat);
+    if (ad && document.activeElement !== a) { const b = tim(ad); if (b && !b.disabled) { try { b.focus({ preventScroll: true }); if (sel && b.setSelectionRange) b.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
+  };
+}
 const tachTim = q => { const g = String(q == null ? '' : q).normalize('NFC').toLowerCase(), ds = g.split(/[^\p{L}\p{N}]+/u).filter(Boolean), dang = /[\p{L}\p{N}]$/u.test(g);
   return ds.map((t, i) => ({ t, k: boDau(t), mo: dang && i === ds.length - 1 })); };
 const hopTu = (x, w, nguyen) => { if (x.k === x.t) { const wk = boDau(w); return nguyen ? wk === x.k : wk.startsWith(x.k); }
@@ -4381,7 +4406,7 @@ const XHH_MAU = [
   ["m", "Vĩnh Long", "", "", "", "", "", 75, "", ""],
   ["c", "Vĩnh Long", "Vĩnh Long", "Nghị quyết số 97/2018/NQ-HĐND\nNghị quyết số 01/2023/NQ-HĐND sửa đổi bổ sung một số điều của quy định chính sách hỗ trợ đầu tư của tỉnh Vĩnh Long tại Nghị quyết số 97/2018/NQ-HĐND", "01/02/2018; 23/03/2023", "Điều 6. Điều kiện để được hưởng hỗ trợ đầu tư\nKhi dự án đầu tư đã hoàn thành, được nghiệm thu và đưa vào sử dụng thì được xem xét hỗ trợ.\nĐiều 8. Hỗ trợ kinh phí chuẩn bị đầu tư\nHỗ trợ 80% chi phí lập quy hoạch chi tiết xây dựng và lập dự án đầu tư,  theo định mức chi phí quản lý dự án và tư vấn đầu tư xây dựng của Bộ Xây dựng ban hành theo từng thời điểm, nhưng mức hỗ trợ tối đa không quá 01 tỷ đồng/dự án (riêng đối với dự án không lập quy hoạch chi tiết xây dựng thì mức hỗ trợ tối đa không quá 500 triệu đồng/dự án).\nĐiều 9. Hỗ trợ chi phí đền bù, giải phóng mặt bằng (gồm đất đai và các tài sản, vật kiến trúc trên đất)\nHỗ trợ 20% trên tổng chi phí đền bù, giải phóng mặt bằng nhưng tối đa không quá 05 tỷ đồng/dự án, giá trị hỗ trợ được áp dụng theo khung giá nhà nước quy định.\nĐiều 11. Hỗ trợ về tín dụng\n1. Mức hỗ trợ\nHỗ trợ 2%/năm lãi suất vay vốn, tính trên dư nợ thực tế của phần vốn vay trong hạn để đầu tư tài sản cố định từ các ngân hàng thương mại trong nước hoặc từ Quỹ Đầu tư phát triển của tỉnh. Tổng mức hỗ trợ không quá 5 tỷ đồng/dự án đối với dự án có tổng vốn đầu tư từ 300 tỷ đồng trở xuống và không quá 10 tỷ đồng/dự án đối với dự án có tổng vốn đầu tư trên 300 tỷ đồng.\n2. Phương thức hỗ trợ\nViệc hỗ trợ được thực hiện sau khi doanh nghiệp đã hoàn thành nghĩa vụ thanh toán tiền lãi vay đối với các kỳ trả lãi được hỗ trợ. Số tiền hỗ trợ được thanh toán theo định kỳ 6 tháng hoặc hàng năm", "", 76, "", ""],
   ["c", "Trà Vinh", "Vĩnh Long", "Nghị quyết 20/2024/NQ-HĐND", "09/12/2024", "Điều 3. Chế độ ưu đãi miễn tiền thuê đất.\n1. Miễn tiền thuê đất đối với các dự án đầu tư thuộc lĩnh vực xã hội hoá quy định tại điểm a khoản 1 Điều 1 Nghị quyết này được thực hiện trên địa bàn đô thị (thơì gian miễn tiền thuê đất không quá thời hạn thuê đất), như sau:\na) Miễn 25 năm đối với các dự án thực hiện trên địa bàn các thị trấn thuộc các huyện (trừ thị trấn Châu Thành thuộc huyện Châu Thành; thị trấn Trà Cú và thị trấn Định An thuộc huyện Trà Cú)\nb) Miễn 19 năm đối với các dự án thực hiện trên địa bàn các phường: 1,2 thuộc thị xã Duyên Hải; phường 8,9 thuộc thành phố Trà Vinh.\nc) Miễn 17 năm đối với các dự án thực hiện trên địa bàn các phường: 1,3,4,5,6 thuộc thành phố Trà Vinh.\n2, Miễn tiền thuê đất toàn bộ thời hạn hoạt động dự án (tối đa 50 năm) đối với các dự án đầu tư thuộc lĩnh vực xã hội hoá quy định tại điểm a khoản 1 Điều 1 Nghị quyết này thực hiện trên địa bàn thị trấn Châu Thành thuộc huyện Châu Thành; thị trấn Trà Cú, thị trấn Định An thuộc huyện Trà Cú và các xã thuộc các huyện, thị xã, thành phố trên địa bàn tỉnh.\n3. Miễn tiền thuê đất toàn bộ thời hạn hoạt động dự án (tối đa 50 năm) đối với các dự án đầu tư phi lợi nhuận quy định tại điểm b khoản 1 Điều 1 Nghị quyết này thực hiện trên địa bàn các xã, phường, thị trấn thuộc các huyện, thị xã, thành phố trên địa bàn tỉnh", "", 77, "", ""],
-  ["c", "Bến Tre", "Vĩnh Long", "- Quyết định số 06/2020/QĐ-UBND bãi bỏ khoản 2 điều 3 Quyết định số 10/2019/QĐ-UBND\n- Quyết định số 04/2015/QĐ-UBND\n- Quyết định số 16/2016/QĐ-UBND", "05/03/2020; 30/01/2015; 28/04/2016", "Quyết định số 16/2016/QĐ-UBND:\nNgoài ưu đãi theo Quyết định số 04/2015/QĐ-UBND các cơ sở thực hiện xã hội hoá trong lĩnh vực giáo dục - đào tạo, dạy nghề được hưởng ưu đãi nh�� sau:\nĐiều 4. Miễn tiền thuê đất\n1. Miễn tiền thuê đất cho cả thời gian thuê đối với dự án xã hội hoá có sử dụng đất tại các đô thị trên địa bàn các huyện Ba Tri, Bình Đại, Thạnh Phú.\n2. Miễn tiền thuê đất 20 (hai mươi) năm đối với dự án xã hội hoá có sử dụng đất tại các đô thị trên địa bàn các huyện Châu Thành, Giồng Trôm, Chợ Lách, Mỏ Cày Nam, Mỏ Cày Bắc.\n3. Miễn tiền thuê đất 15 (mười lăm) năm đối với các dự án xã hội hoá có sử dụng đất tại địa bàn thành phố Bến Tre.", "", 78, "", ""],
+  ["c", "Bến Tre", "Vĩnh Long", "- Quyết định số 06/2020/QĐ-UBND bãi bỏ khoản 2 điều 3 Quyết định số 10/2019/QĐ-UBND\n- Quyết định số 04/2015/QĐ-UBND\n- Quyết định số 16/2016/QĐ-UBND", "05/03/2020; 30/01/2015; 28/04/2016", "Quyết định số 16/2016/QĐ-UBND:\nNgoài ưu đãi theo Quyết định số 04/2015/QĐ-UBND các cơ sở thực hiện xã hội hoá trong lĩnh vực giáo dục - đào tạo, dạy nghề được hưởng ưu đãi như sau:\nĐiều 4. Miễn tiền thuê đất\n1. Miễn tiền thuê đất cho cả thời gian thuê đối với dự án xã hội hoá có sử dụng đất tại các đô thị trên địa bàn các huyện Ba Tri, Bình Đại, Thạnh Phú.\n2. Miễn tiền thuê đất 20 (hai mươi) năm đối với dự án xã hội hoá có sử dụng đất tại các đô thị trên địa bàn các huyện Châu Thành, Giồng Trôm, Chợ Lách, Mỏ Cày Nam, Mỏ Cày Bắc.\n3. Miễn tiền thuê đất 15 (mười lăm) năm đối với các dự án xã hội hoá có sử dụng đất tại địa bàn thành phố Bến Tre.", "", 78, "", ""],
   ["m", "Cần Thơ", "", "", "", "", "", 79, "", ""],
   ["c", "Cần Thơ", "Cần Thơ", "Nghị quyết 11/2024/NQ-HĐND", "12/12/2024", "Điều 3. Chế độ ưu đãi miễn tiền thuê đất.\n1. Miễn tiền thuê đất cho cả thời gian thuê\nb) Dự án sử dụng đất vào mục đích sản xuất kinh doanh thuộc lĩnh vực ưu đãi đầu tư đáp ứng điều kiện: Dự án thuộc danh mục các loại hình, tiêu chí quy mô, tiêu chuẩn xã hội hoá do Thủ tướng Chính phủ quyết định tại địa bàn các huyện: Thới Lai; Cờ Đỏ; Phong Điền; Vĩnh Thạnh\n2. Các dự án ... thực hiện trên địa bàn các quận được hưởng ưu đãi như sau:\na) Miễn tiền thuê đất 40 năm sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản đối với dự án thực hiện trên địa bàn các quận: Thốt Nốt; Ô Môn; Bình Thuỷ; Cái Răng.\nb) Miễn tiền thuê đất 20 năm sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản đối với dự án thực hiện trên địa bàn quận Ninh Kiều.\n3. Đối với dự án có thời hạn hoạt động ngắn hơn thời gian được miễn tiền thuê đất theo quy định tại khoản 1 và khoản 2 Điều nay, thì thời gian được miễn tiền thuê đất được tính bằng thời hạn hoạt động của dự án\n4. Trường hợp diện tích đất của dự án thuộc địa bàn quận, huyện có thời gian miễn tiền thuê đất khác nhau, tiền thuê đất được miễn theo số diện tích đất từng địa bàn của quận, huyện.", "", 80, "", ""],
   ["c", "Hậu Giang", "Cần Thơ", "Nghị quyết số 24/2024/NQ-HĐND", "10/12/2024", "Điều 5.  Nội dung chế độ ưu đãi miễn tiền thuê đất\n1. Dự án sử dụng đất vào mục đích sản xuất, kinh doanh thuộc danh mục ngành, nghề ưu đãi đầu tư theo quy định của pháp luật về đầu tư trên địa bàn tỉnh Hậu Giang là dự án đầu tư xã hội hoá:\na) Tại địa bàn thành phố Vị Thanh được hưởng ưu đãi miền tiền thuê đất như sau:\nĐối với dự án thuộc lĩnh vực (ngành, nghề): Giáo dục, y tế, văn hoá, thể thao được miễn tiền thuê đất cho toàn bộ thời hạn thuê\nĐối với dự án thuộc lĩnh vực (ngành, nghề) khác:\nMiễn tiền thuê đất trong thời gian xây dựng cơ bản tối đa là 03 năm kể từ ngày có Quyết định thuê đất.\nMiễn tiền thuê đất 30 năm sau thời gian được miễn tièn thuê đất của thời gian xây dựng cơ bản.\nb) Tại địa bàn còn lại của tỉnh Hậu Giang được hưởng ưu đãi miễn tiền thuê đất cho toàn bộ thời hạn thuê.", "", 81, "", ""],
@@ -4747,7 +4772,7 @@ function ganGoiY(inp) {
     const os = [...(document.getElementById(inp.dataset.dl) || { options: [] }).options], all = os.map(o => o.value), nhan = {}; os.forEach(o => { if (o.label && o.label !== o.value) nhan[o.value] = o.label; }); const q = deLen ? '' : inp.value.trim();
     opts = q ? all.map(v => [v, Math.max(khopMo(q, v), nhan[v] ? khopMo(q, nhan[v]) : 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi')).map(x => x[0]) : all;
     if (q && opts.length === 1 && opts[0] === q && !deLen) { dong(); return; }
-    if (!box) { box = document.createElement('div'); box.className = 'gy'; document.body.appendChild(box); VV_CB.add(viTri); box.addEventListener('mousedown', e => { const it = e.target.closest('[data-v]'); if (it) { e.preventDefault(); chon(it.dataset.v); } }); }
+    if (!box) { box = document.createElement('div'); box.className = 'gy'; document.body.appendChild(box); VV_CB.add(viTri); chamGY(box, it => chon(it.dataset.v), null, '[data-v]'); }
     box.innerHTML = opts.slice(0, 60).map((v, i) => '<div data-v="' + esc(v) + '" class="' + (i === idx ? 'on' : '') + '">' + hl(v, boDau(q).split(/\s+/).filter(Boolean)) + (nhan[v] ? ' <small style="color:var(--mute)">' + hl(nhan[v], boDau(q).split(/\s+/).filter(Boolean)) + '</small>' : '') + '</div>').join('') || '<div class="none">Không có gợi ý phù hợp</div>';
     viTri();
   };
@@ -4755,7 +4780,7 @@ function ganGoiY(inp) {
   const goc = mo; mo = function () { goc(); if (deLen && box) { const v = inp.value; const on = [...box.children].find(d => d.dataset.v === v); if (on) { on.classList.add('on'); on.scrollIntoView({ block: 'nearest' }); } } };
   inp.addEventListener('input', e => { deLen = false; if (e.isTrusted !== false) mo(); });
   inp.addEventListener('focus', () => { deLen = true; mo(); setTimeout(() => { try { inp.select(); } catch (e) { } }, 0); });
-  inp.addEventListener('blur', () => setTimeout(dong, 120));
+  inp.addEventListener('blur', () => setTimeout(() => { if (!box || anGY(box)) dong(); }, 120));
   inp.addEventListener('keydown', e => {
     if (!box) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); idx = Math.max(0, Math.min(opts.length - 1, idx + (e.key === 'ArrowDown' ? 1 : -1))); $$('.gy>div').forEach((d, i) => d.classList.toggle('on', i === idx)); const on = box.querySelector('.on'); on && on.scrollIntoView({ block: 'nearest' }); }
@@ -4840,7 +4865,7 @@ function ganCombo(sel) {
     L = !ts.length ? ds0 : ds0.filter(dung);
     let box = cbMo && cbMo.sel === sel ? cbMo.box : null;
     if (!box) { dongCb(); box = document.createElement('div'); box.className = 'gy cbl'; box.setAttribute('role', 'listbox'); document.body.appendChild(box); cbMo = { box, sel, inp, thoi: () => { inp.value = chu(); w.classList.remove('mo'); } }; w.classList.add('mo');
-      box.addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('[data-i]'); if (it) chon(+it.dataset.i); }); }
+      chamGY(box, it => chon(+it.dataset.i), null); }
     const dang = SEL_I.get.call(sel); idx = loc ? (L.length ? 0 : -1) : L.findIndex(o => o.index === dang); let nhom = null;
     box.innerHTML = L.map((o, k) => { let h = ''; const g = o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : null; if (g !== nhom) { nhom = g; if (g) h = '<div class="cbg">' + esc(g) + '</div>'; }
       return h + '<div data-i="' + o.index + '" role="option" class="' + (k === idx ? 'on' : '') + (o.index === dang ? ' dc' : '') + (o.disabled ? ' none' : '') + '"><span>' + (o.dataset.mau ? '<svg class="ic cbtag" style="color:' + esc(o.dataset.mau) + '"><use href="#i-tag"/></svg>' : '') + (ts.length ? hl(o.textContent.trim(), ts) : esc(o.textContent.trim())) + '</span>' + (o.index === dang && o.value !== '' ? '<b>✓</b>' : '') + '</div>'; }).join('') || '<div class="none">Không có mục phù hợp</div>';
@@ -4868,7 +4893,7 @@ function ganCombo(sel) {
   inp.addEventListener('focus', () => { mo(false); if (!CB_CHAM && !inp.readOnly) setTimeout(() => { try { inp.select(); } catch (e) { } }, 0); });
   inp.addEventListener('mousedown', () => { if (document.activeElement === inp && !(cbMo && cbMo.sel === sel)) mo(false); });
   inp.addEventListener('input', () => mo(true));
-  inp.addEventListener('blur', () => setTimeout(() => { if (cbMo && cbMo.sel === sel && document.activeElement !== inp) dongCb(); }, 120));
+  inp.addEventListener('blur', () => setTimeout(() => { if (cbMo && cbMo.sel === sel && document.activeElement !== inp && anGY(cbMo.box)) dongCb(); }, 120));
   inp.addEventListener('keydown', e => {
     const box = cbMo && cbMo.sel === sel ? cbMo.box : null;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!box) return mo(false); idx = Math.max(0, Math.min(L.length - 1, idx + (e.key === 'ArrowDown' ? 1 : -1))); box.querySelectorAll('[data-i]').forEach((d, k) => d.classList.toggle('on', k === idx)); const on = box.querySelector('.on'); on && on.scrollIntoView({ block: 'nearest' }); }
@@ -5419,6 +5444,34 @@ var CV_ = (function () {
     if (push.length) fx.push(fxPush(push, env.ten(me.email) + ' trao đổi công việc', tenViec(v) + ' · ' + ndNgan(nd), link));
     return { kq: true, fx };
   }
+  function suaQTTrinh(db, me, o, env) {
+    const r = db.trinh.find(x => x.id === o.id); if (!r) loi('Không tìm thấy hồ sơ trình.');
+    if (!['admin', 'leader'].includes(me.role) && !r.buoc.some(b => b.em === me.email)) loi('Chỉ quản lý, lãnh đạo hoặc người duyệt của hồ sơ được đổi quy trình.');
+    if (!['cho', 'sua', 'chuyen'].includes(r.st)) loi('Hồ sơ đã kết thúc, không đổi quy trình được.');
+    const q = db.qt.find(x => x.id === o.qt); if (!q) loi('Chọn quy trình.'); if (q.id === r.qt) loi('Hồ sơ đang theo quy trình này.');
+    let soGiu = 0; while (soGiu < r.buoc.length && ['duyet', 'bo'].includes(r.buoc[soGiu].st)) soGiu++;
+    const ly = dai(String(o.ly || '').replace(/\r/g, '').trim(), 500, 'Lý do'), daDuyet = r.buoc.slice(0, soGiu).filter(b => b.st === 'duyet').map(b => b.em);
+    const moi = q.buoc.map(b => ({ ten: gon(b.ten), em: em(b.em) })).filter(b => b.em !== r.ai && !daDuyet.includes(b.em));
+    if (!moi.length) loi('Quy trình "' + q.ten + '" không còn bước nào cần duyệt cho hồ sơ này (các người duyệt đã duyệt rồi).');
+    const choCu = r.st === 'cho' && r.buoc[r.cur] ? r.buoc[r.cur].em : '', dsCu = r.buoc.map(b => b.em);
+    const dang = r.st !== 'chuyen' && r.cur >= soGiu ? r.buoc[r.cur] : null;
+    const conLai = moi.map((b, i) => i === 0 && dang && dang.em === b.em ? Object.assign({}, dang, { ten: b.ten }) : { ten: b.ten, em: b.em, st: '', t: 0, y: '', tBat: 0 });
+    r.buoc = r.buoc.slice(0, soGiu).concat(conLai); const qtCu = r.qtTen; r.qt = q.id; r.qtTen = q.ten; r.cc = (q.cc || []).filter(c => c !== r.ai);
+    if (r.st === 'cho') { r.cur = soGiu; const b = r.buoc[r.cur]; if (b.st !== 'cho') { b.st = 'cho'; b.tBat = env.now; r.tuNhac = 0; } }
+    if (!dang || dang !== r.buoc[soGiu]) r.nhac = r.nhac.filter(x => x.b < soGiu);
+    else if (r.st === 'sua') { r.cur = soGiu; if (r.buoc[r.cur].st !== 'sua') { r.buoc[r.cur].st = ''; } }
+    r.ls.push({ t: env.now, ai: me.email, viec: 'suaqt', y: [qtCu + ' → ' + q.ten, ly].filter(Boolean).join(' · ') });
+    const link = lienKet(env, 'td=' + r.id), choMoi = r.st === 'cho' ? r.buoc[r.cur].em : '';
+    const bo = [...new Set(dsCu)].filter(x => !r.buoc.some(b => b.em === x) && x !== me.email), them = [...new Set(conLai.map(b => b.em))].filter(x => !dsCu.includes(x) && x !== me.email && x !== choMoi);
+    const fx = [];
+    if (r.ai !== me.email) fx.push(fxMail(r.ai, '[Đổi quy trình] ' + ndNgan(r.tieuDe), thu(env, { chao: (env.chao || env.ten)(r.ai), mau: 'xanh',
+      mo: esc(Ai(env, me.email)) + ' đã đổi quy trình duyệt hồ sơ <b>' + esc(r.tieuDe) + '</b> của ' + xung(env, r.ai) + '.', buoc: thanhBuoc(r, env.now),
+      bang: [['Quy trình', esc(qtCu) + ' → <b>' + esc(q.ten) + '</b>']].concat(ly ? [['Lý do', esc(ly).replace(/\n/g, '<br>')]] : []), nut: [['Mở hồ sơ', link, 'p']] }), me.email), fxPush(r.ai, 'Đổi quy trình duyệt', ndNgan(r.tieuDe), link));
+    if (choMoi && choMoi !== choCu) fx.push(...thuChoDuyet(env, r));
+    if (bo.length) fx.push(fxPush(bo, 'Không cần duyệt nữa', ndNgan(r.tieuDe) + ' · đã đổi sang quy trình ' + q.ten, lienKet(env, '', 'congviec')));
+    if (them.length) fx.push(fxPush(them, 'Bạn được thêm vào quy trình duyệt', ndNgan(r.tieuDe) + ' · sẽ nhận email khi đến bước của bạn', link));
+    return { kq: true, fx };
+  }
   function nhacDuyet(db, me, o, env) {
     const r = layTrinh(db, me, o.id, true); if (r.st !== 'cho') loi('Hồ sơ không ở trạng thái chờ duyệt.');
     const cuoi = r.nhac.filter(x => x.b === r.cur).pop(); if (cuoi && ngayVN(cuoi.t) === ngayVN(env.now)) loi('Hôm nay đã nhắc rồi, mai nhắc lại được.');
@@ -5551,7 +5604,7 @@ var CV_ = (function () {
       giao: duocGiao(me), tk: duocGiao(me) ? thongKeNhan(db, e) : null
     };
   }
-  const LENH = { giao, suaViec, thuHoiViec, xong, xacNhanDH, lamLai, xinGiaHan, traLoiGiaHan, trinh, guiLai, duyet, traoDoi, nhacDuyet, thuHoi, hoanTat, luuNhap, xoaNhap, luuQT, luuGC, xoaGC, luuThe, luuNhac, xoaNhac };
+  const LENH = { giao, suaViec, thuHoiViec, xong, xacNhanDH, lamLai, xinGiaHan, traLoiGiaHan, trinh, guiLai, duyet, suaQTTrinh, traoDoi, nhacDuyet, thuHoi, hoanTat, luuNhap, xoaNhap, luuQT, luuGC, xoaGC, luuThe, luuNhac, xoaNhac };
   return { moi, LENH, tai, quet, xongTT, luuTruCua, LAP, DV_LAP, SOM, tenLap, xemMa, xacNhanMa, ngayGio, ngay, conLai, NGAY, HAN_LAM_LAI };
 })();
 let CV_KY = 'nam', CV_LT = null, CV_THE = '';
@@ -5592,11 +5645,13 @@ function cvPVFX(fx) { (fx || []).forEach(f => { if (f.loai === 'mail') CV_PV.thu
 const cvNapPV = () => { TB_CHUA = ((CV_PV.tbc || {})[cvMe().email] || []).slice(); TB_DA_NAP = true; CV = Object.assign(CV_.tai(CV_PV.db, cvMe()), { nguoi: CV_PV.nguoi, dx: CV_PV.dx || (CV_PV.dx = {}), cd: CV_PV.cd || (CV_PV.cd = {}), dsx: CV_PV.dsx || null, me: cvMe().email }); setTimeout(() => { try { veChamTB(); } catch (e) { } }, 0); };
 const cvXung = em => (CV && CV.dx || {})[String(em || '').toLowerCase()] || '';
 async function cvNap(im) {
-  if (ROLE === 'guest') return;
+  if (ROLE === 'guest') return; const t0 = Date.now();
   if (LIVE) { if (typeof goiMayChu !== 'function') return; if (!TB_DA_NAP) goiMayChu('tbChua').then(ds => { tbNap(ds); tbDocTab(); }).catch(() => { }); try { CV = await goiMayChu('cvTai'); cvNho(); } catch (e) { if (!im) toast('Chưa tải được công việc: ' + e.message); return; } }
   else cvNapPV();
-  cvDem(); if (!$('#v-congviec').hidden) veCV(); cvMoLienKet();
+  cvDem(); if (!$('#v-congviec').hidden) veCV(); cvMoLienKet(); cvDonTB(t0);
 }
+function cvDonTB(t0) { if (!CV || !t0 || !TB_DA_NAP) return; const co = { cv: CV.viec.concat(Array.isArray(CV_LT) ? CV_LT : []).map(x => x.id), td: CV.trinh.map(x => x.id), gc: (CV.gc || []).map(x => x.id) };
+  const mat = TB_CHUA.filter(x => { const m = /^(cv|td|gc):(.+)$/.exec(x.k || ''); return m && x.t < t0 - 5000 && co[m[1]] && !co[m[1]].includes(m[2]); }).map(x => x.i); if (mat.length) tbDoc(mat); }
 let CV_TUOI = 0;
 function cvTuoi(ep) { if (!LIVE || !CV || document.hidden || ROLE === 'guest') return false; const a = document.activeElement;
   if (a && a.closest && a.closest('#v-congviec') && /INPUT|TEXTAREA/.test(a.tagName)) return false; if (!ep && Date.now() - CV_TUOI < 15000) return false; CV_TUOI = Date.now(); cvNap(true); return true; }
@@ -5626,7 +5681,7 @@ function capSoIcon() {
 addEventListener('hashchange', tbDocTab);
 if (LIVE) { const ve = () => { if (!document.hidden) { capSoIcon.t = 0; capSoIcon(); tbDocTab(); cvTuoi(); } };
   document.addEventListener('visibilitychange', ve); addEventListener('focus', ve); addEventListener('pageshow', ve);
-  try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.loai === 'tbmoi') cvTuoi(1); }); } catch (e) { } }
+  try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.loai === 'tbmoi') cvTuoi(1); if (e.data && e.data.loai === 'mo' && e.data.url) { if (e.ports && e.ports[0]) e.ports[0].postMessage(1); cvMoTuTB(e.data.url); } }); } catch (e) { } }
 let CV_NUT = null;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) CV_NUT = { b, t: Date.now() }; }, true);
 const CHU_CHAY = fn => /^luu|^xong$/.test(fn) ? 'Đang lưu…' : /^xoa/.test(fn) ? 'Đang xóa…' : fn === 'duyet' ? 'Đang gửi ý kiến…' : fn === 'thuHoi' ? 'Đang thu hồi…' : fn === 'hoanTat' ? 'Đang lưu…' : 'Đang gửi…';
@@ -5693,7 +5748,19 @@ const cvKhoaNho = () => 'hsdt:cv:' + ((cvMe() || {}).email || '');
 function cvNho() { try { localStorage.setItem(cvKhoaNho(), JSON.stringify(CV)); } catch (e) { } }
 function cvLayNho() { try { const x = JSON.parse(localStorage.getItem(cvKhoaNho()) || 'null'); return x && x.me === (cvMe() || {}).email ? x : null; } catch (e) { return null; } }
 function cvVao() { if (!CV && LIVE) CV = cvLayNho(); if (!CV) { $('#cvBody').innerHTML = '<p class="cvtrong">Đang tải công việc…</p>'; cvNap(); } else { veCV(); cvNap(true); } }
-function veCV() {
+function cvGiuTT() {
+  const khoaTT = () => JSON.stringify([CV_TAB, CV_LOC, CV_TIM, CV_KY]), k0 = khoaTT(), SEL = ['#cvCT', '.cvg2>div:first-child', '#cvBody'], cuon = SEL.map(q => { const el = $('#v-congviec ' + q); return el ? el.scrollTop : 0; }), chon = CV_CHON, tab = CV_TAB;
+  const sy = window.scrollY, ta = $('#cvCT #cvChatNd'), nhap = ta ? ta.value : '', a = document.activeElement, aId = a && a.id && a.closest && a.closest('#v-congviec') ? a.id : '', aSel = aId && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null;
+  return () => {
+    if (CV_TAB !== tab || khoaTT() !== k0) return;
+    SEL.forEach((q, i) => { const el = $('#v-congviec ' + q); if (el && cuon[i] && (q !== '#cvCT' || CV_CHON === chon)) el.scrollTop = cuon[i]; });
+    if (Math.abs(window.scrollY - sy) > 1) window.scrollTo(window.scrollX, sy);
+    const t2 = $('#cvCT #cvChatNd'); if (t2 && nhap && !t2.value && CV_CHON === chon) t2.value = nhap;
+    if (aId) { const b = document.getElementById(aId); if (b && b !== document.activeElement) { try { b.focus({ preventScroll: true }); if (aSel && b.setSelectionRange) b.setSelectionRange(aSel[0], aSel[1]); } catch (e) { } } }
+  };
+}
+function veCV() { const g = cvGiuTT(); veCV0(); g(); }
+function veCV0() {
   if (CV && CV.the) CV.the.sort((a, b) => String(a.ten).localeCompare(String(b.ten), 'vi', { sensitivity: 'base' }));
   if (!CV || $('#v-congviec').hidden) return; if (CV_KY === 'tat' && !CV_LT) cvTaiLuuTru();
   if (CV_TAB === 'dagiao') { CV_TAB = 'viec'; CV_LOC.viec = 'giao'; }
@@ -5862,7 +5929,7 @@ function veViec() {
   $('#cvBody').innerHTML = '<div class="cvtool">' + cvTimO('Tìm nội dung, người, dự án', 'viec') + '</div>'
     + '<div class="cvls"><div class="cvr hd"><span>Nội dung</span><span>' + (loc === 'cc' ? 'Người nhận' : loc === 'tat' && CV.giao ? 'Giao / nhận' : 'Người giao') + '</span><span>Hạn</span><span></span></div>'
     + (ds.length ? ds.map((v, i) => cvNganXong(ds, i, x => x.st === 'xong', 'Đã hoàn thành') + '<div class="cvr' + (v.st === 'xong' ? ' daxong' : '') + '" data-cv="' + v.id + '">' + cvChamDong(cvChuaDocV(v)) + '<span class="nd">' + cvNdHTML(v) + (v.nhan === e ? '' : v.giao === e ? ' <span class="pill ne" title="Việc bạn giao">Đã giao</span>' : loc !== 'cc' ? ' <span class="pill ne" title="Bạn được CC">CC</span>' : '') + cvNhacPill(v.id) + cvDaTag(v.da) + '</span><span class="ng">' + (v.giao === e && v.nhan !== e ? '<span class="lb">Người nhận: </span><span class="mt">→ </span>' + esc(cvTen(v.nhan)) : '<span class="lb">' + (loc === 'cc' ? 'Người nhận' : 'Người giao') + ': </span>' + esc(cvTen(loc === 'cc' ? v.nhan : v.giao))) + '</span><span class="hn"><span class="hg">' + cvNgayGio(v.han) + '</span>' + cvHanPill(v) + '</span><span class="ac">'
-      + (v.st === 'lam' && v.nhan === e ? '<button type="button" class="p" data-xong="' + v.id + '">' + ic('check') + 'Hoàn thành</button>' : v.st === 'xong' && v.giao === e && v.nhan !== e && now - v.xong <= CV_.HAN_LAM_LAI ? '<button type="button" class="d" data-lamlai="' + v.id + '">Yêu cầu làm lại</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Không có công việc nào.</p>') + '</div>'
+      + (v.st === 'lam' && v.nhan === e ? '<button type="button" class="p" data-xong="' + v.id + '">' + ic('check') + 'Hoàn thành</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Không có công việc nào.</p>') + '</div>'
 ;
   cvGanTool();
 }
@@ -5983,9 +6050,9 @@ function veDaGiao() {
       + ks.map((k, ik) => { const o = nguoi[k], tl = o.xong ? Math.round(o.dung / o.xong * 100) : -1;
         return '<tr data-tkn="' + esc(k) + '" tabindex="0"' + (ik >= CV_TKN_SO && !CV_TKN_HET ? ' hidden' : '') + '><td><b>' + esc(cvTenEm(k)) + '</b>' + (tl >= 0 ? ' <span class="pill tlpill ' + (tl >= 80 ? 'ok' : tl >= 50 ? 'wa' : 'da') + '" tabindex="0" data-goiy="' + esc('Đã hoàn thành ' + o.xong + ' việc trong kỳ\n• Đúng hạn: ' + o.dung + ' việc (' + tl + '%)\n• Trễ hạn: ' + (o.xong - o.dung) + ' việc (' + (100 - tl) + '%)' + (o.lam ? '\nĐang làm (còn hạn): ' + o.lam + ' việc' : '') + (o.qua ? '\nChậm (chưa xong, đã quá hạn): ' + o.qua + ' việc' : '')) + '">' + tl + '%</span>' : '') + '</td><td>' + o.lam + '</td><td' + (o.qua ? ' class="qua"' : '') + '>' + o.qua + '</td><td>' + o.xong + '</td><td class="ctong">' + (o.lam + o.qua + o.xong) + '</td></tr>'; }).join('') + (ks.length > CV_TKN_SO + 1 ? '<tr class="tknhet"><td colspan="5"><button type="button" class="lk" data-tknhet>' + (CV_TKN_HET ? 'Thu gọn' : 'Xem tất cả (' + ks.length + ' người)') + '</button></td></tr>' : '') + '</tbody></table>' : '')
     + '<div class="cvsec" style="margin-top:14px">Danh sách việc đã giao</div><div class="cvtool">' + cvTimO('Tìm nội dung, người nhận, dự án', 'giao') + '</div>'
-    + '<div class="cvls"><div class="cvr hd"><span>Nội dung</span><span>Người nhận</span><span>Hạn</span><span></span></div>'
-    + (ds.length ? ds.map((v, i) => cvNganXong(ds, i, x => x.st === 'xong', 'Đã hoàn thành') + '<div class="cvr' + (v.st === 'xong' ? ' daxong' : '') + '" data-cv="' + v.id + '">' + cvChamDong(cvChuaDocV(v)) + '<span class="nd">' + cvNdHTML(v) + cvNhacPill(v.id) + cvDaTag(v.da) + (v.cach === 'email' ? '<small>Xác nhận qua email</small>' : '') + '</span><span class="ng"><span class="lb">Người nhận: </span>' + esc(cvTen(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài</span>') + '</span><span class="hn"><span class="hg">' + cvNgayGio(v.han) + '</span>' + cvHanPill(v) + '</span><span class="ac">'
-      + (v.st === 'xong' && now - v.xong <= CV_.HAN_LAM_LAI ? '<button type="button" class="d" data-lamlai="' + v.id + '">Yêu cầu làm lại</button>' : '') + '</span></div>').join('') : '<p class="cvtrong">Chưa có việc nào.</p>') + '</div>';
+    + '<div class="cvls k3"><div class="cvr hd"><span>Nội dung</span><span>Người nhận</span><span>Hạn</span></div>'
+    + (ds.length ? ds.map((v, i) => cvNganXong(ds, i, x => x.st === 'xong', 'Đã hoàn thành') + '<div class="cvr' + (v.st === 'xong' ? ' daxong' : '') + '" data-cv="' + v.id + '">' + cvChamDong(cvChuaDocV(v)) + '<span class="nd">' + cvNdHTML(v) + cvNhacPill(v.id) + cvDaTag(v.da) + (v.cach === 'email' ? '<small>Xác nhận qua email</small>' : '') + '</span><span class="ng"><span class="lb">Người nhận: </span>' + esc(cvTen(v.nhan)) + (cvTrongHT(v.nhan) ? '' : ' <span class="pill wa">ngoài</span>') + '</span><span class="hn"><span class="hg">' + cvNgayGio(v.han) + '</span>' + cvHanPill(v) + '</span>'
+      + '</div>').join('') : '<p class="cvtrong">Chưa có việc nào.</p>') + '</div>';
   cvGanTool(); cvGanTKN(); cvVuaTKN();
 }
 let CV_TKN = {}, CV_TKN_HET = false; const CV_TKN_SO = 5;
@@ -6054,8 +6121,8 @@ function ganEmChip(box, ds0, o = {}) {
   inp.onkeydown = e => { if (e.key === 'Enter' || e.key === 'Tab' && inp.value.trim()) { if (chon >= 0 && goiY[chon]) { e.preventDefault(); them(goiY[chon][0]); } else if (inp.value.trim()) { e.preventDefault(); if (!them(inp.value)) toast('Email chưa hợp lệ: ' + inp.value.trim()); } }
     else if (e.key === 'Backspace' && !inp.value && ds.length) { if (xoaLan2(e, box)) { ds.pop(); ve(); o.doi && o.doi(); } } else if (e.key === 'ArrowDown' && goiY.length) { e.preventDefault(); chon = (chon + 1) % goiY.length; veGY2(); } else if (e.key === 'ArrowUp' && goiY.length) { e.preventDefault(); chon = (chon - 1 + goiY.length) % goiY.length; veGY2(); } };
   const veGY2 = () => gy.querySelectorAll('div').forEach((d, i) => d.classList.toggle('on', i === chon));
-  gy.onmousedown = e => { e.preventDefault(); const d = e.target.closest('[data-i]'); if (d) { them(goiY[+d.dataset.i][0]); inp.focus(); } };
-  inp.onblur = () => setTimeout(() => { if (inp.value.trim()) them(inp.value); gy.hidden = true; }, 120);
+  chamGY(gy, d => them(goiY[+d.dataset.i][0]), inp);
+  inp.onblur = () => setTimeout(() => { if (!anGY(gy)) return; if (inp.value.trim()) them(inp.value); gy.hidden = true; }, 120);
   box.onclick = e => { if (e.target === box) inp.focus(); };
   ve(); return { lay: () => { if (inp.value.trim()) them(inp.value); return ds.slice(); }, dat: d => { ds = d.slice(); ve(); }, quyen: () => { const q = {}; ds.forEach(x => { if (o.quyen && o.quyen[x] === 'sua') q[x] = 'sua'; }); return q; } };
 }
@@ -6074,8 +6141,8 @@ function ganDaChip(inp0, ban, doi) {
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (chon >= 0 && goiY[chon]) them(goiY[chon]); else if (inp.value.trim() && !them(inp.value)) toast('Không có dự án: ' + inp.value.trim()); }
     else if (e.key === 'Backspace' && !inp.value && ds.length) { if (xoaLan2(e, box)) { ds.pop(); ve(); ghi(); } }
     else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && goiY.length) { e.preventDefault(); chon = (chon + (e.key === 'ArrowDown' ? 1 : goiY.length - 1)) % goiY.length; gy.querySelectorAll('[data-i]').forEach((d, i) => d.classList.toggle('on', i === chon)); } };
-  gy.onmousedown = e => { e.preventDefault(); const d = e.target.closest('[data-i]'); if (d) { them(goiY[+d.dataset.i]); inp.focus(); } };
-  inp.onblur = () => setTimeout(() => { if (inp.value.trim()) them(inp.value); gy.hidden = true; }, 150);
+  chamGY(gy, d => them(goiY[+d.dataset.i]), inp);
+  inp.onblur = () => setTimeout(() => { if (!anGY(gy)) return; if (inp.value.trim()) them(inp.value); gy.hidden = true; }, 150);
   box.onclick = e => { if (e.target === box) inp.focus(); };
   ve();
 }
@@ -6109,8 +6176,8 @@ function ganHSLQ(box, ds0, layDa, doi) {
     else if (e.key === 'Backspace' && !inp.value && ds.length) { if (xoaLan2(e, box)) { ds.pop(); ve(); doi && doi(); } }
     else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && goiY.length) { e.preventDefault(); chon = (chon + (e.key === 'ArrowDown' ? 1 : goiY.length - 1)) % goiY.length; gy.querySelectorAll('[data-i]').forEach((d, i) => d.classList.toggle('on', i === chon)); }
     else if (e.key === 'Escape' && !gy.hidden) { e.stopPropagation(); gy.hidden = true; } };
-  gy.onmousedown = e => { e.preventDefault(); const d = e.target.closest('[data-i]'); if (d) { them(goiY[+d.dataset.i]); inp.focus(); } };
-  inp.onblur = () => setTimeout(() => { gy.hidden = true; }, 120);
+  chamGY(gy, d => them(goiY[+d.dataset.i]), inp);
+  inp.onblur = () => setTimeout(() => { if (anGY(gy)) gy.hidden = true; }, 120);
   box.onclick = e => { const bo = e.target.closest('[data-hsbo]'); if (bo) { ds.splice(+bo.dataset.hsbo, 1); ve(); doi && doi(); return; }
     const xem = e.target.closest('[data-hsi]'); if (xem) { hsXem(ds[+xem.dataset.hsi]); return; } if (e.target === box) inp.focus(); };
   ve(); return { lay: () => ds.slice(), dat: d => { ds = (d || []).slice(); ve(); } };
@@ -6194,7 +6261,7 @@ function cvMoTrinh(id) { tbDoc('td:' + id); const r = CV.trinh.find(x => x.id ==
 function cvTrinhHTML(r) {
   if (!r) return ''; const e = cvMe().email, [c, t] = TT_TRINH(r), toi = cvBuocToi(r), denLuot = cvDenLuot(r);
   const buoc = r.buoc.map((b, i) => '<span class="d ' + ({ duyet: 'ok', ngoai: 'ok', bo: 'bo', sua: 'x', tu: 'x' }[b.st] || (i === r.cur && r.st === 'cho' ? 'cho' : '')) + '" title="' + esc(b.ten + ' – ' + cvTenEm(b.em)) + '">' + (['duyet', 'ngoai'].includes(b.st) ? '✓' : i + 1) + '</span><span>' + esc(b.ten) + (b.st === 'bo' ? ' <small class="note">(bỏ qua)</small>' : '') + '</span>').join('<span class="ln"></span>');
-  const tenLS = { hoantat: 'Đánh dấu hoàn thành – lãnh đạo đã duyệt ngoài hệ thống', trinh: 'Trình hồ sơ', duyet: 'Phê duyệt', duyetcn: 'Phê duyệt, đề nghị cập nhật', sua: 'Yêu cầu chỉnh sửa', tu: 'Từ chối', guilai: 'Sửa và gửi lại', chuyen: 'Chuyển bước', thuhoi: 'Thu hồi' };
+  const tenLS = { suaqt: 'Đổi quy trình duyệt', hoantat: 'Đánh dấu hoàn thành – lãnh đạo đã duyệt ngoài hệ thống', trinh: 'Trình hồ sơ', duyet: 'Phê duyệt', duyetcn: 'Phê duyệt, đề nghị cập nhật', sua: 'Yêu cầu chỉnh sửa', tu: 'Từ chối', guilai: 'Sửa và gửi lại', chuyen: 'Chuyển bước', thuhoi: 'Thu hồi' };
   const nhacB = r.nhac.filter(x => x.b === r.cur);
   let nut = '';
   if (r.ai === e) {
@@ -6204,6 +6271,7 @@ function cvTrinhHTML(r) {
     if (!['xong', 'tu', 'thuhoi'].includes(r.st)) nut += '<button type="button" data-tdl="hoantat" title="Lãnh đạo đã duyệt hồ sơ trực tiếp bên ngoài hệ thống (ký giấy, duyệt trong họp…): đánh dấu hồ sơ hoàn tất, người đang được chờ duyệt không cần duyệt nữa">' + ic('check') + 'Đã hoàn thành</button>';
     if (!['xong', 'tu', 'thuhoi'].includes(r.st)) nut += '<button type="button" class="d" data-tdl="thuhoi" title="Dừng hồ sơ, người duyệt không xử lý được nữa">Thu hồi</button>';
   }
+  if (cvDoiQTDuoc(r)) nut += '<button type="button" data-tdl="doiqt" title="Chọn lại quy trình khác đã có sẵn cho hồ sơ này (các bước đã duyệt giữ nguyên)">' + ic('edit') + 'Đổi quy trình</button>';
   if (toi >= 0 && ['cho', 'chuyen'].includes(r.st) && !(r.st === 'chuyen' && toi === r.cur)) {
     if (denLuot) { const tiep = r.buoc.findIndex((b, k) => k > toi && !['duyet', 'bo'].includes(b.st));
       nut += '<button type="button" class="p" data-tdl="duyet" title="Phê duyệt (tự chuyển sang bước sau) hoặc duyệt kèm đề nghị người trình cập nhật">' + ic('check') + 'Phê duyệt</button>'
@@ -6241,8 +6309,8 @@ function cvGanTag(ta) {
   ta.addEventListener('keydown', e => { if (gy.hidden || !goiY.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); chon = (chon + (e.key === 'ArrowDown' ? 1 : goiY.length - 1)) % goiY.length; gy.querySelectorAll('[data-i]').forEach((d, i) => d.classList.toggle('on', i === chon)); }
     else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); them(goiY[chon]); } else if (e.key === 'Escape') { e.stopPropagation(); gy.hidden = true; } });
-  gy.onmousedown = e => { e.preventDefault(); const d = e.target.closest('[data-i]'); if (d) them(goiY[+d.dataset.i]); };
-  ta.addEventListener('blur', () => setTimeout(() => { gy.hidden = true; }, 150));
+  chamGY(gy, d => them(goiY[+d.dataset.i]));
+  ta.addEventListener('blur', () => setTimeout(() => { if (anGY(gy)) gy.hidden = true; }, 150));
 }
 function cvHopDuyet(r, toi, tiep) {
   return new Promise(ok => { const d = document.createElement('div'); d.className = 'lydo';
@@ -6278,8 +6346,26 @@ async function cvTrinhLam(id, viec) {
     if (viec === 'hoantat') { const t = await cvHoi('Đánh dấu đã hoàn thành?', '<b>' + esc(r.tieuDe) + '</b><p class="note" style="margin:6px 0 0">Dùng khi lãnh đạo đã duyệt hồ sơ trực tiếp bên ngoài hệ thống. Các bước chưa duyệt được ghi "duyệt ngoài hệ thống"' + (r.st === 'cho' ? '; ' + esc(cvTen(r.buoc[r.cur].em)) + ' nhận thông báo không cần duyệt nữa' : '') + '.</p>', 'Đã hoàn thành', { nhap: 'Ghi chú (vd: Lãnh đạo ký duyệt bản giấy ngày …)' }); if (!t) return; chay(() => cvGoi('hoanTat', { id, y: t.y }), 'Hồ sơ đã chuyển sang Hoàn tất.'); }
     if (viec === 'thuhoi') { const t = await cvHoi('Thu hồi hồ sơ?', '<b>' + esc(r.tieuDe) + '</b><p class="note" style="margin:6px 0 0">Hồ sơ dừng lại, người duyệt không xử lý được nữa.</p>', 'Thu hồi', { cls: 'd' }); if (!t) return; chay(() => cvGoi('thuHoi', { id }), 'Đã thu hồi hồ sơ.'); }
     if (viec === 'gui' || viec === 'chuyen') { cvTrinhMoi(r); return; }
+    if (viec === 'doiqt') { cvDoiQT(r); return; }
     if (!$('#modal').hidden && $('#mBody .cvct')) closeModal();
   } catch (e) { toast(e.message); }
+}
+const cvDoiQTDuoc = r => ['cho', 'sua', 'chuyen'].includes(r.st) && (CV.qt || []).length > 1 && (['admin', 'leader'].includes(ROLE) || r.buoc.some(b => b.em === cvMe().email));
+function cvDoiQT(r) {
+  let giu = 0; while (giu < r.buoc.length && ['duyet', 'bo'].includes(r.buoc[giu].st)) giu++;
+  const daDuyet = r.buoc.slice(0, giu).filter(b => b.st === 'duyet').map(b => b.em), qt = (CV.qt || []).filter(q => q.id !== r.qt).sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));
+  const conLai = q => q.buoc.filter(b => b.em !== r.ai && !daDuyet.includes(String(b.em).toLowerCase()));
+  const xem = () => { const q = qt.find(x => x.id === $('#dqMau').value), box = $('#dqXem'); if (!q) { box.innerHTML = ''; return; } const ds = conLai(q);
+    box.innerHTML = '<div class="cvsec" style="margin-top:12px">Các bước sau khi đổi</div>' + r.buoc.slice(0, giu).map((b, k) => '<div class="dqb giu"><span class="qtn ok">✓</span><span><b>' + esc(b.ten) + '</b> · ' + esc(cvTenEm(b.em)) + ' · ' + (b.st === 'bo' ? 'bỏ qua' : 'đã duyệt') + '</span></div>').join('')
+      + (ds.length ? ds.map((b, k) => '<div class="dqb"><span class="qtn">' + (giu + k + 1) + '</span><span><b>' + esc(b.ten) + '</b> · ' + esc(cvTenEm(b.em)) + (k === 0 && r.st === 'cho' ? ' · <span class="note">duyệt tiếp theo</span>' : '') + '</span></div>').join('')
+        : '<p class="note" style="color:var(--bad)">Quy trình này không còn bước nào cần duyệt cho hồ sơ (người duyệt đã duyệt rồi).</p>'); };
+  const bt = huyCapNhat(() => { const q = qt.find(x => x.id === $('#dqMau').value); if (!q) { toast('Chọn quy trình.'); return; } if (!conLai(q).length) { toast('Quy trình này không còn bước nào cần duyệt.'); return; }
+    const ly = $('#dqLy').value.trim(); closeModal(true);
+    cvNgam(() => cvGoi('suaQTTrinh', { id: r.id, qt: q.id, ly }), { xong: 'Đã đổi sang quy trình ' + q.ten + '. ' + cvTen(r.ai) + ' và người duyệt nhận được thông báo.', loi: () => cvNap(true) }); });
+  openModal('Đổi quy trình duyệt', '<p style="margin:0 0 10px"><b>' + esc(r.tieuDe) + '</b><br><span class="note">Người trình: ' + esc(cvTenEm(r.ai)) + ' · Đang theo: ' + esc(r.qtTen) + '</span></p>'
+    + '<label class="f">Quy trình mới<select id="dqMau"><option value="">— Chọn quy trình —</option>' + qt.map(q => '<option value="' + esc(q.id) + '">' + esc(q.ten) + '</option>').join('') + '</select></label>'
+    + '<div id="dqXem"></div><label class="f" style="margin-top:12px">Lý do (không bắt buộc)<textarea id="dqLy" rows="2" maxlength="500"></textarea></label>', { size: 'w', foot: [bt] });
+  bt.textContent = 'Lưu'; $('#dqMau').addEventListener('change', () => { xem(); bt.mark(); });
 }
 function cvTrinhMoi(r, mac) {
   mac = mac || {};
@@ -6540,6 +6626,15 @@ function cvXemThu() {
   const ds = CV_PV.thu; openModal('Thư đã gửi (bản xem trước)', ds.length ? ds.map(t => '<div style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden"><div style="padding:8px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)">Tới: <b style="color:var(--ink)">' + esc(t.den.map(cvTenEm).join(', ')) + '</b>'
     + (t.cc && t.cc.length ? ' · CC: ' + esc(t.cc.join(', ')) : '') + (t.traLoi ? ' · Trả lời tới: ' + esc(cvTen(t.traLoi)) : '') + '<br>Tiêu đề: <b style="color:var(--ink)">' + esc(t.tieuDe) + '</b></div><div style="background:#fff;padding:6px 12px">' + t.html + '</div></div>').join('') : '<p class="cvtrong">Chưa gửi email nào.</p>', { size: 'w' });
 }
+function cvMoTuTB(url) {
+  let u; try { u = new URL(url, location.href); } catch (e) { return; }
+  try { if (!$('#modal').hidden) closeModal(); } catch (e) { }
+  if (!$('#modal').hidden) return;
+  const coMuc = /[?&](cv|td|gc)=/.test(u.search);
+  try { history.replaceState(null, '', location.pathname + u.search + location.hash); } catch (e) { }
+  if (u.hash && u.hash !== location.hash) location.hash = u.hash;
+  if (coMuc) { if (LIVE) cvNap(true); else cvMoLienKet(); }
+}
 function cvMoLienKet() {
   const q = new URLSearchParams(location.search); if (!CV || !(q.get('cv') || q.get('td') || q.get('gc'))) return;
   const sach = () => { try { history.replaceState(null, '', location.pathname + '#congviec'); } catch (e) { } };
@@ -6620,9 +6715,31 @@ async function batThongBao(pub) {
   const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(pub) });
   const r = await goiMayChu('tbDangKy', { ep: s.endpoint, ua: navigator.userAgent.slice(0, 80) });
   const c = await caches.open('hsdt-tb'); await c.put('./__tb', new Response(JSON.stringify({ tk: r.tk, api: (window.LIVE_CFG || {}).api || '' })));
+  try { localStorage.setItem('hsdt:tbbat:' + cvMe().email, '1'); } catch (e) { }
   toast('Đã bật thông báo trên máy này.');
 }
-async function tatThongBao(sub) { try { await goiMayChu('tbHuy', { ep: sub.endpoint }); } catch (e) { } await sub.unsubscribe(); try { await (await caches.open('hsdt-tb')).delete('./__tb'); } catch (e) { } toast('Đã tắt thông báo trên máy này.'); }
+async function tatThongBao(sub) { try { await goiMayChu('tbHuy', { ep: sub.endpoint }); } catch (e) { } await sub.unsubscribe(); try { await (await caches.open('hsdt-tb')).delete('./__tb'); localStorage.removeItem('hsdt:tbbat:' + cvMe().email); } catch (e) { } toast('Đã tắt thông báo trên máy này.'); }
+let TB_KIEM = 0;
+async function tbKiemMay(ep) {
+  if (!LIVE || !tbHoTro() || (laIOS() && !daCai()) || (typeof google !== 'undefined' && google.script && google.script.run) || ROLE === 'guest') return;
+  if (!ep && Date.now() - TB_KIEM < 6 * 36e5) return; TB_KIEM = Date.now();
+  try {
+    if (Notification.permission !== 'granted') return; const reg = await navigator.serviceWorker.getRegistration(); if (!reg) return;
+    let sub = await reg.pushManager.getSubscription(), daBat = false; try { daBat = localStorage.getItem('hsdt:tbbat:' + cvMe().email) === '1'; } catch (e) { }
+    const x = await goiMayChu('tbTT'), ch = await (async () => { try { const r = await (await caches.open('hsdt-tb')).match('./__tb'); return r ? await r.json() : null; } catch (e) { return null; } })();
+    if (!sub && !daBat && !ch) return;
+    try { localStorage.setItem('hsdt:tbbat:' + cvMe().email, '1'); } catch (e) { }
+    const khoa = sub && sub.options && sub.options.applicationServerKey ? btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
+    if (sub && khoa && x.pub && khoa !== x.pub) { try { await sub.unsubscribe(); } catch (e) { } sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(x.pub) });
+    const coTren = (x.ds || []).some(d => sub.endpoint.endsWith(d.duoi) && !(d.ma === 404 || d.ma === 410));
+    if (coTren && ch && ch.tk) return;
+    const r = await goiMayChu('tbDangKy', { ep: sub.endpoint, ua: navigator.userAgent.slice(0, 80) });
+    await (await caches.open('hsdt-tb')).put('./__tb', new Response(JSON.stringify({ tk: r.tk, api: (window.LIVE_CFG || {}).api || '' })));
+    console.info('Đã tự đăng ký lại thông báo cho máy này.');
+  } catch (e) { console.warn('Kiểm tra thông báo: ' + e.message); }
+}
+setTimeout(() => tbKiemMay(), LIVE ? 4000 : 0); document.addEventListener('visibilitychange', () => { if (!document.hidden) tbKiemMay(); });
 ['#btnTB', '#mnTB'].forEach(s => { const b = $(s); if (b) b.onclick = moThongBao; });
 setTimeout(() => { if (LIVE && !CV) { CV = cvLayNho(); if (CV) cvDem(); } cvNap(true); }, LIVE ? 1500 : 300);
 setInterval(() => { if (!document.hidden) cvNap(true); }, 90000);
@@ -6776,8 +6893,8 @@ if ($('#tnList')) {
     if (!lamMoi && !daHien) { cu = await boNho.doc('dulieu'); if (cu && cu.sid === SID && cu.d) { try { apDung(cu.d); cong.hidden = true; daHien = true; dangCapNhat(true); moLaiDangXem(); } catch (e) { console.error(e); cu = null; } } else cu = null; }
     const ngam = !cu && daHien;
     if (!cu) { if (ngam) dangCapNhat(true); else { cong.hidden = false; quay(true); $('#congLogin').hidden = true; $('#congOut').hidden = true; msg(lamMoi ? 'Đang đọc lại dữ liệu mới nhất từ trang tính…' : 'Đang tải dữ liệu hồ sơ…'); } }
-    try { const d = await goi(lamMoi ? 'lamMoi' : 'taiDuLieu'); const vt = ngam ? [document.scrollingElement, document.body, $('#main'), $('#mBody')].map(e => e && [e, e.scrollTop]) : [];
-      apDung(d); vt.forEach(x => { if (x && x[0].isConnected) x[0].scrollTop = x[1]; }); cong.hidden = true; daHien = true; dangCapNhat(false); moLaiDangXem(); boNho.ghi('dulieu', { sid: SID, d, t: Date.now() }); }
+    try { const d = await goi(lamMoi ? 'lamMoi' : 'taiDuLieu'); const giu = ngam ? giuViTri() : null;
+      apDung(d); if (giu) giu();    cong.hidden = true; daHien = true; dangCapNhat(false); moLaiDangXem(); boNho.ghi('dulieu', { sid: SID, d, t: Date.now() }); }
     catch (e) {
       dangCapNhat(false);
       if (/AUTH_REQUIRED/.test(e.message)) { SID = ''; kho.set('sid', null); boNho.xoa(); daHien = false; return moDangNhap('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'); }
@@ -6878,9 +6995,9 @@ if ($('#tnList')) {
   let dangLamTuoi = false, CV_T_MOC = 0;
   async function lamTuoi(ngay) {
     if (dangLamTuoi || !SID || !cong.hidden || ROLE === 'guest' || (document.hidden && !ngay)) return false; dangLamTuoi = true; let xong = false;
-    try { const canLS = ROLE === 'admin' && (!$('#v-lichsu').hidden || ngay === 'ls'); const r = await goi('capNhatMoi', MOC, canLS); MOC = r.t || MOC;
+    try { const canLS = ROLE === 'admin' && (!$('#v-lichsu').hidden || ngay === 'ls'); const r = await goi('capNhatMoi', MOC, canLS); MOC = r.t || MOC; const giu = giuViTri();
       if (r.cvT) { if (!CV_T_MOC) CV_T_MOC = r.cvT; else if (r.cvT !== CV_T_MOC && typeof cvTuoi === 'function' && cvTuoi(1)) CV_T_MOC = r.cvT; } if (r.online) veOnline(r.online); if (Array.isArray(r.tbc) && typeof tbNap === 'function') tbNap(r.tbc); (r.tabs || []).forEach(apTab); luuQD(false); REQS.length = 0; (r.reqs || []).forEach(q => REQS.push(yeuCauTuMayChu(q))); if (Array.isArray(r.lichSu)) { napLS(r.lichSu); daCoLS = true; boNho.ghi('lichsu', { sid: SID, ds: r.lichSu }); }
-      veBadge(); if (!$('#v-capnhat').hidden) veYeuCau(); if (!$('#v-lichsu').hidden && $('#modal').hidden) veLichSu(); xong = true; }
+      veBadge(); if (!$('#v-capnhat').hidden) veYeuCau(); if (!$('#v-lichsu').hidden && $('#modal').hidden) veLichSu(); giu(); xong = true; }
     catch (e) { if (/AUTH_REQUIRED/.test(e.message)) { SID = ''; kho.set('sid', null); moDangNhap('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'); } }
     dangLamTuoi = false; return xong;
   }
