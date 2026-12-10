@@ -536,7 +536,7 @@ html.chia #v-lichsu .lstb tr.sep{top:var(--navh,52px)!important}
 html.chia #v-thongke .tkhead{position:static;padding-bottom:0;margin:0;background:transparent}
 html.chia #v-thongke .tkfold{display:none!important}
 html.chia #v-thongke .tkloc{padding:10px}html.chia #sKpi{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1.1fr)}@media(max-width:719px){html.chia #sKpi{grid-template-columns:repeat(2,minmax(0,1fr))}}html.chia .cotgon{display:none!important}
-.xoanhanh{position:fixed;z-index:450;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.xoanhanh:hover{background:var(--soft);color:var(--ink)}.xoanhanh .ic{width:15px;height:15px}
+.xoanhanh{position:fixed;z-index:450;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--mute)!important;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none!important;transform:none!important}.xoanhanh[hidden]{display:none!important}.xoanhanh:hover{background:var(--soft)!important;color:var(--ink)!important}.xoanhanh .ic{width:15px!important;height:15px!important}
 input.coxoa::-webkit-search-cancel-button{-webkit-appearance:none;display:none}input.coxoa[type=number]{-moz-appearance:textfield}input.coxoa[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #tip table td:first-child,#tip table th:first-child{text-align:left!important;padding-left:0}#tip table .n{text-align:center!important}
 @media(max-width:640px),(orientation:landscape) and (max-height:500px){section.view{gap:8px}.panel{padding:10px 12px}.kpis{gap:8px}.kpi{padding:8px 10px}.tkfull{gap:8px}.tkhead{padding-bottom:8px!important}#slotFull{margin-top:8px}nav.tabs{margin-bottom:8px}#charts{gap:8px}.tkbtn button{height:38px}}
@@ -1095,7 +1095,7 @@ nav#tabs.tabs a .reqn{min-width:8px;width:8px;height:8px;padding:0;font-size:0;l
 <!-- QUẢN LÝ CHIA SẺ -->
 <section id="v-congviec" class="view" hidden>
  <div class="cvtop" id="cvTop">
- <div class="chead cvhead"><div class="cvtabs" role="tablist" aria-label="Mục công việc"><button type="button" role="tab" data-cvt="trinh"><span class="tx">Trình duyệt</span><span class="cvdot" id="cvTrN" hidden></span></button><button type="button" role="tab" data-cvt="viec">Công việc</button><button type="button" role="tab" data-cvt="ghichu">Lời nhắc</button></div>
+ <div class="chead cvhead"><div class="cvtabs" role="tablist" aria-label="Mục công việc"><button type="button" role="tab" data-cvt="trinh"><span class="tx">Trình duyệt</span><span class="cvdot" id="cvTrN" hidden></span></button><button type="button" role="tab" data-cvt="viec"><span class="tx">Công việc</span><span class="cvdot" hidden></span></button><button type="button" role="tab" data-cvt="ghichu"><span class="tx">Lời nhắc</span><span class="cvdot" hidden></span></button></div>
   <div class="btns" id="cvNut"></div></div>
  <div class="cvdabar" id="cvDaBar" hidden></div>
  <div class="cvtiles" id="cvTiles"></div>
@@ -1288,7 +1288,7 @@ function taoMuc(duAn, x) {
   const chu = [x.loai, x.so, x.nd, x.cq, x.nky, x.gc, duAn.ten, duAn.tinh, x.y ? String(x.y) : '', x.d && x.m && x.y ? x.d + '/' + x.m + '/' + x.y : '', ngay6(x)].join(' ');
   const h = boDau(chu).replace(/\s+/g, ' ');
   const g = Array.from(new Set(String(chu).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}\/]+/u).filter(Boolean)));
-  return { p: duAn.id, h, g, kn: khoaNgay(x), w: Array.from(new Set(h.split(/[^a-z0-9\/]+/).filter(Boolean))), dn: ' ' + boDau(duAn.ten + ' ' + duAn.tinh).replace(/[^a-z0-9]+/g, ' ').trim() + ' ' };
+  return { p: duAn.id, h, g, kn: khoaNgay(x), sn: (/^\s*(\d+)/.exec(String(x.so || '')) || [0, 0])[1] * 1, sc: boDau(String(x.cq || '')).trim(), sl: boDau(String(x.loai || '')).trim(), w: Array.from(new Set(h.split(/[^a-z0-9\/]+/).filter(Boolean))), dn: ' ' + boDau(duAn.ten + ' ' + duAn.tinh).replace(/[^a-z0-9]+/g, ' ').trim() + ' ' };
 }
 function sua1(a, b) {
   if (a === b) return true;
@@ -1322,6 +1322,15 @@ function locDau_(truyVan) {
   return ds.map((t, i) => ({ t, k: boDau(t), mo: dangGo && i === ds.length - 1 })).filter(x => x.k !== x.t);
 }
 const khopDau_ = (e, d) => !e.g || e.g.some(w => d.mo ? dauMo_(d.t, w) : w.startsWith(d.t));
+function soSanhCungNgay(a, b, tang) {
+  const chu = (x, y) => (!x) - (!y) || (x < y ? -1 : x > y ? 1 : 0);
+  return chu(a.sc || '', b.sc || '') || chu(a.sl || '', b.sl || '') || (tang ? (a.sn || 0) - (b.sn || 0) : (b.sn || 0) - (a.sn || 0));
+}
+const KHOA_CN_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+function khoaCungNgay(x) { const g = [x.cq, x.loai, x.so].join('|'), c = KHOA_CN_ && KHOA_CN_.get(x); if (c && c.g === g) return c;
+  const k = { g, sc: boDau(String(x.cq || '')).trim(), sl: boDau(String(x.loai || '')).trim(), sn: (/^\s*(\d+)/.exec(String(x.so || '')) || [0, 0])[1] * 1 }; if (KHOA_CN_) KHOA_CN_.set(x, k); return k; }
+function vbCungNgay(a, b, tang) { return soSanhCungNgay(khoaCungNgay(a), khoaCungNgay(b), tang); }
+function soSanhVB(a, b, tang) { const d = khoaNgay(a) - khoaNgay(b); return (tang ? d : -d) || vbCungNgay(a, b, tang); }
 function timKiem(chiMuc, truyVan, gioiHan) {
   const { tat, buoc, phu, cum } = tachTruyVan(truyVan), coDau = locDau_(truyVan).filter(d => buoc.indexOf(d.k) >= 0);
   if (!tat.length) return [];
@@ -1357,7 +1366,7 @@ function timKiem(chiMuc, truyVan, gioiHan) {
   };
   let kq = chay(false);
   if (kq.length < 5) kq = chay(true);
-  kq.sort((a, b) => b[1] - a[1] || (chiMuc[b[0]].kn || 0) - (chiMuc[a[0]].kn || 0) || a[0] - b[0]);
+  kq.sort((a, b) => b[1] - a[1] || (chiMuc[b[0]].kn || 0) - (chiMuc[a[0]].kn || 0) || soSanhCungNgay(chiMuc[a[0]], chiMuc[b[0]]) || a[0] - b[0]);
   return (gioiHan ? kq.slice(0, gioiHan) : kq).map(x => x[0]);
 }
 function tuToSang(truyVan) { const { buoc, cum } = tachTruyVan(truyVan); return cum.concat(buoc); }</script>
@@ -1463,7 +1472,7 @@ if (!LIVE) PROJ.forEach(p => {
 });
 function danhCo(x) { x.co = []; if (!x.so && !KHONG_SO.includes(x.loai)) x.co.push('thieu_so'); if (!x.d || !x.m || !x.y) x.co.push('thieu_ngay'); if (!x.nd) x.co.push('thieu_noi_dung'); }
 if (!LIVE) { const p = PROJ.find(q => q.statName === 'FU Hòa Lạc'); [['1520/QĐ-UBND', '(MẪU XEM TRƯỚC) Cho Công ty TNHH Giáo dục FPT thuê 21,4536 ha đất để thực hiện dự án Trường Đại học FPT', 8, 6, 2021], ['412/QĐ-UBND', '(MẪU XEM TRƯỚC) Tạm bàn giao đất để thực hiện dự án Trường Đại học FPT', 22, 3, 2020]].forEach(([so, nd, d, m, y]) => { const x = { id: 'd' + (docSeq++), p, loai: 'Quyết định', so, nd, d, m, y, cq: 'UBND TP Hà Nội', nk: 'Lê Trường Tùng', nhom: 1, pl: [] }; danhCo(x); DOCS.push(x); }); }
-const sapDocs = () => DOCS.sort((a, b) => khoaNgay(b) - khoaNgay(a) || a.id.localeCompare(b.id));
+const sapDocs = () => DOCS.sort((a, b) => soSanhVB(a, b) || String(a.id).localeCompare(String(b.id), 'vi', { numeric: true }));
 sapDocs();
 const chuanSo = so => boDau(so || '').replace(/\s+/g, '').replace(/[–—]/g, '-');
 const soDau = so => { const m = /^(\d+)/.exec(String(so || '').trim()); return m ? +m[1] : null; };
@@ -1787,7 +1796,8 @@ function datHangDA() {
   const luoi = $('#fLoai').closest('.g');
   if (dt) { if (!hang) { hang = document.createElement('div'); hang.id = 'daRow'; hang.className = 'darow'; sb.after(hang); }
     if (lab.parentElement !== hang) { hang.append(lab, adv); } lab.classList.remove('dahang'); luoi.classList.add('g4'); luoi.classList.remove('g3'); }
-  else { if (hang) hang.remove(); if (lab.parentElement !== sb) { sb.insertBefore(lab, adv); } else if (adv.parentElement !== sb) sb.appendChild(adv); if (adv.previousElementSibling !== lab) sb.insertBefore(lab, adv);
+  else {
+    if (adv.parentElement !== sb) sb.appendChild(adv); if (lab.parentElement !== sb || adv.previousElementSibling !== lab) sb.insertBefore(lab, adv); if (hang) hang.remove();
     lab.classList.add('dahang'); luoi.classList.remove('g4'); luoi.classList.add('g3'); }
   demLocChiTiet();
 }
@@ -1933,7 +1943,7 @@ function thongTinDA(p) {
 $('#btnInfo').onclick = () => { const p = projById($('#btnInfo').dataset.p); if (p) thongTinDA(p); };
 function cauNoiDung(x) { const v = { 'Quyết định': 'ban hành Quyết định', 'Văn bản': 'có văn bản', 'Công văn': 'có văn bản', 'Tờ trình': 'trình', 'Báo cáo': 'có báo cáo', 'Biên bản': 'lập biên bản', 'Thông báo': 'thông báo', 'Giấy chứng nhận': 'cấp Giấy chứng nhận', 'Hợp đồng': 'ký hợp đồng' }[x.loai] || 'phát hành ' + x.loai.toLowerCase(); return x.cq + ' ' + v + (x.so ? ' số ' + x.so : '') + ' ' + x.nd.charAt(0).toLowerCase() + x.nd.slice(1); }
 $('#btnExport').onclick = () => {
-  const rows = ketQua.map(i => DOCS[i]).slice().sort((a, b) => khoaNgay(a) - khoaNgay(b));
+  const rows = ketQua.map(i => DOCS[i]).slice().sort((a, b) => soSanhVB(a, b, true));
   openModal('Bảng kê quá trình pháp lý', '<p class="sub">' + rows.length + ' văn bản theo bộ lọc đang chọn, xếp theo thời gian.</p><div class="tb" style="margin-top:8px;max-height:60vh"><table><thead><tr><th class="c">STT</th><th>Thời gian văn bản</th><th>Nội dung</th></tr></thead><tbody>' + rows.map((x, i) => '<tr><td class="c">' + (i + 1) + '</td><td style="white-space:nowrap">' + (ngayVN(x) || '—') + '</td><td>' + esc(cauNoiDung(x)) + '</td></tr>').join('') + '</tbody></table></div>',
     { size: 'w', foot: [(b => (b.dataset.xuat = 1, b))(mkBtn(dtChiaSe() ? ic('share') + 'Chia sẻ' : ic('dl') + 'Tải Excel', () => taiXuat('bảng kê pháp lý', 'Excel'), 'gr'))] });
 };
@@ -2473,7 +2483,7 @@ function duLieuBang(ten) {
     const RG = { 0: 150, 1: 90, 2: 70, 3: 100, 4: 110, 5: 100, 6: 78, 7: 78, 8: 70, cl: 62, 9: 62, 10: 56, 11: 56, 12: 260, 13: 120, 14: 90, 15: 90 };
     return { tieuDe: 'Bảng kê theo dõi tiến độ đầu tư', cot: ['TT'].concat(THU.map(c => c === 'cl' ? 'Số tháng còn lại' : TDCOL[c]), them.map(c => c.t)), so: [0].concat(THU.map((c, i) => SO.includes(c) ? i + 1 : -1).filter(i => i > 0)), rong: [34].concat(THU.map(c => RG[c]), them.map(c => c.w)),
       dong: TD.filter(r => !tdAn(r)).map((r, i) => { const cl = conLai(r), p = them.length ? PROJ.find(p => khopTD(r, p)) : null; return [i + 1].concat(THU.map(c => c === 'cl' ? (cl == null || daXong(r) ? '' : cl) : c === 2 ? (r[2] == null || r[2] === '' ? '' : fmtN(r[2], 2)) : c === 6 || c === 7 ? hienNgayTD(r[c]) : r[c]), them.map(c => { const v = p ? c.g(p, r) : ''; return c.ck ? (v ? 'x' : '') : v == null ? '' : c.so != null && typeof v === 'number' ? fmtN(v, c.so) : v; })).map(v => v == null ? '' : v); }) }; }
-  if (/pháp lý/.test(ten)) { const rows = ketQua.map(i => DOCS[i]).slice().sort((a, b) => khoaNgay(a) - khoaNgay(b));
+  if (/pháp lý/.test(ten)) { const rows = ketQua.map(i => DOCS[i]).slice().sort((a, b) => soSanhVB(a, b, true));
     return { tieuDe: 'Bảng kê quá trình pháp lý', cot: ['STT', 'Thời gian văn bản', 'Nội dung', 'Dự án', 'Số văn bản', 'Link'], so: [0], rong: [44, 110, 420, 170, 130, 260],
       dong: rows.map((x, i) => [i + 1, ngayVN(x), cauNoiDung(x), x.p.ten, x.so || '', x.link || '']) }; }
   if (/chính sách xhh/i.test(ten)) { let n = 0; const dong = []; XHH_HIEN.forEach(({ m, ds, tong, coThem }) => { ++n; ds.forEach(({ r, k }) => dong.push([k === 'm' ? n : '', tenHT(m[1]), k === 'c' || k === 'vc' ? tenHT(r[1]) : '', k === 'm' && tong && !m[3] && !coThem ? 'Chưa ban hành sau sắp xếp' : r[3], r[4], rtChu(r[5]), r[8] || '', r[6] || '', xhhPL(r).map(p => p.t + ': ' + p.link).join('\n')])); });
@@ -2756,7 +2766,7 @@ const ghiNL = (kieu, ds) => KIEU_NL[kieu].ha ? ghiDotQD(ds) : ds.filter(x => x.s
 const tomTatNL = (kieu, v) => { const ds = docNL(kieu, v); if (!ds.length) return ''; if (KIEU_NL[kieu].ha) return tomTatQD(v);
   const c = moiNhatNL(ds); return [c.so || '(chưa có số)', c.ngay || '(chưa có ngày)', c.lan || ''].filter(Boolean).join(' | '); };
 const giaNgayNL = x => { const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x.ngay || ''); return m ? +m[3] * 400 + +m[2] * 31 + +m[1] : null; };
-const sapNL = ds => ds.map((x, i) => [x, i]).sort(([a, i], [b, j]) => { const u = giaNgayNL(a), v = giaNgayNL(b); return u == null && v == null ? i - j : u == null ? 1 : v == null ? -1 : u - v || i - j; }).map(([x]) => x);
+const sapNL = ds => ds.map((x, i) => [x, i]).sort(([a, i], [b, j]) => { const u = giaNgayNL(a), v = giaNgayNL(b); return u == null && v == null ? i - j : u == null ? 1 : v == null ? -1 : u - v || (parseInt(a.so) || 0) - (parseInt(b.so) || 0) || i - j; }).map(([x]) => x);
 const moiNhatNL = ds => { const s = sapNL(ds).filter(x => giaNgayNL(x) != null); return s.length ? s[s.length - 1] : ds[ds.length - 1]; };
 const dayDuNL = (kieu, v) => docNL(kieu, v).map(x => KIEU_NL[kieu].ha ? [x.so, x.ngay, x.ha != null ? fmtN(x.ha, 4).replace(/,?0+$/, '') + ' ha' : ''].filter(Boolean).join(' | ') : [x.so || '(chưa có số)', x.ngay || '(chưa có ngày)', x.lan || ''].concat(x.thang > 0 ? [x.thang + ' tháng'] : []).filter(Boolean).join(' | ')).join('\n');
 const fNL = kieu => FIELDS.find(f => kieuNL(f.k) === kieu);
@@ -2774,10 +2784,10 @@ function datTheoTD(p, kieu, lay) { const m = TRUONG_DA[p.ten] = TRUONG_DA[p.ten]
 function hoiTheoTD(p, t, lay) { const nut = k => mkBtn('Dùng ' + TEN_NL[k] + ' (' + (k === 'ctdt' ? t.tA : t.tB) + ' tháng)', () => { datTheoTD(p, k, lay); closeModal(); veFields(); }, k === t.dung ? 'p' : '');
   openModal('Tiến độ đầu tư lệch nhau', '<p>' + esc(p.statName || p.ten) + ': <b>' + TEN_NL.ctdt + '</b> ghi tổng <b>' + t.tA + ' tháng</b>, <b>' + TEN_NL.gcndt + '</b> ghi tổng <b>' + t.tB + ' tháng</b> (cùng ' + t.nA + ' lần).</p><p class="note">Chọn số liệu dùng làm cơ sở tính Tiến độ đầu tư, Kết thúc và hiển thị. Đổi lại sau được ở ô Tiến độ đầu tư khi Chỉnh sửa.</p>', { foot: [nut('ctdt'), nut('gcndt')] }); }
 const tienDoDT = (p, r) => { const t = p && thangQD(p); return t ? t.tong + ' tháng' : soThangTD(r); };
-const timNL = (kieu, p) => DOCS.filter(x => x.p === p && KIEU_NL[kieu].tim(x)).sort((a, b) => (ngaySo(a) || 0) - (ngaySo(b) || 0)).map(x => { let ha = null; if (KIEU_NL[kieu].ha) { const m = boDau(x.nd).match(/([\d.,]+)\s*(ha|m2|m²)/); ha = m ? docHa(m[1]) : null; if (ha != null && m[2] !== 'ha') ha = ha / 1e4; } return { so: x.so || '', ngay: x.d ? pad2(x.d) + '/' + pad2(x.m) + '/' + x.y : x.y ? String(x.y) : '', ha, nd: x.nd }; });
+const timNL = (kieu, p) => DOCS.filter(x => x.p === p && KIEU_NL[kieu].tim(x)).sort((a, b) => (ngaySo(a) || 0) - (ngaySo(b) || 0) || vbCungNgay(a, b, true)).map(x => { let ha = null; if (KIEU_NL[kieu].ha) { const m = boDau(x.nd).match(/([\d.,]+)\s*(ha|m2|m²)/); ha = m ? docHa(m[1]) : null; if (ha != null && m[2] !== 'ha') ha = ha / 1e4; } return { so: x.so || '', ngay: x.d ? pad2(x.d) + '/' + pad2(x.m) + '/' + x.y : x.y ? String(x.y) : '', ha, nd: x.nd }; });
 function moNhieuLan(f, p, v, ok) {
   const kieu = kieuNL(f.k), K = KIEU_NL[kieu], tim = timNL(kieu, p); let ds = docNL(kieu, v);
-  const ngayD = x => x.d ? pad2(x.d) + '/' + pad2(x.m) + '/' + x.y : x.y ? String(x.y) : '', tatCa = tim.concat(DOCS.filter(x => x.p === p && x.so && !tim.some(t => t.so === x.so)).sort((a, b) => (ngaySo(b) || 0) - (ngaySo(a) || 0)).map(x => ({ so: x.so, ngay: ngayD(x), nd: (x.loai ? x.loai + ': ' : '') + (x.nd || ''), ha: null })));
+  const ngayD = x => x.d ? pad2(x.d) + '/' + pad2(x.m) + '/' + x.y : x.y ? String(x.y) : '', tatCa = tim.concat(DOCS.filter(x => x.p === p && x.so && !tim.some(t => t.so === x.so)).sort((a, b) => (ngaySo(b) || 0) - (ngaySo(a) || 0) || vbCungNgay(a, b)).map(x => ({ so: x.so, ngay: ngayD(x), nd: (x.loai ? x.loai + ': ' : '') + (x.nd || ''), ha: null })));
   if (!ds.length) ds = tim.length ? tim.map((x, i) => Object.assign({ so: x.so, ngay: x.ngay, tu: 1 }, K.ha ? { ha: x.ha } : { lan: tenLan(i) })) : [K.ha ? { so: '', ngay: '', ha: null } : { so: '', ngay: '', lan: tenLan(0) }];
   const ve = () => { const tong = ds.reduce((a, x) => a + (x.ha || 0), 0); if (!K.ha) ds.forEach((x, i) => { if (!x.lan || /^(lan dau|dieu chinh lan \d+)$/.test(boDau(x.lan).trim())) x.lan = tenLan(i); });
     $('#mBody').innerHTML = (ds.some(x => x.tu) ? '<p class="warnbox" style="margin:0 0 8px">Đã tự điền từ hồ sơ của dự án (' + tim.length + ' văn bản tìm thấy). Kiểm tra lại rồi bấm Áp dụng.</p>' : '')
@@ -3541,7 +3551,7 @@ const maChuaXong = p => laMA(p) && !p.duyet && !p.ctTay && !vbMoc(p, laCNMA);
 const laTK = p => laCT(p) && !maChuaXong(p);
 const laQDNDT = d => /quyet dinh/.test(boDau(d.loai)) && /chap thuan nha dau tu|chap thuan ndt\b/.test(boDau(d.nd));
 const laCNMA = d => /chap thuan/.test(boDau(d.nd)) && /chuyen nhuong/.test(boDau(d.nd));
-const vbMoc = (p, ok) => DOCS.filter(d => d.p === p && d.y && ok(d) && !/thu hoi|huy bo|bai bo|de nghi|to trinh|du thao/.test(boDau(d.nd))).sort((a, b) => (ngaySo(a) || a.y * 1e4) - (ngaySo(b) || b.y * 1e4))[0];
+const vbMoc = (p, ok) => DOCS.filter(d => d.p === p && d.y && ok(d) && !/thu hoi|huy bo|bai bo|de nghi|to trinh|du thao/.test(boDau(d.nd))).sort((a, b) => (ngaySo(a) || a.y * 1e4) - (ngaySo(b) || b.y * 1e4) || vbCungNgay(a, b, true))[0];
 const ngayVB = x => x ? (x.d && x.m ? pad2(x.d) + '/' + pad2(x.m) + '/' + x.y : String(x.y)) : '';
 const ngayQDNDT = p => ngayVB(vbMoc(p, laMA(p) ? laCNMA : laQDNDT));
 function apNgayQD() {
@@ -4430,7 +4440,7 @@ const XHH_MAU = [
   ["c", "Tiền Giang", "Đồng Tháp", "Nghị quyết số 26/2024/NQ-HĐND", "09/12/2024", "Điều 3. Chế độ ưu đãi miễn tiền thuê đất\n1. Đối với dự án xã hội hoá.\na) Miễn toàn bộ thời gian đối với dự án xã hội hoá thuộc Danh mục ngành nghề đặc biệt ưu đãi đầu tư tại địa bàn (huyện Tân Phước, huyện Tân Phú Đông)\nb) Miễn 25 năm dự án xã hội hoá thuộc Danh mục ngành nghề đặc biệt ưu đãi đầu tư tại địa bàn (huyện Gò Công, huyện Gò Đông Tây); dự án thuộc danh mục ngành nghề ưu đãi đầu tư tại địa bàn (huyện Tân Phước, huyện Tân Phú Đông)\nc) Miễn", "", 71, "", ""],
   ["m", "An Giang", "", "", "", "", "", 72, "", ""],
   ["c", "Kiên Giang", "An Giang", "Quyết định số 09/2018/QĐ-UBND", "08/06/2018", "1. Cơ sở thực hiện xã hội hóa hoàn thành giải phóng mặt bằng để xây dựng các công trình xã hội hóa theo hình thức cho thuê đất và được miễn tiền thuê đất trong suốt thời hạn được thuê đất của dự án, trừ trường hợp quy định tại Khoản 2, Điều này.\n\n2. Cơ sở thực hiện dự án xã hội hóa sử dụng đất tại các đô thị thì được miễn như sau:(Miễn tiền thuê trong thời gian xây dựng cơ bản tối đa 3 năm) và miễn tiền thuê trong thời gian thực hiện dự án như sau:\n - Miễn tiền thuê đất 11 năm đối với các dự án xã hội hóa thực hiện tại địa bàn thành phố Rạch Giá;\n - Miễn tiền thuê đất 15 năm đối với các dự án xã hội hóa thực hiện tại địa bàn huyện Phú Quốc;\n - Miễn tiền thuê đất hàng năm hoặc miễn tiền thuê đất trả một lần đối với dự án xã hội hóa thực hiện tại địa bàn các huyện, thị xã còn lại.\n - Các khu vực khác: miễn toàn bộ", "", 73, "", ""],
-  ["c", "An Giang", "An Giang", "Quyết định 18/2016/QĐ-UBND", "04/04/2016", "1. Cơ sở thực hiện xã hội hóa được Nhà nước cho thuê đất đã hoàn thành giải phóng mặt bằng để xây dựng các công trình xã hội hóa theo hình thức cho thuê đất miễn tiền thuê đất cho cả thời gian thuê.\n2. Đối với đô thị\na) Thuê đất trả tiền thuê đất một lần cho cả thời gian thuê:\n- Tại các địa bàn có điều kiện - xã hội đặc biệt khó khăn (gồm các huyện: Tri Tôn, Tịnh Biên, An Phú, Thoại Sơn và thị xã Tân Châu): được miễn tiền thuê đất cho cả thời gian thuê.\n- Tại các địa bàn có điều kiện kinh tế - xã hội khó khăn (gồm các huyện: Châu Phú, Châu Thành, Chợ Mới, Phú Tân): được giảm 50% tiền thuê đất.\n- Tại địa bàn thành phố Long Xuyên và thành phố Châu Đốc: được giảm 30% tiền thuê đất.\nb) Thuê đất trả tiền thuê đất hàng năm:\n- Tại các địa bàn có điều kiện - xã hội đặc biệt khó khăn (gồm các huyện: Tri Tôn, Tịnh Biên, An Phú, Thoại Sơn và thị xã Tân Châu): đ��ợc miễn tiền thuê đất hàng năm.\n- Tại các địa bàn có điều kiện kinh tế - xã hội khó khăn (gồm các huyện: Châu Phú, Châu Thành, Chợ Mới, Phú Tân) được miễn tiền thuê đất 11 năm (kể từ ngày dự án hoàn thành đưa vào hoạt động) sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản\n- Tại địa bàn thành phố Long Xuyên và thành phố Châu Đốc: được miễn tiền thuê đất 07 năm (kể từ ngày dự án hoàn thành đưa vào hoạt động) sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản.\n- Thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản: các cơ sở thực hiện xã hội hóa được miễn tiền thuê đất trong thời gian xây dựng cơ bản theo dự án được cấp có thẩm quyền phê duyệt nhưng tối đa không quá 03 năm kể từ ngày có quyết định cho thuê đất", "", 74, "", ""],
+  ["c", "An Giang", "An Giang", "Quyết định 18/2016/QĐ-UBND", "04/04/2016", "1. Cơ sở thực hiện xã hội hóa được Nhà nước cho thuê đất đã hoàn thành giải phóng mặt bằng để xây dựng các công trình xã hội hóa theo hình thức cho thuê đất miễn tiền thuê đất cho cả thời gian thuê.\n2. Đối với đô thị\na) Thuê đất trả tiền thuê đất một lần cho cả thời gian thuê:\n- Tại các địa bàn có điều kiện - xã hội đặc biệt khó khăn (gồm các huyện: Tri Tôn, Tịnh Biên, An Phú, Thoại Sơn và thị xã Tân Châu): được miễn tiền thuê đất cho cả thời gian thuê.\n- Tại các địa bàn có điều kiện kinh tế - xã hội khó khăn (gồm các huyện: Châu Phú, Châu Thành, Chợ Mới, Phú Tân): được giảm 50% tiền thuê đất.\n- Tại địa bàn thành phố Long Xuyên và thành phố Châu Đốc: được giảm 30% tiền thuê đất.\nb) Thuê đất trả tiền thuê đất hàng năm:\n- Tại các địa bàn có điều kiện - xã hội đặc biệt khó khăn (gồm các huyện: Tri Tôn, Tịnh Biên, An Phú, Thoại Sơn và thị xã Tân Châu): được miễn tiền thuê đất hàng năm.\n- Tại các địa bàn có điều kiện kinh tế - xã hội khó khăn (gồm các huyện: Châu Phú, Châu Thành, Chợ Mới, Phú Tân) được miễn tiền thuê đất 11 năm (kể từ ngày dự án hoàn thành đưa vào hoạt động) sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản\n- Tại địa bàn thành phố Long Xuyên và thành phố Châu Đốc: được miễn tiền thuê đất 07 năm (kể từ ngày dự án hoàn thành đưa vào hoạt động) sau thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản.\n- Thời gian được miễn tiền thuê đất của thời gian xây dựng cơ bản: các cơ sở thực hiện xã hội hóa được miễn tiền thuê đất trong thời gian xây dựng cơ bản theo dự án được cấp có thẩm quyền phê duyệt nhưng tối đa không quá 03 năm kể từ ngày có quyết định cho thuê đất", "", 74, "", ""],
   ["m", "Vĩnh Long", "", "", "", "", "", 75, "", ""],
   ["c", "Vĩnh Long", "Vĩnh Long", "Nghị quyết số 97/2018/NQ-HĐND\nNghị quyết số 01/2023/NQ-HĐND sửa đổi bổ sung một số điều của quy định chính sách hỗ trợ đầu tư của tỉnh Vĩnh Long tại Nghị quyết số 97/2018/NQ-HĐND", "01/02/2018; 23/03/2023", "Điều 6. Điều kiện để được hưởng hỗ trợ đầu tư\nKhi dự án đầu tư đã hoàn thành, được nghiệm thu và đưa vào sử dụng thì được xem xét hỗ trợ.\nĐiều 8. Hỗ trợ kinh phí chuẩn bị đầu tư\nHỗ trợ 80% chi phí lập quy hoạch chi tiết xây dựng và lập dự án đầu tư,  theo định mức chi phí quản lý dự án và tư vấn đầu tư xây dựng của Bộ Xây dựng ban hành theo từng thời điểm, nhưng mức hỗ trợ tối đa không quá 01 tỷ đồng/dự án (riêng đối với dự án không lập quy hoạch chi tiết xây dựng thì mức hỗ trợ tối đa không quá 500 triệu đồng/dự án).\nĐiều 9. Hỗ trợ chi phí đền bù, giải phóng mặt bằng (gồm đất đai và các tài sản, vật kiến trúc trên đất)\nHỗ trợ 20% trên tổng chi phí đền bù, giải phóng mặt bằng nhưng tối đa không quá 05 tỷ đồng/dự án, giá trị hỗ trợ được áp dụng theo khung giá nhà nước quy định.\nĐiều 11. Hỗ trợ về tín dụng\n1. Mức hỗ trợ\nHỗ trợ 2%/năm lãi suất vay vốn, tính trên dư nợ thực tế của phần vốn vay trong hạn để đầu tư tài sản cố định từ các ngân hàng thương mại trong nước hoặc từ Quỹ Đầu tư phát triển của tỉnh. Tổng mức hỗ trợ không quá 5 tỷ đồng/dự án đối với dự án có tổng vốn đầu tư từ 300 tỷ đồng trở xuống và không quá 10 tỷ đồng/dự án đối với dự án có tổng vốn đầu tư trên 300 tỷ đồng.\n2. Phương thức hỗ trợ\nViệc hỗ trợ được thực hiện sau khi doanh nghiệp đã hoàn thành nghĩa vụ thanh toán tiền lãi vay đối với các kỳ trả lãi được hỗ trợ. Số tiền hỗ trợ được thanh toán theo định kỳ 6 tháng hoặc hàng năm", "", 76, "", ""],
   ["c", "Trà Vinh", "Vĩnh Long", "Nghị quyết 20/2024/NQ-HĐND", "09/12/2024", "Điều 3. Chế độ ưu đãi miễn tiền thuê đất.\n1. Miễn tiền thuê đất đối với các dự án đầu tư thuộc lĩnh vực xã hội hoá quy định tại điểm a khoản 1 Điều 1 Nghị quyết này được thực hiện trên địa bàn đô thị (thơì gian miễn tiền thuê đất không quá thời hạn thuê đất), như sau:\na) Miễn 25 năm đối với các dự án thực hiện trên địa bàn các thị trấn thuộc các huyện (trừ thị trấn Châu Thành thuộc huyện Châu Thành; thị trấn Trà Cú và thị trấn Định An thuộc huyện Trà Cú)\nb) Miễn 19 năm đối với các dự án thực hiện trên địa bàn các phường: 1,2 thuộc thị xã Duyên Hải; phường 8,9 thuộc thành phố Trà Vinh.\nc) Miễn 17 năm đối với các dự án thực hiện trên địa bàn các phường: 1,3,4,5,6 thuộc thành phố Trà Vinh.\n2, Miễn tiền thuê đất toàn bộ thời hạn hoạt động dự án (tối đa 50 năm) đối với các dự án đầu tư thuộc lĩnh vực xã hội hoá quy định tại điểm a khoản 1 Điều 1 Nghị quyết này thực hiện trên địa bàn thị trấn Châu Thành thuộc huyện Châu Thành; thị trấn Trà Cú, thị trấn Định An thuộc huyện Trà Cú và các xã thuộc các huyện, thị xã, thành phố trên địa bàn tỉnh.\n3. Miễn tiền thuê đất toàn bộ thời hạn hoạt động dự án (tối đa 50 năm) đối với các dự án đầu tư phi lợi nhuận quy định tại điểm b khoản 1 Điều 1 Nghị quyết này thực hiện trên địa bàn các xã, phường, thị trấn thuộc các huyện, thị xã, thành phố trên địa bàn tỉnh", "", 77, "", ""],
@@ -4844,17 +4854,77 @@ addEventListener('scroll', e => { if (cbMo && !cbMo.box.contains(e.target) && e.
 addEventListener('resize', () => { if (cbMo && !chamTay()) dongCb(); });
 function bocO(el) { const w = document.createElement('span'); w.className = 'cbx'; ['flex', 'width', 'maxWidth', 'minWidth'].forEach(k => { if (el.style[k]) { w.style[k] = el.style[k]; el.style[k] = ''; } }); el.parentNode.insertBefore(w, el); w.appendChild(el); return w; }
 function nutXoa(w, f) { const x = document.createElement('button'); x.type = 'button'; x.className = 'cbx-x'; x.tabIndex = -1; x.title = 'Xóa'; x.setAttribute('aria-label', 'Xóa'); x.innerHTML = '<svg class="ic"><use href="#i-x"/></svg>'; x.addEventListener('mousedown', e => e.preventDefault()); x.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); f(); }); w.appendChild(x); return x; }
+function choThay(el, nguon) {
+  const cuon = x => { let c = x.parentElement; while (c && c !== document.body && !(/(auto|scroll)/.test(getComputedStyle(c).overflowY) && c.scrollHeight > c.clientHeight)) c = c.parentElement; return c && c !== document.body ? c : null; };
+  const sc = cuon(el); if (nguon && cuon(nguon) !== sc) return;
+  const vv = window.visualViewport, vT = vv ? vv.offsetTop : 0, vB = vT + (vv ? vv.height : innerHeight), rs = sc && sc.getBoundingClientRect(), tren = Math.max(vT, rs ? rs.top : 0), duoi = Math.min(vB, rs ? rs.bottom : innerHeight);
+  const r = el.getBoundingClientRect(); if (r.bottom <= duoi - 8) return;
+  let d = r.bottom - duoi + 12; if (nguon) { const n = (nguon.closest('label,.f') || nguon).getBoundingClientRect(); d = Math.min(d, n.top - tren - 8); } if (d <= 2) return;
+  if (sc) sc.scrollTo({ top: sc.scrollTop + d, behavior: 'smooth' }); else scrollTo({ top: scrollY + d, behavior: 'smooth' });
+}
+{ let tKich = 0, nguon = null, hen = 0, gom = new Set();
+  const ghi = e => { const x = e.target; if (!e.isTrusted || !x || !x.closest) return; if (e.type === 'keydown' && e.key !== 'Enter') return; if (x.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])') && !x.readOnly) return; tKich = Date.now(); nguon = x; };
+  ['click', 'change', 'keydown'].forEach(t => document.addEventListener(t, ghi, true));
+  const boQua = x => !!x.closest('.gy,.emgy,.cal,.lydo,#toast,.toast,.xoanhanh,nav,header,.tip,[role=tooltip],[role=listbox],[role=menu]');
+  const noi = (x, sc) => { for (let c = x; c && c !== sc && c !== document.body; c = c.parentElement) if (/^(fixed|absolute)$/.test(getComputedStyle(c).position)) return true; return false; };
+  const cuon = x => { let c = x.parentElement; while (c && c !== document.body && !(/(auto|scroll)/.test(getComputedStyle(c).overflowY) && c.scrollHeight > c.clientHeight)) c = c.parentElement; return c && c !== document.body ? c : null; };
+  const vuaHien = x => x.isConnected && !x.hidden && x.getClientRects().length > 0;
+  const mo = new MutationObserver(ms => { if (Date.now() - tKich > 450) return;
+    const thay = new Set(ms.filter(m => m.type === 'childList' && m.removedNodes.length).map(m => m.target));
+    for (const m of ms) { const t = m.target;
+      if (m.type === 'childList') { if (m.removedNodes.length || thay.has(t)) continue; m.addedNodes.forEach(n => { if (n.nodeType === 1) gom.add(n); }); continue; }
+      if (t.nodeType !== 1) continue;
+      if (m.attributeName === 'hidden') { if (m.oldValue !== null && !t.hidden) gom.add(t); continue; }
+      if (m.attributeName === 'open') { if (t.hasAttribute('open') && m.oldValue === null) gom.add(t); continue; }
+      if (!vuaHien(t) || boQua(t) || /^(fixed|absolute)$/.test(getComputedStyle(t).position)) continue; const moi = t.getAttribute(m.attributeName); if (m.oldValue === null) t.removeAttribute(m.attributeName); else t.setAttribute(m.attributeName, m.oldValue);
+      const anTruoc = !t.getClientRects().length; if (moi === null) t.removeAttribute(m.attributeName); else t.setAttribute(m.attributeName, moi); mo.takeRecords(); if (anTruoc) gom.add(t); }
+    if (gom.size && !hen) hen = requestAnimationFrame(() => { hen = 0; const ds = [...gom]; gom.clear(); const ng = nguon && nguon.isConnected ? nguon : null;
+      const sc0 = ng ? cuon(ng) : undefined, nr = ng && (ng.closest('label,.f') || ng).getBoundingClientRect();
+      let bot = -Infinity, el = null;
+      ds.forEach(x => { if (!vuaHien(x) || boQua(x) || (ng && (x.contains(ng)))) return; const sc = cuon(x); if (sc0 !== undefined && sc !== sc0) return; if (noi(x, sc)) return;
+        const r = x.getBoundingClientRect(); if (r.height < 4 || nr && r.bottom <= nr.bottom) return; if (r.bottom > bot) { bot = r.bottom; el = x; } });
+      if (el) choThay(el, ng); }); });
+  mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class', 'style', 'open'], attributeOldValue: true });
+}
+let DEM_KEO = null, DEM_O = null;
+function boDemKeo(giu) { const a = document.activeElement; if (DEM_KEO && (giu !== true) && !(a && DEM_O === a)) { DEM_KEO.style.paddingBottom = ''; DEM_KEO = DEM_O = null; } }
+document.addEventListener('focusout', () => setTimeout(boDemKeo, 400));
+function keoLenDau(a, luon) {
+  if (!a || !a.isConnected) return; const vv = window.visualViewport, vT = vv ? vv.offsetTop : 0, vB = vT + (vv ? vv.height : innerHeight);
+  let sc = a.parentElement; while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+  const trong = sc && sc !== document.body, rs = trong ? sc.getBoundingClientRect() : null, duoi = Math.min(vB, rs ? rs.bottom : Infinity) - 8;
+  let tren = Math.max(vT, rs ? rs.top : 0);
+  { const ra = a.getBoundingClientRect(), x = Math.min(innerWidth - 2, Math.max(2, ra.left + 8));
+    for (let k = 0; k < 6; k++) { const e = [1, 8, 20, 36].map(dy => document.elementFromPoint(x, tren + dy)).find(e => e && e !== document.body && e !== document.documentElement && getComputedStyle(e).position !== 'static' || e && e.closest && e.closest('header,[class*=ghim],.mbar')) || document.elementFromPoint(x, tren + 1); if (!e || e === a || e.contains(a) || a.contains(e)) break; let g = e, ghim = null; while (g && g !== document.body) { const ps = getComputedStyle(g).position; if (ps === 'sticky' || ps === 'fixed') ghim = g; if (g.contains(a)) break; g = g.parentElement; }
+      if (!ghim) break; const b2 = ghim.getBoundingClientRect().bottom; if (b2 <= tren + 1 || b2 > (vB + vT) / 2) break; tren = b2; } }
+  tren += 8;
+  const khung = a.closest('label.f,.f') || a.closest('.emchip'), rk = khung && khung.getBoundingClientRect(), r = rk && rk.height < (duoi - tren) * .6 ? rk : a.getBoundingClientRect();
+  if (!luon && r.top >= tren && r.top <= tren + (duoi - tren) * .35 && r.bottom <= duoi) return;
+  const dich = r.top - (tren + 10); if (Math.abs(dich) <= 6) return;
+  if (dich > 0) { const kc = trong ? sc : document.scrollingElement, con = trong ? kc.scrollHeight - kc.clientHeight - kc.scrollTop : kc.scrollHeight - innerHeight - scrollY, thieu = Math.ceil(dich - con);
+    if (thieu > 0) { const g = trong ? sc : document.body; if (DEM_KEO && DEM_KEO !== g) DEM_KEO.style.paddingBottom = ''; if (DEM_KEO !== g) g.style.paddingBottom = ''; g.style.paddingBottom = (parseFloat(getComputedStyle(g).paddingBottom) || 0) + thieu + 'px'; DEM_KEO = g; DEM_O = a; } }
+  let d = dich, c = a.parentElement; for (; c && c !== document.body && d; c = c.parentElement) { if (/(auto|scroll)/.test(getComputedStyle(c).overflowY) && c.scrollHeight > c.clientHeight) { const t0 = c.scrollTop; c.scrollTop += d; d -= c.scrollTop - t0; } }
+  if (Math.abs(d) > 1 && !a.closest('#modal,.lydo')) scrollBy(0, d);
+}
 { const X = document.createElement('button'); X.type = 'button'; X.className = 'xoanhanh'; X.hidden = true; X.tabIndex = -1; X.title = 'Xóa nội dung'; X.setAttribute('aria-label', 'Xóa nội dung'); X.innerHTML = '<svg class="ic"><use href="#i-x"/></svg>'; document.body.appendChild(X);
   const LOAI = 'input:not([type]),input[type=text],input[type=search],input[type=email],input[type=tel],input[type=url],input[type=number],textarea';
   let cur = null, cu = null, hen = 0;
   const hop = el => el && el.matches && el.matches(LOAI) && !el.readOnly && !el.disabled && el.id !== 'q' && !el.closest('.cbx,[data-noxoa]');
   let vua = null, vuaT = 0;
-  const tra = () => { if (cur && cu) { cur.style.paddingRight = cu.pr; cur.classList.remove('coxoa'); vua = cur; vuaT = Date.now(); } cur = cu = null; X.hidden = true; };
+  const tra = () => { if (cur && cu) { cur.style.paddingRight = cu.pr; cur.classList.remove('coxoa'); vua = cur; vuaT = Date.now(); } cur = cu = null; X.hidden = true; if (typeof traCha === 'function') { traCha(); if (X.parentNode !== document.body) document.body.appendChild(X); } };
+  let chaDoi = null;
+  const traCha = () => { if (chaDoi) { chaDoi.style.position = ''; chaDoi = null; } };
+  const ganX = () => { const p = cur.parentElement; if (!p) return false;
+    if (X.parentNode !== p) { traCha(); if (getComputedStyle(p).position === 'static') { if ([...p.children].some(c => c !== X && getComputedStyle(c).position === 'absolute')) return false; p.style.position = 'relative'; chaDoi = p; } p.appendChild(X); }
+    X.style.position = 'absolute'; return true; };
   const dat = () => { if (!cur || !cur.isConnected || !cur.value || !cur.getClientRects().length) { X.hidden = true; return; }
     const r = cur.getBoundingClientRect(); if (r.width - cu.pl - cu.prMoi < 26) { X.hidden = true; return; }
     let sc = cur.parentElement; while (sc && sc !== document.body && !/(auto|scroll|hidden)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
     if (sc && sc !== document.body) { const k = sc.getBoundingClientRect(), y = cur.tagName === 'TEXTAREA' ? r.top + 4 : r.top + (r.height - 30) / 2; if (y < k.top || y + 30 > k.bottom) { X.hidden = true; return; } }
-    X.hidden = false; X.style.left = Math.round(r.right - cu.chua - 34) + 'px'; X.style.top = Math.round(cur.tagName === 'TEXTAREA' ? r.top + 4 : r.top + (r.height - 30) / 2) + 'px'; };
+    const x = r.right - cu.chua - 34, y = cur.tagName === 'TEXTAREA' ? r.top + 4 : r.top + (r.height - 30) / 2;
+    X.hidden = false;
+    if (ganX()) { X.style.left = '0px'; X.style.top = '0px'; const o = X.getBoundingClientRect(); X.style.left = Math.round(x - o.left) + 'px'; X.style.top = Math.round(y - o.top) + 'px'; }
+    else { if (X.parentNode !== document.body) { traCha(); document.body.appendChild(X); } X.style.position = ''; X.style.left = Math.round(x) + 'px'; X.style.top = Math.round(y) + 'px'; } };
   document.addEventListener('focusin', e => { const el = e.target; if (el === X) return; clearTimeout(hen); if (cur === el) { dat(); return; }
     if (cur && cur !== el) tra(); if (!hop(el)) return;
     const cs = getComputedStyle(el), pr = parseFloat(cs.paddingRight) || 0, chua = pr >= 30 ? pr - 4 : 0;
@@ -5147,14 +5217,14 @@ function coTrongKhoang(x, tu, den) { if (!x.y) return false; const lo = x.y * 1e
 })();
 if (window.visualViewport && matchMedia('(pointer:coarse)').matches) {
   const vv = visualViewport, kt = () => { const a = document.activeElement, go = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|button)$/.test(a.type || ''); document.documentElement.classList.toggle('banphim', !!go && !!banPhimMo()); };
-  let ngan = null, lop = null, dem = null;
+  let ngan = null, lop = null;
   const vuaO = () => { const a = document.activeElement, bp = document.documentElement.classList.contains('banphim'), n = bp && a && a.closest && a.closest('.cottrai');
     if (ngan && ngan !== n) { ngan.style.height = ''; ngan.style.top = ''; ngan = null; }
     const l = bp && a && a.closest && a.closest('#modal,.lydo');
     if (lop && lop !== l) { lop.style.top = ''; lop.style.height = ''; lop.style.bottom = ''; lop = null; }
     if (l) { lop = l; l.style.setProperty('top', vv.offsetTop + 'px', 'important'); l.style.setProperty('height', vv.height + 'px', 'important'); l.style.setProperty('bottom', 'auto', 'important'); }
     const go = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|button|hidden)$/.test(a.type || '') && !a.readOnly;
-    if (dem && (!go || !dem.contains(a))) { dem.style.paddingBottom = ''; dem = null; }
+    boDemKeo();
     if (!go) return;
     if (bp && n && getComputedStyle(n).position === 'fixed') { ngan = n; n.style.setProperty('height', vv.height + 'px', 'important'); n.style.setProperty('top', vv.offsetTop + 'px', 'important'); }
     let sc = a.parentElement; while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
@@ -5162,11 +5232,7 @@ if (window.visualViewport && matchMedia('(pointer:coarse)').matches) {
     const goiY = !!(a.dataset.dl || a.closest('.emchip,.cbx,.cvchatnhap'));
     const khung = a.closest('label.f,.f') || a.closest('.emchip'), rk = khung && khung.getBoundingClientRect(), tren = Math.max(vv.offsetTop, rs ? rs.top : 0) + 8, duoi = Math.min(vv.offsetTop + vv.height, rs ? rs.bottom : Infinity) - 8;
     const r = rk && rk.height < (duoi - tren) * .6 ? rk : a.getBoundingClientRect();
-    if (goiY && bp && !ngan) {
-      const dich = r.top - (tren + 10); if (Math.abs(dich) <= 6) return;
-      if (sc && sc !== document.body && dich > 0) { const thieu = dich - (sc.scrollHeight - sc.clientHeight - sc.scrollTop); if (thieu > 0) { dem = sc; sc.style.paddingBottom = (parseFloat(getComputedStyle(sc).paddingBottom) || 0) + thieu + 'px'; } }
-      let d = dich, c = a.parentElement; for (; c && c !== document.body && d; c = c.parentElement) { const s2 = getComputedStyle(c).overflowY; if (/(auto|scroll)/.test(s2) && c.scrollHeight > c.clientHeight) { const t0 = c.scrollTop; c.scrollTop += d; d -= c.scrollTop - t0; } }
-      return; }
+    if (bp && !ngan) { keoLenDau(a, goiY); return; }
     if (r.top >= tren && r.bottom <= duoi) return;
     if (ngan) { const d = (r.top + r.bottom) / 2 - (tren + duoi) / 2; ngan.scrollTop += d; return; }
     let d = (r.top + r.bottom) / 2 - (tren + duoi) / 2, c = a.parentElement;
@@ -5716,7 +5782,6 @@ const tbDocTab = () => { const v = (location.hash || '').slice(1).split(/[?&]/)[
 function veChamTB() {
   const khu = {}, muc = {}; TB_CHUA.forEach(x => { const k = tbKhu(x.k), m = tbMuc(x.k); if (k) khu[k] = 1; if (m) muc[m] = 1; });
   $$('#tabs a[data-v]').forEach(a => { const v = a.dataset.v; if (v === 'congviec' || v === 'capnhat') return; let d = a.querySelector('.tbdot'); if (khu[v] && !d) { d = document.createElement('span'); d.className = 'reqn tbdot'; a.appendChild(d); } if (d) d.hidden = !khu[v]; });
-  ['viec', 'ghichu'].forEach(m => { const b = $('[data-cvt="' + m + '"]'); if (!b) return; let d = b.querySelector('.cvdot'); if (!d) { d = document.createElement('span'); d.className = 'cvdot'; b.appendChild(d); } d.hidden = !muc[m]; });
   TB_KHU = khu; TB_MUC = muc; try { cvDem(); } catch (e) { } try { veBadge(); } catch (e) { } capSoIcon();
 }
 function capSoIcon() {
@@ -5788,7 +5853,10 @@ function cvDem() {
   cvTrLkLai();
   if (!CV) return; const xem = cvDaXem(), e = cvMe().email, n = CV.viec.filter(v => v.nhan === e && v.st === 'lam' && !xem.includes(v.id + ':' + v.lamLai)).length + CV.trinh.filter(cvDenLuot).length + (TB_KHU && TB_KHU.congviec ? 1 : 0);
   const b = $('#cvN'); if (b) { b.textContent = n; b.hidden = !n; } try { capMbar(); } catch (er) { }
-  const den = CV.trinh.filter(cvDenLuot).length, t = $('#cvTrN'); if (t) { t.hidden = !den && !(TB_MUC && TB_MUC.trinh); t.title = den ? den + ' hồ sơ đang chờ bạn duyệt' : 'Có thông báo chưa đọc'; }
+  cvCapChamDong();
+  const den = CV.trinh.filter(cvDenLuot).length, M = TB_MUC || {}, cham = { trinh: !!(den || M.trinh || CV.trinh.some(r => cvMoiK('td:' + r.id))), viec: !!(M.viec || CV.viec.concat(Array.isArray(CV_LT) ? CV_LT : []).some(cvChuaDocV)), ghichu: !!(M.ghichu || (CV.gc || []).some(g => cvMoiK('gc:' + g.id))) };
+  Object.keys(cham).forEach(k => { const bt = $('[data-cvt="' + k + '"]'); if (!bt) return; let d = bt.querySelector('.cvdot'); if (!d) { d = document.createElement('span'); d.className = 'cvdot'; bt.appendChild(d); } d.hidden = !cham[k]; d.title = k === 'trinh' && den ? den + ' hồ sơ đang chờ bạn duyệt' : 'Có mục chưa đọc'; });
+  if (b && (cham.trinh || cham.viec || cham.ghichu) && b.hidden) { b.textContent = 1; b.hidden = false; try { capMbar(); } catch (er) { } }
 }
 const cvXem = v => { const x = cvDaXem(), k = v.id + ':' + v.lamLai; if (!x.includes(k)) { x.push(k); try { localStorage.setItem('cv_xem', JSON.stringify(x.slice(-400))); } catch (e) { } cvDem(); } };
 const cvKhoaNho = () => 'hsdt:cv:' + ((cvMe() || {}).email || '');
@@ -5877,7 +5945,7 @@ const cvTenMuc = k => (CV_MUC.ten || {})[k] || (k === 'trinh' && ROLE === 'leade
 const cvThuTuMuc = () => { const t = (CV_MUC.thuTu || []).filter(k => CV_MUC_GOC[k]); return [...new Set(t.concat(Object.keys(CV_MUC_GOC)))]; };
 function apCvMuc() {
   const bar = $('.cvtabs'); if (!bar) return; cvThuTuMuc().forEach(k => { const b = bar.querySelector('[data-cvt="' + k + '"]'); if (b) bar.appendChild(b); });
-  $$('[data-cvt]').forEach(b => { const k = b.dataset.cvt, tx = b.querySelector('.tx'); if (tx) tx.textContent = cvTenMuc(k); else b.textContent = cvTenMuc(k); });
+  $$('[data-cvt]').forEach(b => { const k = b.dataset.cvt; let tx = b.querySelector('.tx'); if (!tx) { tx = document.createElement('span'); tx.className = 'tx'; [...b.childNodes].filter(c => c.nodeType === 3).forEach(c => c.remove()); b.prepend(tx); } tx.textContent = cvTenMuc(k); });
   let n = $('#cvMucSua'); if (isAdmin()) { if (!n) { n = document.createElement('button'); n.type = 'button'; n.id = 'cvMucSua'; n.className = 'i cvmucsua'; n.innerHTML = ic('edit'); n.title = 'Sửa tên, thứ tự các mục'; n.setAttribute('aria-label', 'Sửa tên, thứ tự các mục'); n.onclick = cvSuaMuc; } bar.appendChild(n); n.hidden = false; } else if (n) n.hidden = true;
 }
 function cvSuaMuc() {
@@ -5946,6 +6014,11 @@ CV_SXDS.giao = CV_SXDS.viec;
 const CV_SXT = { viec: 'han', giao: 'moi', trinh: 'luot', gc: 'sua' };
 const cvMoiK = k => TB_CHUA.some(x => x.k === k);
 const cvChuaDocV = v => v.st === 'lam' && (cvMoiK('cv:' + v.id) || v.nhan === cvMe().email && !cvDaXem().includes(v.id + ':' + v.lamLai)) || v.st === 'xong' && cvMoiK('cv:' + v.id);
+function cvCapChamDong() { if (!CV) return; const tim = (ds, id) => ds.find(x => x.id === id), vs = CV.viec.concat(Array.isArray(CV_LT) ? CV_LT : []);
+  const dat = (el, co) => { let d = el.querySelector(':scope > .rowdot'); if (co && !d) el.insertAdjacentHTML('afterbegin', cvChamDong(true)); else if (!co && d) d.remove(); };
+  $$('#v-congviec [data-cv]').forEach(el => { if (!el.matches('.cvr,.cvit')) return; const v = tim(vs, el.dataset.cv); if (v) dat(el, cvChuaDocV(v)); });
+  $$('#v-congviec .cvit[data-td]').forEach(el => dat(el, cvMoiK('td:' + el.dataset.td)));
+  $$('#v-congviec .cvnc[data-gc]').forEach(el => el.classList.toggle('moi', cvMoiK('gc:' + el.dataset.gc))); }
 const cvChamDong = ok => ok ? '<i class="rowdot" title="Chưa đọc" aria-label="Chưa đọc"></i>' : '';
 Object.keys(CV_SXT).forEach(k => { try { const x = localStorage.getItem('hsdt:cvsx' + (k === 'viec' ? '' : ':' + k)); if (CV_SXDS[k].some(y => y[0] === x)) CV_SXT[k] = x; } catch (e) { } });
 const cvTDKet = r => ['xong', 'tu', 'thuhoi'].includes(r.st) ? 1 : 0;
@@ -6145,15 +6218,15 @@ function cvDauKy(k) { const d = new Date(); d.setHours(0, 0, 0, 0); if (k === 't
 async function cvTaiLuuTru() { if (cvTaiLuuTru.dang) return; cvTaiLuuTru.dang = 1;
   try { CV_LT = LIVE ? await goiMayChu('cvLuuTru') : CV_.luuTruCua(CV_PV.luuTru || [], cvMe()); } catch (e) { CV_LT = []; toast('Chưa tải được việc lưu trữ: ' + e.message); }
   cvTaiLuuTru.dang = 0; veCV(); }
-function cvGYVua(gy) { if (!gy || gy.hidden) return; gy.classList.remove('len'); gy.style.maxHeight = '';
+function cvGYVua(gy, lan) { if (!gy || gy.hidden) return; gy.classList.remove('len'); if (!lan) gy.style.maxHeight = '';
   requestAnimationFrame(() => { if (gy.hidden) return; const o = gy.parentElement, vv = window.visualViewport; let sc = o.parentElement;
     while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
     const kv = sc && sc !== document.body ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight }, vT = Math.max(kv.top, vv ? vv.offsetTop : 0), vB = Math.min(kv.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
-    let r = gy.getBoundingClientRect(), b = o.getBoundingClientRect(); if (r.bottom <= vB - 4) return;
-    const can = r.bottom - vB + 8;
-    if (b.top - can >= vT + 4) { if (sc && sc !== document.body) sc.scrollTop += can; else scrollBy(0, can); return; }
-    if (b.top - vT > vB - b.bottom) { gy.classList.add('len'); gy.style.maxHeight = Math.max(96, Math.min(240, b.top - vT - 8)) + 'px'; }
-    else gy.style.maxHeight = Math.max(96, vB - b.bottom - 8) + 'px'; }); }
+    const r = gy.getBoundingClientRect(), b = o.getBoundingClientRect(); if (r.bottom <= vB - 4) return;
+    const inp = o.querySelector('input,textarea'); if (!lan && inp) { keoLenDau(inp, true); cvGYVua(gy, 1); return; }
+    const duoi = vB - b.bottom - 8;
+    if (duoi < 96 && b.top - vT > vB - b.bottom) { gy.classList.add('len'); gy.style.maxHeight = Math.max(96, Math.min(240, b.top - vT - 8)) + 'px'; }
+    else gy.style.maxHeight = Math.max(96, Math.min(240, duoi)) + 'px'; }); }
 function xoaLan2(e, box) { if (e.isComposing || e.keyCode === 229) return false; if (Date.now() - (+box.dataset.vua || 0) < 1200) { e.preventDefault(); return false; } const n = [...box.querySelectorAll(':scope>span, :scope>.hslq')].pop(); if (!n) return false;
   if (n.classList.contains('sapxoa')) return true; n.classList.add('sapxoa'); const bo = () => { n.classList.remove('sapxoa'); e.target.removeEventListener('input', bo); e.target.removeEventListener('blur', bo); };
   e.target.addEventListener('input', bo); e.target.addEventListener('blur', bo); return false; }
@@ -6223,7 +6296,7 @@ function ganHSLQ(box, ds0, layDa, doi) {
   const veGY = () => { const q = boDau(inp.value.trim()), qs = q.replace(/\s+/g, ''); if (!q) { gy.hidden = true; goiY = []; return; }
     const dsP = cvDsDA(layDa()).map(t => projByName(t)).filter(Boolean), da = dsP.length === 1 ? dsP[0] : null, co = new Set(ds.map(hsKhoa));
     goiY = DOCS.filter(x => (!dsP.length || dsP.includes(x.p)) && !co.has(hsKhoa(hsTomTat(x)))).map(x => { const so = chuanSo(x.so); return [x, so.startsWith(qs) ? 3 : so.includes(qs) ? 2 : boDau(x.nd || '').includes(q) ? 1 : 0]; })
-      .filter(z => z[1]).sort((a, b) => b[1] - a[1] || (b[0].y || 0) - (a[0].y || 0)).slice(0, 8).map(z => z[0]);
+      .filter(z => z[1]).sort((a, b) => b[1] - a[1] || soSanhVB(a[0], b[0])).slice(0, 8).map(z => z[0]);
     chon = goiY.length ? 0 : -1;
     gy.innerHTML = goiY.map((x, i) => '<div data-i="' + i + '" class="hsgy' + (i === chon ? ' on' : '') + '"><b>' + esc(x.so || '(chưa có số)') + '</b> <small>' + esc([x.loai, ngayVN(x), da ? '' : x.p.ten].filter(Boolean).join(' · ')) + '</small><span>' + esc(x.nd || '') + '</span></div>').join('')
       || '<div class="none">' + (da ? 'Không có văn bản phù hợp trong dự án ' + esc(da.ten) : 'Không có văn bản phù hợp') + '</div>';
@@ -6572,7 +6645,7 @@ $('#cvBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key 
 const gcDuocSua = g => { const e = cvMe().email; return g.ai === e || (g.chia || []).includes(e) && (g.quyen || {})[e] === 'sua'; };
 const gcDongViec = nd => { const L = String(nd || '').split('\n').map((l, i) => ({ l, i })); return L.filter(x => !/^☑/.test(x.l)).concat(L.filter(x => /^☑/.test(x.l))); };
 function cvXemGC(id) {
-  tbDoc('gc:' + id); const lay = () => CV.gc.find(x => x.id === id); let g = lay(); if (!g) { toast('Không tìm thấy lời nhắc.'); return; }
+  tbDoc('gc:' + id); let g0 = null; const lay = () => { const x = CV.gc.find(y => y.id === id) || g0 && CV.gc.find(y => y === g0 || y.ai === g0.ai && y.t === g0.t); if (x) { g0 = x; id = x.id; } return x; }; let g = lay(); if (!g) { toast('Không tìm thấy lời nhắc.'); return; }
   const e = cvMe().email, duoc = gcDuocSua(g); let nd = String(g.nd || ''); const goc = nd;
   const ve = () => { g = lay() || g; const tam = Object.assign({}, g, { nd }), d = gcDem(tam), nh = gcNhac(g), b = $('#mBody .gcxem'); if (!b) return;
     const dong = gcDongViec(nd).map(({ l, i }) => /^[☐☑]/.test(l) ? '<span class="gcln' + (l[0] === '☑' ? ' xong' : '') + (duoc ? '' : ' khoa') + '" data-ln="' + i + '" role="checkbox" tabindex="0" aria-checked="' + (l[0] === '☑') + '"' + (duoc ? '' : ' aria-disabled="true"') + '><i class="gcck">' + (l[0] === '☑' ? ic('check') : '') + '</i><span>' + esc(l.slice(1).trim()) + '</span></span>' : '<span class="gctx">' + (esc(l) || '&nbsp;') + '</span>').join('');
@@ -6587,10 +6660,12 @@ function cvXemGC(id) {
       + ((g.the || []).length ? '<span>Thẻ</span><span class="dakv">' + (g.the || []).map(cvThePill).join('') + '</span>' : '')
       + (nh ? '<span>Nhắc</span><span>' + cvNgayGio(nh.luc) + '</span>' : '')
       + '<span>Sửa lần cuối</span><span>' + cvNgayGio(g.sua || g.t) + (g.suaBoi && g.suaBoi !== e ? ' · ' + esc(cvTen(g.suaBoi)) : '') + '</span></div>'; };
-  const luu = () => { const x = lay(); if (!x || nd === goc) return; const cu = x.nd; x.nd = nd; x.sua = Date.now(); x.suaBoi = e; closeModal(true); veCV();
+  const luu = () => { const x = lay(); if (nd === goc) { closeModal(true); return; }
+    if (!x) { closeModal(true); if (/^tam/.test(id)) { toast('Lời nhắc vừa tạo đang được lưu, chưa lưu được dấu tích. Mở lại để tích.'); return; } cvNgam(() => cvGoi('luuGC', { id, nd }), { xong: 'Đã lưu lời nhắc.', loi: () => cvNap(true) }); return; }
+    const cu = x.nd; x.nd = nd; x.sua = Date.now(); x.suaBoi = e; closeModal(true); veCV();
     cvNgam(() => cvGoi('luuGC', { id, nd }), { xong: 'Đã lưu lời nhắc.', loi: () => { x.nd = cu; cvNap(true); } }); };
   const bt = huyCapNhat(luu), sua = cvTip(mkBtn(ic('edit') + 'Chỉnh sửa', () => { const x = lay(); if (!x) return; if (nd !== goc) x.nd = nd; closeModal(true); cvSuaGC(x); }), 'Mở cửa sổ chỉnh sửa lời nhắc');
-  let dangHoi = false; const chan = () => { if (nd === goc) return true; if (dangHoi) return false; dangHoi = true; cvHoiDong('Lưu thay đổi?', 'Bạn đã tích / bỏ tích công việc nhưng chưa lưu.', [['bo', 'Không lưu'], ['tiep', 'Tiếp tục xem'], ['luu', 'Lưu', 'p']]).then(k => { dangHoi = false; if (k === 'luu') luu(); else if (k === 'bo') closeModal(true); }); return false; };
+  const chan = () => true;
   openModal('Lời nhắc', '<div class="gcxem"></div>', { size: 'w', foot: duoc ? [sua, bt] : [], chan }); ve();
   const tich = ln => { if (!duoc) { toast('Bạn chỉ được xem lời nhắc này.'); return; } const L = nd.split('\n'), i = +ln.dataset.ln; if (!/^[☐☑]/.test(L[i] || '')) return; L[i] = (L[i][0] === '☐' ? '☑' : '☐') + L[i].slice(1); nd = L.join('\n');
     if (nd !== goc) bt.mark(); ve(); const m = $('#mBody .gcxem [data-ln="' + i + '"]'); if (m) m.focus({ preventScroll: true }); };
