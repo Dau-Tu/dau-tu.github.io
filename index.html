@@ -4507,6 +4507,7 @@ let XHH = (() => { try { const c = JSON.parse(localStorage.getItem('cho_xhh') ||
 const xhhNhom = () => XHH.filter(r => r[0] === 'm').sort((a, b) => String(tenHT(a[1])).localeCompare(String(tenHT(b[1])), 'vi')).map(m => ({ m, con: XHH.filter(r => r[0] === 'c' && boDau(r[2]) === boDau(m[1])) }));
 const xhhThem = (ten, thuoc) => XHH.filter(r => r[0] === 'v' && boDau(r[1]) === boDau(ten) && boDau(r[2]) === boDau(thuoc));
 const xhhSoHien = s => String(s || '').split('\n').map(d => /^\s*ghi chú\s*:/i.test(d) ? '<span class="xgc">' + esc(d.trim()) + '</span>' : esc(d)).join('\n');
+const xhhCoVB = r => !!(r && String(r[6] || '').trim() && (String(r[3] || '').trim() || rtChu(r[5] || '').trim()));
 const xhhTen = r => r[0] === 'm' || r[0] === 'v' && boDau(r[1]) === boDau(r[2]) ? tenHT(r[1]) : tenHT(r[2]) + ' (tỉnh cũ ' + tenHT(r[1]) + ')';
 const xhhPL = r => String(r[9] || '').split('\n').map(s => s.trim()).filter(Boolean).map((s, i) => { const k = s.indexOf(' '); return k > 0 && /^PL/i.test(s) ? { t: s.slice(0, k), link: s.slice(k + 1).trim() } : { t: 'PL' + (i + 1), link: s }; });
 const xhhDong = (m, con) => [{ r: m, k: 'm' }].concat(xhhThem(m[1], m[1]).map(r => ({ r, k: 'v' })), ...con.map(c => [{ r: c, k: 'c' }].concat(xhhThem(c[1], m[1]).map(r => ({ r, k: 'vc' })))));
@@ -4599,7 +4600,7 @@ function veXHH() {
   const ngayNhom = x => x.m[3] ? ngayX(x.m) : Math.max(0, ...x.ds.map(d => ngayX(d.r)));
   const DGH = { 'Tốt': 0, 'Vừa phải': 1, 'Không tốt': 2 }, dgN = x => x.m[8] in DGH ? DGH[x.m[8]] : 3, tenN = x => tenHT(x.m[1]);
   if (XHH_SX !== 'tinh') XHH_HIEN.sort((a, b) => (XHH_SX === 'moi' ? ngayNhom(b) - ngayNhom(a) : XHH_SX === 'cu' ? (ngayNhom(a) || 9e9) - (ngayNhom(b) || 9e9) : dgN(a) - dgN(b)) || tenN(a).localeCompare(tenN(b), 'vi'));
-  const nut = (r, m) => { const l = r[6] || '';
+  const nut = (r, m) => { const l = xhhCoVB(r) ? r[6] : '';
     return '<td class="xac">' + (l ? '<button type="button" class="i s" data-xxem="' + r[7] + '" title="Xem văn bản" aria-label="Xem văn bản">' + ic('eye') + '</button>' : '<button type="button" class="i s" disabled title="Chưa có văn bản" aria-label="Chưa có văn bản">' + ic('eye') + '</button>')
       + '<button type="button" class="i s" data-xcp="' + r[7] + '" title="Sao chép nội dung" aria-label="Sao chép nội dung">' + ic('copy') + '</button>'
       + (sua ? '<button type="button" class="i s" data-xupd="' + r[7] + '" title="Chỉnh sửa: văn bản, ngày ban hành, nội dung, tệp" aria-label="Chỉnh sửa">' + ic('edit') + '</button>' : '') + '</td>'; };
@@ -4612,7 +4613,7 @@ function veXHH() {
       if (k === 'm') h += tong && !m[3] && !coThem ? '<tr class="xm xcho">' + tt + '<td class="xten">' + esc(tenHT(m[1])) + '</td><td colspan="3" class="note">Chưa ban hành sau sắp xếp</td><td class="xdgo">' + xhhDG(m[8]) + '</td>' + nut(m, m) + '</tr>'
         : '<tr class="xm">' + tt + '<td class="xten">' + esc(tenHT(m[1])) + '</td>' + so(m) + nd(m) + nut(m, m) + '</tr>';
       else if (k === 'c') h += '<tr class="xc"><td class="xtt"></td><td class="xcu">' + esc(tenHT(r[1])) + '</td>' + so(r) + nd(r) + nut(r, m) + '</tr>';
-      else h += '<tr class="xv' + (k === 'vc' ? ' xc' : '') + '"><td class="xtt"></td><td class="' + (k === 'vc' ? 'xcu' : 'xten') + ' xvt"></td>' + so(r) + nd(r) + nut(r, m) + '</tr>';
+      else h += '<tr class="xhv' + (k === 'vc' ? ' xc' : '') + '"><td class="xtt"></td><td class="' + (k === 'vc' ? 'xcu' : 'xten') + ' xvt"></td>' + so(r) + nd(r) + nut(r, m) + '</tr>';
     });
   });
   $('#xhhTb').innerHTML = '<colgroup><col style="width:40px"><col class="xc1"><col style="width:200px"><col style="width:100px"><col><col style="width:96px"><col style="width:' + (sua ? 126 : 90) + 'px"></colgroup><thead><tr><th class="c">TT</th><th>Tỉnh, thành phố</th><th>Quyết định / Nghị quyết</th><th class="c">Ngày ban hành</th><th>Nội dung ưu đãi</th><th class="c">Đánh giá</th><th></th></tr></thead><tbody>'
@@ -4625,7 +4626,7 @@ $('#xhhSx').onclick = () => moSxXHH($('#xhhSx'));
 $('#xhhXuat').onclick = () => menuXuat($('#xhhXuat').parentNode, 'chính sách XHH');
 $('#xhhTb').addEventListener('click', e => { const d = e.target.closest('.xnd[data-xnd]'); if (d && !String(getSelection())) ndXHH(+d.dataset.xnd); const v = e.target.closest('[data-xxem]'); if (v) xemXHH(+v.dataset.xxem); const b = e.target.closest('[data-xupd]'); if (b) suaXHH(+b.dataset.xupd); const c = e.target.closest('[data-xcp]'); if (c) chepXHH(+c.dataset.xcp, c); });
 function ndXHH(hang) {
-  const r = XHH.find(x => x[7] === hang); if (!r) return; const l = r[6] || '', pl = xhhPL(r);
+  const r = XHH.find(x => x[7] === hang); if (!r) return; const l = xhhCoVB(r) ? r[6] : '', pl = xhhPL(r);
   const dong = (k, v) => v ? '<div class="xvdong"><span>' + k + '</span><div>' + v + '</div></div>' : '';
   const html = '<div class="xvtt">' + dong('Văn bản', xhhSoHien(r[3])) + dong('Ngày ban hành', esc(r[4] || '')) + dong('Đánh giá', xhhDG(r[8]))
     + (pl.length ? dong('Phụ lục', pl.map(p => '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a>').join(', ')) : '') + '</div>'
@@ -4637,7 +4638,7 @@ function ndXHH(hang) {
   openModal('Chính sách XHH · ' + xhhTen(r), html, { size: 'w', foot });
 }
 function xemXHH(hang) {
-  const r = XHH.find(x => x[7] === hang); if (!r) return; const l = r[6] || ''; if (!l) return;
+  const r = XHH.find(x => x[7] === hang); if (!r || !xhhCoVB(r)) return; const l = r[6];
   const pl = xhhPL(r);
   const ng = String(r[4] || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/) || [];
   xemHoSo({ id: 'xhh' + hang, p: { ten: xhhTen(r) }, loai: 'Chính sách XHH', so: r[3] || '', nd: rtChu(r[5]).slice(0, 200), cq: '', nk: '', d: +ng[1] || 0, m: +ng[2] || 0, y: +ng[3] || 0, link: l, fileId: idTuLink(l), pl: pl.map(p => p.t), plLinks: pl, kem: {}, co: [], chiXem: true });
